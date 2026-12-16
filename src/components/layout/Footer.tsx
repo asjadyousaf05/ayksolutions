@@ -21,7 +21,7 @@ export function Footer() {
           <div className="border-b border-white/10 bg-white/[0.03] px-6 py-8 sm:px-10 sm:py-10">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
                   <Sparkles size={12} className="text-primary" />
                   Ready to get started?
                 </div>
@@ -59,7 +59,7 @@ export function Footer() {
                   <span className="block font-display text-base font-bold uppercase tracking-[0.16em]">
                     Novalix
                   </span>
-                  <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.26em] text-white/60">
+                  <span className="mt-1 block text-[0.75rem] font-semibold uppercase tracking-[0.26em] text-white/60">
                     .tech
                   </span>
                 </div>
@@ -108,7 +108,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-white/50">
+              <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.26em] text-white/50">
                 Company
               </h4>
               <ul className="space-y-3 text-sm text-white/75">
@@ -146,7 +146,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-white/50">
+              <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.26em] text-white/50">
                 Markets
               </h4>
               <ul className="space-y-3 text-sm text-white/75">

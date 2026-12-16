@@ -104,6 +104,8 @@ html.dark {
       linear-gradient(180deg, rgb(15 159 154 / 0.035), transparent 22rem);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
   }
@@ -327,9 +329,9 @@ html.dark {
     align-items: center;
     gap: 0.75rem;
     color: var(--primary);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 

@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
-  ShieldCheck,
   Sparkles,
   Zap,
 } from "lucide-react";
@@ -81,22 +80,21 @@ export function PricingTeaser() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary">
               <Sparkles size={12} />
               TRANSPARENT & ACCESSIBLE PRICING
             </div>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl text-foreground">
-              Fixed-scope pricing engineered for business growth.
+              Clear, fixed-scope pricing.
             </h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              No hidden fees, no vague hourly rates. Every project starts with a documented scope,
-              milestone billing, and guaranteed post-launch support.
+              No hidden fees. Every project starts with a clear scope and post-launch support.
             </p>
 
             {/* Interactive Currency Switcher Bar */}
             <div className="mt-7 flex flex-col items-center gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/90 p-1.5 shadow-sm">
-                <div className="flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-muted-foreground">
+                <div className="flex items-center gap-1.5 px-3 py-1 text-sm font-semibold text-muted-foreground">
                   <Globe size={14} className="text-primary" />
                   <span>Currency:</span>
                 </div>
@@ -108,7 +106,7 @@ export function PricingTeaser() {
                       key={code}
                       type="button"
                       onClick={() => setCurrency(code)}
-                      className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all ${
+                      className={`rounded-full px-3.5 py-1.5 text-sm font-bold transition-all ${
                         active
                           ? "bg-primary text-primary-foreground shadow-sm"
                           : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -119,9 +117,6 @@ export function PricingTeaser() {
                   );
                 })}
               </div>
-              <p className="text-[11px] text-muted-foreground">
-                Click any currency above to see prices in your preferred region.
-              </p>
             </div>
           </div>
         </Reveal>
@@ -130,7 +125,7 @@ export function PricingTeaser() {
         <div className="mt-10 block sm:hidden">
           {/* Mobile Swipe Hint Badge & Slide Counter */}
           <div className="mb-3.5 flex items-center justify-between px-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-primary">
               <Sparkles size={12} />
               Swipe to view packages
             </span>
@@ -157,11 +152,11 @@ export function PricingTeaser() {
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wider text-primary">
+                      <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-primary">
                         {pkg.tag}
                       </span>
                       {pkg.popular && (
-                        <span className="flex items-center gap-1 text-[10px] font-bold text-primary">
+                        <span className="flex items-center gap-1 text-[0.75rem] font-bold text-primary">
                           <Zap size={11} /> Popular
                         </span>
                       )}
@@ -172,7 +167,7 @@ export function PricingTeaser() {
                     </h3>
 
                     <div className="mt-2.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <span className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground">
                         Starting from
                       </span>
                       <div className="mt-0.5">
@@ -191,10 +186,10 @@ export function PricingTeaser() {
                       </div>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{pkg.desc}</p>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{pkg.desc}</p>
                   </div>
 
-                  <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-xs font-bold text-primary">
+                  <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-sm font-bold text-primary">
                     <span>View full package</span>
                     <ArrowRight size={14} />
                   </div>
@@ -255,11 +250,11 @@ export function PricingTeaser() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wider text-primary">
+                    <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-primary">
                       {pkg.tag}
                     </span>
                     {pkg.popular && (
-                      <span className="flex items-center gap-1 text-[10px] font-bold text-primary">
+                      <span className="flex items-center gap-1 text-[0.75rem] font-bold text-primary">
                         <Zap size={11} /> Popular
                       </span>
                     )}
@@ -270,7 +265,7 @@ export function PricingTeaser() {
                   </h3>
 
                   <div className="mt-2.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground">
                       Starting from
                     </span>
                     <div className="mt-0.5">
@@ -289,10 +284,10 @@ export function PricingTeaser() {
                     </div>
                   </div>
 
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{pkg.desc}</p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{pkg.desc}</p>
                 </div>
 
-                <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-xs font-bold text-primary">
+                <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-sm font-bold text-primary">
                   <span>View full package</span>
                   <ArrowRight
                     size={14}
@@ -303,44 +298,14 @@ export function PricingTeaser() {
             </Reveal>
           ))}
         </div>
-
-        {/* Big Conversion Banner to /pricing */}
-        <Reveal delay={0.2} className="mt-12">
-          <div className="relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-r from-primary/15 via-card to-primary/10 p-8 text-center shadow-card md:p-12">
-            <div className="max-w-2xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary">
-                <ShieldCheck size={14} />
-                50% Milestone Billing • Post-Launch Support Included
-              </div>
-
-              <h3 className="mt-4 font-display text-2xl font-bold text-foreground md:text-3xl">
-                Compare All Pricing Packages & Currency Options
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
-                Explore detailed feature breakdowns, transparent milestone schedules, and custom
-                pricing options for your region.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href="/pricing"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
-                >
-                  <span>View All Pricing & Packages</span>
-                  <ArrowRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-xs font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
-                >
-                  Request Custom Quote
-                </Link>
-              </div>
-            </div>
-          </div>
+        <Reveal delay={0.2} className="mt-10 text-center">
+          <Link
+            href="/pricing"
+            className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
+          >
+            <span>View All Pricing</span>
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </Reveal>
       </div>
     </section>
