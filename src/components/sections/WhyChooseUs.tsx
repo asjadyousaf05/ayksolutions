@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import {
-  ArrowRight,
   Check,
   MessageSquareCheck,
   ShieldCheck,
@@ -31,22 +29,22 @@ const valueCards = [
   {
     icon: Target,
     title: "Business-First Approach",
-    body: "We begin with your goals, customers and challenges—not only the visual design.",
+    body: "We start with your goals and customers, not just the design.",
   },
   {
     icon: MessageSquareCheck,
     title: "Clear Communication",
-    body: "You always know what is being built, what comes next and when it will be delivered.",
+    body: "You always know what is being built and what comes next.",
   },
   {
     icon: TrendingUp,
     title: "Conversion-Focused Design",
-    body: "Every page is designed to guide visitors toward enquiries, bookings, calls or purchases.",
+    body: "Every page guides visitors toward enquiries, bookings or purchases.",
   },
   {
     icon: ShieldCheck,
     title: "Support After Launch",
-    body: "We remain available for improvements, maintenance and future business growth.",
+    body: "We stay available for improvements and maintenance after launch.",
   },
 ];
 
@@ -60,7 +58,7 @@ export function WhyChooseUs() {
         {/* Section Header */}
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary">
               <Sparkles size={12} />
               WHY NOVALIX
             </div>
@@ -84,7 +82,7 @@ export function WhyChooseUs() {
               <div>
                 <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-5">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-0.5 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-primary">
                       <Sparkles size={11} />
                       Built for Business Growth
                     </span>
@@ -98,7 +96,7 @@ export function WhyChooseUs() {
                   {novalixDelivers.map((item) => (
                     <div
                       key={item}
-                      className="flex items-start gap-2.5 text-xs font-medium text-foreground/90"
+                      className="flex items-start gap-2.5 text-sm font-medium leading-6 text-foreground/90"
                     >
                       <div className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                         <Check size={12} className="stroke-[2.5]" />
@@ -108,10 +106,6 @@ export function WhyChooseUs() {
                   ))}
                 </div>
               </div>
-
-              <div className="mt-8 border-t border-border/60 pt-4 text-xs font-semibold text-primary">
-                ✓ Fully engineered for conversion, speed, and business continuity.
-              </div>
             </div>
           </Reveal>
 
@@ -120,7 +114,7 @@ export function WhyChooseUs() {
             <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border/80 bg-muted/50 p-6 sm:p-8">
               <div>
                 <div className="border-b border-border/60 pb-5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-muted-foreground/20 bg-muted px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-muted-foreground/20 bg-muted px-3 py-0.5 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-muted-foreground">
                     Industry Reality
                   </span>
                   <h3 className="mt-2.5 font-display text-2xl font-semibold text-muted-foreground">
@@ -132,7 +126,7 @@ export function WhyChooseUs() {
                   {othersLack.map((item) => (
                     <div
                       key={item}
-                      className="flex items-center gap-3 text-xs font-medium text-muted-foreground"
+                      className="flex items-center gap-3 text-sm font-medium leading-6 text-muted-foreground"
                     >
                       <div className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-red-500/10 text-red-500/70">
                         <X size={12} className="stroke-[2.5]" />
@@ -141,10 +135,6 @@ export function WhyChooseUs() {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              <div className="mt-8 border-t border-border/60 pt-4 text-xs text-muted-foreground">
-                ✕ Generic deliverables often require costly re-builds later.
               </div>
             </div>
           </Reveal>
@@ -164,45 +154,13 @@ export function WhyChooseUs() {
                     <h4 className="mt-4 font-display text-lg font-semibold text-foreground transition-transform duration-300 group-hover:-translate-y-0.5">
                       {card.title}
                     </h4>
-                    <p className="mt-2 text-xs leading-5 text-muted-foreground">{card.body}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{card.body}</p>
                   </div>
                 </div>
               </Reveal>
             );
           })}
         </div>
-
-        {/* Section Call To Action */}
-        <Reveal delay={0.25}>
-          <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 text-center shadow-soft sm:flex-row sm:text-left md:p-8">
-            <div>
-              <h3 className="font-display text-xl font-semibold text-foreground md:text-2xl">
-                Ready to build something that actually supports your business?
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground md:text-sm">
-                Get a clear scope, transparent pricing, and a fast 7–14 day delivery timeline.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
-              >
-                <span>Discuss Your Project</span>
-                <ArrowRight
-                  size={16}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary/80 px-5 py-3 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
-              >
-                View Our Work
-              </Link>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

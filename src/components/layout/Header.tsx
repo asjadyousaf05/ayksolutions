@@ -52,7 +52,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
       <div
-        className={`mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 rounded-full border bg-white/95 px-4 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-[#111319]/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_48px_rgba(0,0,0,0.4)] sm:px-5 ${
+        className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border bg-white/95 px-4 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-[#111319]/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_48px_rgba(0,0,0,0.4)] sm:px-5 ${
           scrolled
             ? "border-border shadow-[0_14px_42px_rgb(16_17_20/0.12)]"
             : "border-foreground/10 shadow-[0_10px_34px_rgb(16_17_20/0.08)]"
@@ -75,9 +75,7 @@ export function Header() {
               className="relative h-auto w-9 object-contain"
             />
           </div>
-          <span className="font-display text-[0.95rem] font-bold uppercase tracking-wide">
-            Novalix
-          </span>
+          <span className="font-display text-lg font-bold uppercase tracking-wide">Novalix</span>
         </Link>
 
         {/* Desktop nav */}
@@ -87,7 +85,7 @@ export function Header() {
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`relative flex h-10 items-center px-3 text-sm font-semibold transition-colors ${
+              className={`relative flex h-10 items-center px-2.5 text-sm font-semibold transition-colors ${
                 isActive(link.href)
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -145,7 +143,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-navigation"
-          className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-border bg-card shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-[#111319]/95 lg:hidden"
+          className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-[#111319]/95 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 py-4">
             {links.map((l) => (

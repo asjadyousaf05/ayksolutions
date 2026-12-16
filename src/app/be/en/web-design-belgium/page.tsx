@@ -152,25 +152,25 @@ export default function WebDesignBelgiumPage() {
 
           {/* Language switcher */}
           <div className="mb-8 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               🇧🇪 English
             </span>
             <Link
               href="/be/fr/creation-site-web-belgique/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 Français
             </Link>
             <Link
               href="/be/nl/webdesign-belgie/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 Nederlands
             </Link>
           </div>
 
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
               <Sparkles size={12} aria-hidden="true" />
               Web Design Belgium
             </div>
@@ -180,7 +180,7 @@ export default function WebDesignBelgiumPage() {
             >
               Professional Web Design for Small Businesses in Belgium
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               We help Belgian startups, local businesses and service providers build credible,
               mobile-friendly websites that attract enquiries and present their services
               professionally. Fast delivery. Transparent pricing. Genuine support after launch.
@@ -227,7 +227,7 @@ export default function WebDesignBelgiumPage() {
             >
               What Is Included in Our Belgium Website Service
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
               Every website we deliver is designed around your business goals — not a generic
               template.
             </p>
@@ -241,7 +241,7 @@ export default function WebDesignBelgiumPage() {
                     className="mt-0.5 shrink-0 text-primary"
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-medium leading-5 text-foreground/90">{item}</span>
+                  <span className="text-sm font-medium leading-6 text-foreground/90">{item}</span>
                 </div>
               </Reveal>
             ))}
@@ -262,7 +262,7 @@ export default function WebDesignBelgiumPage() {
             >
               Is Your Current Website Losing Potential Customers?
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
               Visitors make quick decisions about a business. If your website is slow, difficult to
               use on mobile, outdated or unclear about what you offer, potential customers may leave
               before contacting you.
@@ -271,7 +271,7 @@ export default function WebDesignBelgiumPage() {
               <h3 className="font-display text-xl font-semibold text-foreground">
                 We Turn Your Website Into a Business Asset
               </h3>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+              <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
                 Novalix creates websites that present your Belgian business professionally, explain
                 your services clearly and guide visitors toward enquiries, bookings and purchases.
               </p>
@@ -299,7 +299,7 @@ export default function WebDesignBelgiumPage() {
             >
               Serving Small Businesses Across Belgium
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
               We work remotely with businesses throughout Belgium. No matter where your business is
               located, you can access the same quality website service.
             </p>
@@ -376,7 +376,7 @@ export default function WebDesignBelgiumPage() {
                 className="group border-b border-border p-6 last:border-b-0 open:bg-secondary/35"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                  <span className="font-display font-semibold text-sm">{f.q}</span>
+                  <span className="font-display font-semibold text-base">{f.q}</span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
@@ -407,7 +407,7 @@ export default function WebDesignBelgiumPage() {
                   Contact us to receive a clear recommendation and transparent pricing for your
                   Belgian business website.
                 </p>
-                <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+                <div className="mt-4 flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <span className="font-semibold text-foreground">
                     {businessIdentity.addressLabel}
                   </span>

@@ -117,7 +117,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-center">
             <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 <Sparkles size={12} />
                 SOFTWARE SERVICE
               </div>
@@ -173,7 +173,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     </div>
                     <span className="text-xs font-bold text-foreground">{service.title}</span>
                   </div>
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-500">
+                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-500">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Live System Simulation
                   </span>
@@ -215,7 +215,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <section className="mx-auto max-w-7xl px-6 py-20">
         <Reveal>
           <div className="max-w-3xl">
-            <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
               DELIVERABLES & CAPABILITIES
             </span>
             <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
@@ -242,9 +242,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   <h3 className="mt-4 font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
                 </div>
               </div>
             </Reveal>
@@ -257,11 +255,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 DELIVERY METHODOLOGY
               </span>
               <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl md:text-4xl">
-                Our Proven 5-Step Delivery Process
+                How We Deliver
               </h2>
               <p className="mt-3 text-sm text-muted-foreground">
                 Calm, predictable execution with clear milestones and weekly feedback loops.
@@ -281,12 +279,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     <h3 className="mt-3 font-display text-sm font-bold text-foreground">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
                       {step.description}
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-border/60 pt-3 text-[10px] font-semibold text-primary">
+                  <div className="mt-4 border-t border-border/60 pt-3 text-xs font-semibold text-primary">
                     Output: {step.output}
                   </div>
                 </div>
@@ -300,7 +298,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <section className="mx-auto max-w-4xl px-6 py-20">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-primary">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
               FREQUENTLY ASKED QUESTIONS
             </span>
             <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
@@ -315,13 +313,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               key={faq.q}
               className="group rounded-2xl border border-border bg-card p-6 open:bg-secondary/30 transition-colors"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-foreground">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-foreground">
                 <span>{faq.q}</span>
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{faq.a}</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{faq.a}</p>
             </details>
           ))}
         </div>
@@ -335,7 +333,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                 Ready to Start Your {service.title} Project?
               </h2>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground md:text-sm">
+              <p className="mt-3 text-sm leading-7 text-muted-foreground md:text-sm">
                 Discuss your goals with a senior developer today. Receive a clear scope, estimated
                 timeline, and fixed price proposal.
               </p>
@@ -343,7 +341,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
                 >
                   <span>Start Your Project</span>
                   <ArrowRight
@@ -353,7 +351,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-xs font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
                 >
                   Explore All Services
                 </Link>

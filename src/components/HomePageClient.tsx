@@ -121,7 +121,7 @@ function BrandIcon({ icon, color, name }: { icon?: SimpleIcon; color?: string; n
     );
   }
   return (
-    <span className="grid h-5 w-5 place-items-center rounded bg-primary/10 text-[10px] font-bold text-primary">
+    <span className="grid h-5 w-5 place-items-center rounded bg-primary/10 text-[0.75rem] font-bold text-primary">
       {name.slice(0, 2).toUpperCase()}
     </span>
   );
@@ -151,7 +151,6 @@ export default function Home() {
               src="/footer.png"
               alt=""
               fill
-              unoptimized
               sizes="100vw"
               className="block h-full w-full object-cover object-center dark:invert dark:hue-rotate-180"
             />
@@ -189,7 +188,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.22 }}
-                className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground md:text-base"
+                className="mt-5 max-w-xl text-base leading-8 text-muted-foreground md:text-lg"
               >
                 Novalix builds practical software for growing businesses. Explore Dine3D, our
                 restaurant platform.
@@ -231,9 +230,9 @@ export default function Home() {
                 {trustPills.map(({ icon: Icon, text }) => (
                   <div
                     key={text}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[11px] font-medium text-foreground shadow-soft"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-2 text-xs font-medium text-foreground shadow-soft"
                   >
-                    <Icon size={12} className="text-primary" aria-hidden="true" />
+                    <Icon size={14} className="text-primary" aria-hidden="true" />
                     {text}
                   </div>
                 ))}
@@ -250,12 +249,7 @@ export default function Home() {
                 >
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(205,4,11,0.18),transparent_30%),linear-gradient(180deg,#161616_0%,#0f0f10_100%)]" />
                   <div className="relative">
-                    <div className="flex justify-end">
-                      <span className="rounded-full border border-white/15 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-background/65 dark:text-white/65">
-                        Live preview
-                      </span>
-                    </div>
-                    <div className="relative mt-6">
+                    <div className="relative">
                       <motion.div
                         animate={{ y: [0, -8, 0] }}
                         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -269,11 +263,11 @@ export default function Home() {
                                 className="h-2.5 w-2.5 rounded-full bg-primary"
                                 aria-hidden="true"
                               />
-                              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                                Responsive design preview
+                              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                                Design preview
                               </span>
                             </div>
-                            <div className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground shadow-soft dark:bg-secondary">
+                            <div className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground shadow-soft dark:bg-secondary">
                               Mobile-first
                             </div>
                           </div>
@@ -283,7 +277,6 @@ export default function Home() {
                               alt="Novalix web development illustration with a computer and city skyline."
                               width={1716}
                               height={916}
-                              unoptimized
                               className="block w-full object-cover dark:invert dark:hue-rotate-180"
                               priority
                               sizes="(max-width: 768px) 100vw, 45vw"
@@ -331,7 +324,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-amber-600">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-amber-600">
                 <AlertTriangle size={12} />
                 Is your website working for your business?
               </div>
@@ -357,7 +350,7 @@ export default function Home() {
                   >
                     <span className="block h-2 w-2 rounded-full bg-red-500" />
                   </span>
-                  <p className="text-xs font-medium leading-5 text-foreground/85">{problem}</p>
+                  <p className="text-sm font-medium leading-6 text-foreground/85">{problem}</p>
                 </div>
               </Reveal>
             ))}
@@ -368,7 +361,7 @@ export default function Home() {
               <h3 className="font-display text-2xl font-semibold text-foreground md:text-3xl">
                 Software Built Around Your Business
               </h3>
-              <p className="mt-4 mx-auto max-w-2xl text-sm leading-7 text-muted-foreground">
+              <p className="mt-4 mx-auto max-w-2xl text-base leading-8 text-muted-foreground">
                 From restaurant POS to inventory and websites, we build tools people can use every
                 day.
               </p>
@@ -402,7 +395,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-6">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary">
                 <Sparkles size={12} aria-hidden="true" />
                 Our Services
               </div>
@@ -453,7 +446,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary">
                 <Zap size={12} aria-hidden="true" />
                 Fast-Launch Website Service
               </div>
@@ -495,12 +488,10 @@ export default function Home() {
                           </motion.div>
                         )}
                       </div>
-                      <h3 className="mt-3 font-display text-xs sm:text-sm font-semibold text-foreground">
+                      <h3 className="mt-3 font-display text-base font-semibold text-foreground">
                         {step.title}
                       </h3>
-                      <p className="mt-1.5 text-[11px] sm:text-xs leading-4 sm:leading-5 text-muted-foreground">
-                        {step.body}
-                      </p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.body}</p>
                     </div>
 
                     {/* Animated accent line */}
@@ -535,7 +526,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary mb-6">
               <Sparkles size={12} aria-hidden="true" />
               Start your project
             </div>
@@ -591,7 +582,7 @@ function FeaturedProjectsSection({ studies }: { studies: CaseStudy[] }) {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-border/60 pb-8">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.75rem] font-bold uppercase tracking-[0.22em] text-primary">
                 <Sparkles size={12} aria-hidden="true" />
                 Selected Client Work
               </div>
@@ -604,7 +595,7 @@ function FeaturedProjectsSection({ studies }: { studies: CaseStudy[] }) {
             </div>
             <Link
               href="/projects"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-xs font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary"
               aria-label={`View all ${caseStudies.length} projects`}
             >
               View All Projects ({caseStudies.length})

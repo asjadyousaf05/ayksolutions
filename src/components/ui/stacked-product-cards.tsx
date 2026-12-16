@@ -91,16 +91,16 @@ function StackedCardItem({ study, index, total, scrollYProgress, isActive }: Sta
         />
 
         {/* Status Badge */}
-        <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-soft">
+        <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-white/20 bg-black/60 backdrop-blur-md px-3 py-1 text-[0.75rem] sm:text-xs font-bold uppercase tracking-wider text-white shadow-soft">
           {study.status}
         </div>
 
         {/* Bottom Glass Pill on Card */}
         <div className="absolute bottom-4 left-4 right-4 z-20 hidden sm:flex items-center justify-between rounded-xl border border-white/20 bg-black/45 backdrop-blur-md px-4 py-2.5 text-white">
-          <span className="text-xs font-semibold tracking-wide truncate max-w-[70%]">
+          <span className="text-sm font-semibold tracking-wide truncate max-w-[70%]">
             {study.title}
           </span>
-          <span className="text-[10px] uppercase font-bold tracking-wider text-white/80 bg-primary/80 px-2.5 py-0.5 rounded-full">
+          <span className="text-[0.75rem] uppercase font-bold tracking-wider text-white/80 bg-primary/80 px-2.5 py-0.5 rounded-full">
             {study.category.split("·")[0].trim()}
           </span>
         </div>
@@ -174,7 +174,7 @@ export function StackedProductCards({ studies }: StackedProductCardsProps) {
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-3 sm:space-y-4"
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-primary">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-primary">
                     <Sparkles size={12} />0{activeStep + 1} / 0{studies.length} —{" "}
                     {activeStudy.category.split("·")[0].trim()}
                   </div>
@@ -183,14 +183,14 @@ export function StackedProductCards({ studies }: StackedProductCardsProps) {
                     {activeStudy.title}
                   </h3>
 
-                  <p className="text-xs sm:text-base leading-relaxed text-muted-foreground line-clamp-3 sm:line-clamp-4 max-w-lg">
+                  <p className="text-sm sm:text-base leading-7 text-muted-foreground line-clamp-3 max-w-lg">
                     {activeStudy.shortDescription}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center gap-3">
                     <Link
                       href={`/projects/${activeStudy.slug}`}
-                      className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-primary-foreground shadow-soft transition hover:bg-[#b8040b]"
+                      className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-bold text-primary-foreground shadow-soft transition hover:bg-[#b8040b]"
                     >
                       View Case Study
                       <ArrowRight
@@ -204,7 +204,7 @@ export function StackedProductCards({ studies }: StackedProductCardsProps) {
                         href={activeStudy.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
                       >
                         Live Site <ExternalLink size={13} />
                       </a>

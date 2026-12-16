@@ -87,9 +87,7 @@ export function CardTitle({ className, ...props }: CardTitleProps) {
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
 
 export function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return (
-    <p className={cn("text-xs leading-relaxed text-muted-foreground", className)} {...props} />
-  );
+  return <p className={cn("text-sm leading-6 text-muted-foreground", className)} {...props} />;
 }
 
 // ============================================================================
@@ -116,7 +114,7 @@ function WebsiteDevelopmentVisual({
           <span className="h-2 w-2 rounded-full bg-red-500/80" />
           <span className="h-2 w-2 rounded-full bg-amber-500/80" />
           <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
-          <span className="ml-2 h-2.5 w-24 rounded-full bg-secondary/80 text-[8px] font-mono text-muted-foreground/70 flex items-center px-1.5 truncate">
+          <span className="ml-2 h-5 w-32 rounded-full bg-secondary/80 text-[0.75rem] font-mono text-muted-foreground/70 flex items-center px-1.5 truncate">
             https://www.novalix.tech
           </span>
         </div>
@@ -155,7 +153,7 @@ function WebsiteDevelopmentVisual({
       </div>
 
       {/* Floating Speed & Responsive Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md transition-all duration-300 group-hover/animated-card:scale-105">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md transition-all duration-300 group-hover/animated-card:scale-105">
         <Laptop size={12} className="text-primary" />
         <span>Responsive 100%</span>
       </div>
@@ -181,9 +179,9 @@ function WebAppVisual({
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <LayoutDashboard size={14} className="text-[color:var(--accent-technical)]" />
-            <span className="text-[11px] font-bold text-foreground">SaaS Control Panel</span>
+            <span className="text-xs font-bold text-foreground">SaaS Control Panel</span>
           </div>
-          <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+          <span className="flex items-center gap-1 text-[0.75rem] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Live WS
           </span>
@@ -192,7 +190,7 @@ function WebAppVisual({
         {/* Dashboard Active Graph & Metrics */}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div className="rounded-lg bg-secondary/70 p-2 border border-border/40">
-            <span className="text-[9px] font-semibold text-muted-foreground uppercase">
+            <span className="text-[0.75rem] font-semibold text-muted-foreground uppercase">
               Active Users
             </span>
             <div className="text-sm font-extrabold text-foreground mt-0.5">14,892</div>
@@ -201,7 +199,7 @@ function WebAppVisual({
             </div>
           </div>
           <div className="rounded-lg bg-secondary/70 p-2 border border-border/40">
-            <span className="text-[9px] font-semibold text-muted-foreground uppercase">
+            <span className="text-[0.75rem] font-semibold text-muted-foreground uppercase">
               API Latency
             </span>
             <div className="text-sm font-extrabold text-[color:var(--accent-technical)] mt-0.5">
@@ -214,14 +212,14 @@ function WebAppVisual({
         </div>
 
         {/* Floating Endpoint Callout */}
-        <div className="mt-2.5 flex items-center justify-between rounded-lg bg-background border border-border/60 px-2.5 py-1.5 text-[10px] font-mono font-medium text-foreground">
+        <div className="mt-2.5 flex items-center justify-between rounded-lg bg-background border border-border/60 px-2.5 py-1.5 text-[0.75rem] font-mono font-medium text-foreground">
           <span className="text-emerald-600 font-bold">GET /api/v1/auth</span>
           <span className="text-muted-foreground">200 OK</span>
         </div>
       </div>
 
       {/* Floating Real-Time Sync Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
         <Database size={12} className="text-[color:var(--accent-technical)]" />
         <span>Realtime Sync</span>
       </div>
@@ -246,9 +244,9 @@ function WordPressVisual({
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <Globe size={14} className="text-blue-600" />
-            <span className="text-[11px] font-bold text-foreground">WP Gutenberg Engine</span>
+            <span className="text-xs font-bold text-foreground">WP Gutenberg Engine</span>
           </div>
-          <span className="text-[9px] font-bold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded-full">
             Custom Theme
           </span>
         </div>
@@ -258,7 +256,7 @@ function WordPressVisual({
           <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-500/5 p-2 transition-transform group-hover/animated-card:translate-x-1">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-blue-600" />
-              <span className="text-[10px] font-bold text-foreground">Hero Header Block</span>
+              <span className="text-[0.75rem] font-bold text-foreground">Hero Header Block</span>
             </div>
             <CheckCircle2 size={12} className="text-blue-600" />
           </div>
@@ -266,7 +264,7 @@ function WordPressVisual({
           <div className="flex items-center justify-between rounded-lg border border-border/60 bg-secondary/60 p-2 transition-transform group-hover/animated-card:translate-x-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="text-[10px] font-bold text-foreground">WooCommerce Grid</span>
+              <span className="text-[0.75rem] font-bold text-foreground">WooCommerce Grid</span>
             </div>
             <CheckCircle2 size={12} className="text-emerald-500" />
           </div>
@@ -274,7 +272,7 @@ function WordPressVisual({
       </div>
 
       {/* Floating Security Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
         <ShieldCheck size={12} className="text-blue-600" />
         <span>Hardened Security</span>
       </div>
@@ -299,9 +297,9 @@ function EcommerceVisual({
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <ShoppingBag size={14} className="text-emerald-600" />
-            <span className="text-[11px] font-bold text-foreground">Shopify Storefront</span>
+            <span className="text-xs font-bold text-foreground">Shopify Storefront</span>
           </div>
-          <span className="text-[9px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
             +88.4% Conv.
           </span>
         </div>
@@ -313,7 +311,7 @@ function EcommerceVisual({
           <div className="flex-1">
             <div className="text-xs font-bold text-foreground">Premium Product</div>
             <div className="text-sm font-extrabold text-emerald-600 mt-0.5">$199.00</div>
-            <div className="mt-1 flex items-center gap-1 text-[9px] text-muted-foreground">
+            <div className="mt-1 flex items-center gap-1 text-[0.75rem] text-muted-foreground">
               <CreditCard size={10} className="text-emerald-600" />
               <span>Apple Pay & Stripe</span>
             </div>
@@ -322,7 +320,7 @@ function EcommerceVisual({
       </div>
 
       {/* Floating Checkout Success Alert */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
         <Sparkles size={12} className="text-emerald-600" />
         <span>Instant Checkout</span>
       </div>
@@ -347,9 +345,9 @@ function CustomSoftwareVisual({
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <Cpu size={14} className="text-purple-600" />
-            <span className="text-[11px] font-bold text-foreground">Microservices Mesh</span>
+            <span className="text-xs font-bold text-foreground">Microservices Mesh</span>
           </div>
-          <span className="text-[9px] font-bold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-full">
             Fault-Tolerant
           </span>
         </div>
@@ -357,15 +355,15 @@ function CustomSoftwareVisual({
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105">
             <Server size={14} className="mx-auto text-purple-600" />
-            <span className="mt-1 block text-[9px] font-bold text-foreground">API Gateway</span>
+            <span className="mt-1 block text-[0.75rem] font-bold text-foreground">API Gateway</span>
           </div>
           <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105 delay-75">
             <Cpu size={14} className="mx-auto text-purple-600" />
-            <span className="mt-1 block text-[9px] font-bold text-foreground">Auth Worker</span>
+            <span className="mt-1 block text-[0.75rem] font-bold text-foreground">Auth Worker</span>
           </div>
           <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105 delay-150">
             <Database size={14} className="mx-auto text-purple-600" />
-            <span className="mt-1 block text-[9px] font-bold text-foreground">
+            <span className="mt-1 block text-[0.75rem] font-bold text-foreground">
               Postgres Cluster
             </span>
           </div>
@@ -373,7 +371,7 @@ function CustomSoftwareVisual({
       </div>
 
       {/* Floating Architecture Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
         <Zap size={12} className="text-purple-600" />
         <span>10x Throughput</span>
       </div>
@@ -398,9 +396,9 @@ function InventoryVisual({
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <PackageSearch size={14} className="text-amber-600" />
-            <span className="text-[11px] font-bold text-foreground">Stock Scanner</span>
+            <span className="text-xs font-bold text-foreground">Stock Scanner</span>
           </div>
-          <span className="text-[9px] font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-full">
             100% SKU Sync
           </span>
         </div>
@@ -409,7 +407,7 @@ function InventoryVisual({
         <div className="relative mt-3 rounded-lg border border-border/60 bg-secondary/70 p-2.5">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[10px] font-bold text-foreground">Warehouse Central A</div>
+              <div className="text-[0.75rem] font-bold text-foreground">Warehouse Central A</div>
               <div className="text-xs font-extrabold text-amber-600 mt-0.5">
                 1,420 Units Available
               </div>
@@ -423,7 +421,7 @@ function InventoryVisual({
       </div>
 
       {/* Floating Stock Sync Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[10px] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
         <PackageSearch size={12} className="text-amber-600" />
         <span>Multi-Warehouse</span>
       </div>
@@ -497,12 +495,12 @@ export function AnimatedServiceCard({
       <h3 className="mt-4 font-display text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
         {title}
       </h3>
-      <p className="mt-1.5 text-sm leading-5 text-muted-foreground">{short}</p>
-      <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
+      <p className="mt-2 text-base leading-7 text-muted-foreground">{short}</p>
+      <ul className="mb-6 mt-4 flex flex-wrap gap-x-3 gap-y-2">
         {bullets.map((bullet) => (
           <li
             key={bullet}
-            className="flex items-center gap-1.5 text-[11px] font-medium text-foreground/75"
+            className="flex items-center gap-2 text-sm font-medium leading-6 text-foreground/80"
           >
             <Check size={12} className="shrink-0 text-primary" aria-hidden="true" />
             {bullet}

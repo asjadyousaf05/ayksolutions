@@ -90,7 +90,7 @@ export default function InsightsPage() {
         <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
         <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-14 md:pt-32 md:pb-20">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
               <Sparkles size={12} aria-hidden="true" />
               Novalix Insights
             </div>
@@ -100,10 +100,9 @@ export default function InsightsPage() {
             >
               Web Design Insights for Small Businesses
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-              Practical guides on website design, SEO, ecommerce and online presence — written for
-              small business owners in Belgium, Saudi Arabia, Europe and Australia. No jargon, no
-              filler. Just honest, actionable information.
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+              Practical guides on web design, SEO and ecommerce for small business owners. No
+              jargon, no filler.
             </p>
           </Reveal>
         </div>
@@ -152,19 +151,19 @@ export default function InsightsPage() {
               <Reveal key={article.title} delay={i * 0.06}>
                 <article className="group relative flex flex-col h-full rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30">
                   {article.comingSoon && (
-                    <span className="absolute top-4 right-4 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                    <span className="absolute top-4 right-4 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-700">
                       Coming Soon
                     </span>
                   )}
                   <div className="mb-3">
-                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
                       {article.category}
                     </span>
                   </div>
                   <h3 className="font-display font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
                     {article.title}
                   </h3>
-                  <p className="mt-3 text-xs leading-5 text-muted-foreground flex-1">
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground flex-1">
                     {article.description}
                   </p>
                   <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
@@ -190,9 +189,7 @@ export default function InsightsPage() {
               Get Notified When New Articles Publish
             </h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              We publish practical guides on web design, SEO and online business for small
-              businesses in Belgium, Saudi Arabia, Europe and Australia. Contact us to be added to
-              our notification list.
+              Contact us to be added to the notification list.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -200,12 +197,6 @@ export default function InsightsPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-[#b8040b]"
               >
                 Contact Us <ArrowRight size={15} />
-              </Link>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
-              >
-                Back to Home
               </Link>
             </div>
           </Reveal>

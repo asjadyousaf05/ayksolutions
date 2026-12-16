@@ -164,19 +164,19 @@ export default function WebDesignSaudiArabiaPage() {
 
           {/* Language switcher */}
           <div className="mb-8 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               🇸🇦 English
             </span>
             <Link
               href="/sa/ar/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇸🇦 عربي
             </Link>
           </div>
 
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
               <Sparkles size={12} aria-hidden="true" />
               Web Design Saudi Arabia
             </div>
@@ -186,7 +186,7 @@ export default function WebDesignSaudiArabiaPage() {
             >
               Professional Websites for Businesses in Saudi Arabia
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               We build fast, modern and bilingual-ready business websites for growing companies in
               Saudi Arabia. Arabic and English capability, mobile-first design, and genuine support
               after launch — delivered remotely to businesses across the Kingdom.
@@ -229,7 +229,7 @@ export default function WebDesignSaudiArabiaPage() {
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-2 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
                   <Globe size={12} aria-hidden="true" />
                   Bilingual Arabic–English
                 </div>
@@ -281,7 +281,7 @@ export default function WebDesignSaudiArabiaPage() {
                       className="mt-0.5 shrink-0 text-primary"
                       aria-hidden="true"
                     />
-                    <span className="text-xs font-medium leading-5 text-foreground/90">{item}</span>
+                    <span className="text-sm font-medium leading-6 text-foreground/90">{item}</span>
                   </div>
                 ))}
               </div>
@@ -303,7 +303,7 @@ export default function WebDesignSaudiArabiaPage() {
             >
               Industries We Serve in Saudi Arabia
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
               We work with businesses across a wide range of sectors throughout the Kingdom.
             </p>
           </Reveal>
@@ -314,7 +314,7 @@ export default function WebDesignSaudiArabiaPage() {
                   <h3 className="font-display font-semibold text-foreground text-sm">
                     {sector.name}
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{sector.desc}</p>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{sector.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -373,7 +373,7 @@ export default function WebDesignSaudiArabiaPage() {
                 className="group border-b border-border p-6 last:border-b-0 open:bg-secondary/35"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                  <span className="font-display font-semibold text-sm">{f.q}</span>
+                  <span className="font-display font-semibold text-base">{f.q}</span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
@@ -404,7 +404,7 @@ export default function WebDesignSaudiArabiaPage() {
                   Contact us for a clear recommendation, transparent pricing and fast delivery for
                   your Saudi Arabia website project.
                 </p>
-                <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+                <div className="mt-4 flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <span className="font-semibold text-foreground">
                     {businessIdentity.addressLabel}
                   </span>

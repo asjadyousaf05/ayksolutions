@@ -342,19 +342,15 @@ export function PricingSection() {
         {/* Section Intro Header */}
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary">
               <Sparkles size={12} />
               SIMPLE & TRANSPARENT PRICING
             </div>
             <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl text-foreground">
               Choose the Right Plan for Your Business
             </h1>
-            <p className="mt-4 text-base font-semibold text-foreground">
-              Professional digital solutions at transparent, globally competitive prices.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Choose your preferred currency and explore a package designed around real business
-              outcomes.
+            <p className="mt-4 text-lg leading-8 text-muted-foreground">
+              Transparent, fixed-scope packages. Choose your currency below.
             </p>
 
             {/* Currency Switcher */}
@@ -379,7 +375,7 @@ export function PricingSection() {
                   );
                 })}
               </div>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Currency values are estimates. Final quotations are confirmed before the project
                 begins.
               </p>
@@ -402,13 +398,9 @@ export function PricingSection() {
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <h4 className="font-display text-sm font-bold text-foreground">{item.title}</h4>
-                    <span className="font-mono text-[10px] font-bold text-primary">0{idx + 1}</span>
+                    <span className="font-mono text-xs font-bold text-primary">0{idx + 1}</span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.body}</p>
-                  <div className="mt-2.5 flex items-center gap-1.5 border-t border-border/50 pt-2 text-[10px] font-semibold text-primary/85">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                    <span>Included in all plans</span>
-                  </div>
+                  <p className="mt-1 text-sm leading-7 text-muted-foreground">{item.body}</p>
                 </div>
               </div>
             );
@@ -429,7 +421,7 @@ export function PricingSection() {
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
                         <Icon size={19} />
                       </div>
-                      <span className="font-mono text-[10px] font-bold tracking-wider text-muted-foreground/60">
+                      <span className="font-mono text-xs font-bold tracking-wider text-muted-foreground/60">
                         0{idx + 1}
                       </span>
                     </div>
@@ -438,14 +430,7 @@ export function PricingSection() {
                       {item.title}
                     </h4>
 
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-1.5 border-t border-border/50 pt-3 text-[10px] font-semibold text-primary/85">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                    <span>Included in all plans</span>
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
                   </div>
                 </div>
               </Reveal>
@@ -457,7 +442,7 @@ export function PricingSection() {
         <div className="mt-10 block md:hidden">
           {/* Mobile Swipe Hint Badge & Slide Counter */}
           <div className="mb-3.5 flex items-center justify-between px-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
               <Sparkles size={12} />
               Swipe to view plans
             </span>
@@ -487,14 +472,14 @@ export function PricingSection() {
 
                   <div>
                     {plan.popular && (
-                      <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-sm">
+                      <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-sm">
                         <Zap size={11} />
                         MOST POPULAR
                       </div>
                     )}
 
                     <h3 className="font-display text-xl font-bold text-foreground">{plan.title}</h3>
-                    <p className="mt-2 text-xs leading-5 text-muted-foreground min-h-[2.5rem]">
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground min-h-[2.5rem]">
                       {plan.subtitle}
                     </p>
 
@@ -522,7 +507,7 @@ export function PricingSection() {
                       {plan.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-start gap-2.5 text-xs text-foreground/88"
+                          className="flex items-start gap-2.5 text-sm leading-6 text-foreground/90"
                         >
                           <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                             <Check size={11} className="stroke-[2.5]" />
@@ -546,7 +531,7 @@ export function PricingSection() {
                       <ArrowRight size={14} />
                     </Link>
 
-                    <div className="mt-3.5 space-y-1 text-center text-[11px] font-semibold text-muted-foreground">
+                    <div className="mt-3.5 space-y-1 text-center text-sm font-semibold text-muted-foreground">
                       <p className="text-primary/90">✓ Clear deliverables</p>
                       <p>✓ No hidden development charges</p>
                       {plan.trustTag && (
@@ -618,14 +603,14 @@ export function PricingSection() {
 
                 <div>
                   {plan.popular && (
-                    <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-sm">
+                    <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-sm">
                       <Zap size={11} />
                       MOST POPULAR
                     </div>
                   )}
 
                   <h3 className="font-display text-xl font-bold text-foreground">{plan.title}</h3>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground min-h-[2.5rem]">
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground min-h-[2.5rem]">
                     {plan.subtitle}
                   </p>
 
@@ -653,7 +638,7 @@ export function PricingSection() {
                     {plan.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-start gap-2.5 text-xs text-foreground/88"
+                        className="flex items-start gap-2.5 text-sm leading-6 text-foreground/90"
                       >
                         <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                           <Check size={11} className="stroke-[2.5]" />
@@ -680,7 +665,7 @@ export function PricingSection() {
                     />
                   </Link>
 
-                  <div className="mt-3.5 space-y-1 text-center text-[11px] font-semibold text-muted-foreground">
+                  <div className="mt-3.5 space-y-1 text-center text-sm font-semibold text-muted-foreground">
                     <p className="text-primary/90">✓ Clear deliverables</p>
                     <p>✓ No hidden development charges</p>
                     {plan.trustTag && (
@@ -699,19 +684,19 @@ export function PricingSection() {
             <div className="absolute right-6 top-6 -z-10 h-32 w-32 rounded-full bg-primary/10 blur-2xl pointer-events-none" />
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary">
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   <Lock size={12} />
                   Start With Confidence
                 </div>
                 <h3 className="mt-2.5 font-display text-xl font-bold text-foreground md:text-2xl">
                   Pay as Work Progresses — Not All Upfront
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                <p className="mt-2 text-sm leading-7 text-muted-foreground md:text-sm">
                   You do not need to pay the complete project price before work begins. Most
                   projects start with a 50% upfront payment, followed by the remaining payment after
                   the agreed work has been completed and reviewed.
                 </p>
-                <p className="mt-2 text-[11px] text-muted-foreground italic">
+                <p className="mt-2 text-xs text-muted-foreground italic">
                   Payment terms may vary for larger, longer or custom projects and will always be
                   confirmed in the project proposal.
                 </p>
@@ -740,13 +725,13 @@ export function PricingSection() {
           <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-6 shadow-card md:p-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-3xl">
-                <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-primary">
+                <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                   ENTERPRISE & CUSTOM
                 </span>
                 <h3 className="mt-2.5 font-display text-2xl font-semibold text-foreground md:text-3xl">
                   Need Something More Advanced?
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+                <p className="mt-2 text-sm leading-7 text-muted-foreground md:text-sm">
                   Planning a SaaS platform, marketplace, restaurant system, custom dashboard, mobile
                   application or AI-powered business product? We can prepare a tailored solution
                   based on your requirements.
@@ -759,7 +744,7 @@ export function PricingSection() {
               <div className="flex flex-col items-start gap-3 shrink-0 sm:flex-row sm:items-center">
                 <Link
                   href="/contact?plan=Custom%20Solution"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
                 >
                   <span>Request a Custom Quote</span>
                   <ArrowRight
@@ -782,7 +767,7 @@ export function PricingSection() {
         <Reveal delay={0.22} className="mt-16">
           <div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-soft md:p-10">
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 TRANSPARENT PROCESS
               </span>
               <h3 className="mt-2 font-display text-2xl font-semibold text-foreground md:text-3xl">
@@ -791,7 +776,7 @@ export function PricingSection() {
               <p className="mt-2 text-sm font-semibold text-primary">
                 No confusing process. No unexpected charges. No disappearing after payment.
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 From the first discussion to the final launch, every stage is handled with clear
                 communication, defined deliverables and visible progress.
               </p>
@@ -812,7 +797,7 @@ export function PricingSection() {
                   <h4 className="mt-3 font-display text-base font-bold text-foreground">
                     {step.title}
                   </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.body}</p>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{step.body}</p>
                 </div>
               ))}
             </div>
@@ -823,7 +808,7 @@ export function PricingSection() {
         <Reveal delay={0.25} className="mt-16">
           <div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-soft md:p-8">
             <div className="text-center max-w-2xl mx-auto">
-              <span className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 ONGOING MAINTENANCE & CARE
               </span>
               <h3 className="mt-2 font-display text-2xl font-semibold text-foreground">
@@ -846,7 +831,7 @@ export function PricingSection() {
                     </h4>
                     <span className="text-sm font-bold text-primary">
                       {formatPrice(care.priceUSD, currency)}
-                      <span className="text-[10px] text-muted-foreground">/mo</span>
+                      <span className="text-sm text-muted-foreground">/mo</span>
                     </span>
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
@@ -882,13 +867,13 @@ export function PricingSection() {
         <Reveal delay={0.3} className="mt-16">
           <div className="rounded-[1.75rem] border border-border/80 bg-card p-6 shadow-soft md:p-8">
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 OUR COMMITMENT
               </span>
               <h3 className="mt-2 font-display text-2xl font-semibold text-foreground md:text-3xl">
                 Built Around Clarity, Quality and Accountability
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+              <p className="mt-2 text-sm leading-7 text-muted-foreground md:text-sm">
                 Our responsibility does not end when the design looks good. We focus on responsive
                 performance, reliable functionality, clear communication and a smooth launch
                 experience.
@@ -909,7 +894,7 @@ export function PricingSection() {
                     <h4 className="mt-3 font-display text-base font-bold text-foreground">
                       {g.title}
                     </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{g.body}</p>
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{g.body}</p>
                   </div>
                 );
               })}
@@ -952,7 +937,7 @@ export function PricingSection() {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 pt-0 text-xs leading-relaxed text-muted-foreground border-t border-border/50">
+                      <div className="px-5 pb-5 pt-0 text-sm leading-7 text-muted-foreground border-t border-border/50">
                         {faq.a}
                       </div>
                     )}
@@ -970,7 +955,7 @@ export function PricingSection() {
               <h3 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                 Not Sure Which Package Fits Your Business?
               </h3>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground md:text-sm">
+              <p className="mt-3 text-sm leading-7 text-muted-foreground md:text-sm">
                 Tell us what you are planning, and we will recommend the most suitable approach
                 without pushing unnecessary features.
               </p>
@@ -978,7 +963,7 @@ export function PricingSection() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
                 >
                   <span>Get a Free Project Consultation</span>
                   <ArrowRight
@@ -988,13 +973,13 @@ export function PricingSection() {
                 </Link>
                 <Link
                   href="/contact?plan=Custom%20Quote"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-xs font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
                 >
                   Request a Custom Quote
                 </Link>
               </div>
 
-              <p className="mt-4 text-[11px] text-muted-foreground">
+              <p className="mt-4 text-xs text-muted-foreground">
                 No obligation. No hidden consultation fee. Just a clear discussion about your
                 project.
               </p>

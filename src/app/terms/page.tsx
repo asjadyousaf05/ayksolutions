@@ -30,9 +30,9 @@ export default function TermsPage() {
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
 
-      <div className="mt-10 space-y-8 text-sm leading-7 text-muted-foreground">
+      <div className="mt-10 space-y-10 text-base leading-8 text-muted-foreground">
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             1. About These Terms
           </h2>
           <p className="mt-3">
@@ -46,7 +46,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             2. Use of the Website
           </h2>
           <p className="mt-3">
@@ -56,7 +56,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             3. Intellectual Property
           </h2>
           <p className="mt-3">
@@ -67,7 +67,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             4. Service Enquiries
           </h2>
           <p className="mt-3">
@@ -78,7 +78,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             5. Limitation of Liability
           </h2>
           <p className="mt-3">
@@ -89,7 +89,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">6. Governing Law</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">6. Governing Law</h2>
           <p className="mt-3">
             These terms are governed by the laws of Belgium. Any disputes shall be subject to the
             exclusive jurisdiction of the Belgian courts.
@@ -97,7 +97,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">7. Changes</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">7. Changes</h2>
           <p className="mt-3">
             We reserve the right to update these terms at any time. Continued use of the website
             after changes are published constitutes acceptance of the updated terms.
@@ -105,7 +105,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">8. Contact</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">8. Contact</h2>
           <p className="mt-3">
             For questions about these terms:{" "}
             <a href={`mailto:${businessIdentity.email}`} className="text-primary hover:underline">
