@@ -137,6 +137,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                   alt={project.altText}
                   width={1400}
                   height={800}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  quality={80}
                   className="w-full object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
                   priority
                 />
@@ -228,6 +230,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         alt={`${project.title} screenshot ${idx + 1}`}
                         width={600}
                         height={400}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        quality={80}
                         className="w-full object-cover transition-transform duration-500 hover:scale-105"
                       />
                     </div>
