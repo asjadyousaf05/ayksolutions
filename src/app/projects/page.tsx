@@ -135,6 +135,7 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
           alt={project.altText}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          quality={80}
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />

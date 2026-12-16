@@ -152,6 +152,7 @@ export default function Home() {
               alt=""
               fill
               sizes="100vw"
+              quality={70}
               className="block h-full w-full object-cover object-center dark:invert dark:hue-rotate-180"
             />
           </div>
@@ -280,6 +281,7 @@ export default function Home() {
                               className="block w-full object-cover dark:invert dark:hue-rotate-180"
                               priority
                               sizes="(max-width: 768px) 100vw, 45vw"
+                              quality={80}
                             />
                           </div>
                         </div>

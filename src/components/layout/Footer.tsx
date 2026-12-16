@@ -236,6 +236,7 @@ export function Footer() {
           alt=""
           fill
           sizes="100vw"
+          quality={70}
           className="object-cover object-bottom dark:invert dark:hue-rotate-180"
         />
       </div>

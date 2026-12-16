@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { posts } from "@/data/posts";
 
 export const metadata: Metadata = {
   title: "Web Design Insights for Small Businesses | Novalix",
   description:
     "Practical guides on website design, SEO, ecommerce and online presence for small businesses in Belgium, Saudi Arabia, Europe and Australia.",
-  robots: { index: false, follow: true },
   alternates: {
     canonical: "https://www.novalix.tech/insights/",
   },
@@ -43,14 +43,6 @@ const upcomingArticles = [
     description:
       "A practical comparison of Shopify and custom-built online stores — comparing cost, flexibility, maintenance and long-term value.",
     readTime: "8 min read",
-    comingSoon: true,
-  },
-  {
-    category: "Website Design",
-    title: "Five Signs Your Website Is Costing Your Business Customers",
-    description:
-      "Common website problems that drive potential customers away — and practical ways to fix them without a full rebuild.",
-    readTime: "6 min read",
     comingSoon: true,
   },
   {
@@ -127,7 +119,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* ── COMING SOON ARTICLES ──────────────────────────────────────────── */}
+      {/* ── ARTICLES ──────────────────────────────────────────────────────── */}
       <section
         aria-labelledby="articles-heading"
         className="border-t border-border/60 bg-background py-20"
@@ -138,15 +130,43 @@ export default function InsightsPage() {
               id="articles-heading"
               className="font-display text-2xl font-semibold text-foreground"
             >
-              Upcoming Articles
+              Latest Articles
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Our first articles are being written. Subscribe below to be notified when they
-              publish.
+              New practical guides for small business owners, published regularly.
             </p>
           </Reveal>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 0.06}>
+                <Link
+                  href={`/insights/${post.slug}/`}
+                  className="group relative flex flex-col h-full rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30"
+                >
+                  <div className="mb-3">
+                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
+                      {post.category}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground flex-1">
+                    {post.description}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-2">
+                      <Clock size={12} aria-hidden="true" />
+                      {post.readTime}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                      Read article <ArrowRight size={13} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
             {upcomingArticles.map((article, i) => (
               <Reveal key={article.title} delay={i * 0.06}>
                 <article className="group relative flex flex-col h-full rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30">
@@ -186,10 +206,11 @@ export default function InsightsPage() {
           <Reveal>
             <BookOpen size={32} className="mx-auto text-primary mb-4" aria-hidden="true" />
             <h2 id="notify-heading" className="font-display text-2xl font-semibold text-foreground">
-              Get Notified When New Articles Publish
+              Want Guides Like These for Your Business?
             </h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              Contact us to be added to the notification list.
+              Tell us about your business and we will point you to the articles and services that
+              fit your next step.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
