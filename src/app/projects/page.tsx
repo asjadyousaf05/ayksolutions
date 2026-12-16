@@ -250,9 +250,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 The Challenge
               </h3>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                {project.challenge}
-              </p>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">{project.challenge}</p>
             </div>
           )}
 
@@ -262,9 +260,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Our Approach
               </h3>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                {project.approach}
-              </p>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">{project.approach}</p>
             </div>
           )}
 
@@ -274,9 +270,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 What We Delivered
               </h3>
-              <p className="mt-2 text-sm leading-7 text-foreground/90">
-                {project.whatWeDelivered}
-              </p>
+              <p className="mt-2 text-sm leading-7 text-foreground/90">{project.whatWeDelivered}</p>
             </div>
           )}
 
@@ -332,9 +326,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
           {/* Final Experience / Value Statement */}
           {project.valueStatement && (
             <div className="rounded-2xl border border-primary/25 bg-primary/10 p-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                Value
-              </h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Value</h3>
               <p className="mt-1.5 text-sm leading-7 font-medium text-foreground">
                 {project.valueStatement}
               </p>

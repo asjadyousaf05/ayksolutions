@@ -242,9 +242,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   <h3 className="mt-4 font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
                 </div>
               </div>
             </Reveal>

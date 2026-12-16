@@ -75,9 +75,7 @@ export function Header() {
               className="relative h-auto w-9 object-contain"
             />
           </div>
-          <span className="font-display text-lg font-bold uppercase tracking-wide">
-            Novalix
-          </span>
+          <span className="font-display text-lg font-bold uppercase tracking-wide">Novalix</span>
         </Link>
 
         {/* Desktop nav */}

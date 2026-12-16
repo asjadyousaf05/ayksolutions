@@ -235,7 +235,6 @@ export function Footer() {
           src="/footer.png"
           alt=""
           fill
-          unoptimized
           sizes="100vw"
           className="object-cover object-bottom dark:invert dark:hue-rotate-180"
         />

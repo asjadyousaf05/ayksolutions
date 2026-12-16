@@ -87,9 +87,7 @@ export function CardTitle({ className, ...props }: CardTitleProps) {
 type CardDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
 
 export function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return (
-    <p className={cn("text-sm leading-6 text-muted-foreground", className)} {...props} />
-  );
+  return <p className={cn("text-sm leading-6 text-muted-foreground", className)} {...props} />;
 }
 
 // ============================================================================

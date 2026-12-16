@@ -3,14 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Globe,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Globe, Sparkles, Zap } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { currencies, type CurrencyCode, formatPrice } from "@/components/sections/PricingSection";
 

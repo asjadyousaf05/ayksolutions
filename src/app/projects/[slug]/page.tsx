@@ -188,9 +188,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className="space-y-8">
           <Reveal>
             <article className="professional-card rounded-[1.75rem] p-8">
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                Overview
-              </h2>
+              <h2 className="font-display text-2xl font-semibold text-foreground">Overview</h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
                 {project.longDescription}
               </p>
@@ -199,9 +197,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
           <Reveal delay={0.08}>
             <article className="professional-card rounded-[1.75rem] p-8">
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                Features
-              </h2>
+              <h2 className="font-display text-2xl font-semibold text-foreground">Features</h2>
               <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
                 {project.features.map((feature) => (
                   <div key={feature} className="flex items-start gap-3 text-sm text-foreground/88">
@@ -219,9 +215,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <article className="professional-card rounded-[1.75rem] p-8">
                 <div className="flex items-center gap-2 mb-6">
                   <ImageIcon size={18} className="text-primary" />
-                  <h2 className="font-display text-2xl font-semibold text-foreground">
-                    Gallery
-                  </h2>
+                  <h2 className="font-display text-2xl font-semibold text-foreground">Gallery</h2>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {project.gallery.map((imgSrc, idx) => (

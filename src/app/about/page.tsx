@@ -124,8 +124,8 @@ export default function AboutPage() {
               Professional software work should feel clear from the first call.
             </h2>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              We explain tradeoffs, show progress early, and leave you with a system your team
-              can own.
+              We explain tradeoffs, show progress early, and leave you with a system your team can
+              own.
             </p>
           </div>
         </Reveal>
@@ -154,8 +154,8 @@ export default function AboutPage() {
                 We design the full operating experience, not just the visible pages.
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
-                Software also needs to be fast, reliable, secure, and understandable to the
-                people who run it.
+                Software also needs to be fast, reliable, secure, and understandable to the people
+                who run it.
               </p>
             </div>
           </Reveal>

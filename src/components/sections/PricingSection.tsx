@@ -430,9 +430,7 @@ export function PricingSection() {
                       {item.title}
                     </h4>
 
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {item.body}
-                    </p>
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
                   </div>
                 </div>
               </Reveal>

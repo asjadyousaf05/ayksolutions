@@ -151,7 +151,6 @@ export default function Home() {
               src="/footer.png"
               alt=""
               fill
-              unoptimized
               sizes="100vw"
               className="block h-full w-full object-cover object-center dark:invert dark:hue-rotate-180"
             />
@@ -278,7 +277,6 @@ export default function Home() {
                               alt="Novalix web development illustration with a computer and city skyline."
                               width={1716}
                               height={916}
-                              unoptimized
                               className="block w-full object-cover dark:invert dark:hue-rotate-180"
                               priority
                               sizes="(max-width: 768px) 100vw, 45vw"
@@ -493,9 +491,7 @@ export default function Home() {
                       <h3 className="mt-3 font-display text-base font-semibold text-foreground">
                         {step.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                        {step.body}
-                      </p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.body}</p>
                     </div>
 
                     {/* Animated accent line */}
