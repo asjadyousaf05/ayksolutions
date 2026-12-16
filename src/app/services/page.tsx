@@ -21,31 +21,31 @@ const process = [
     step: "01",
     icon: ClipboardCheck,
     title: "Discovery and scope",
-    body: "We clarify the business goal, users, risks, integrations, and the exact first release that should be built.",
+    body: "Goals, users, risks and the exact first release — agreed up front.",
   },
   {
     step: "02",
     icon: Layers3,
     title: "Design system and prototype",
-    body: "You see the product before code starts: flows, responsive layouts, key states, and content hierarchy.",
+    body: "See flows and layouts before code starts.",
   },
   {
     step: "03",
     icon: Gauge,
     title: "Weekly build cycles",
-    body: "Production code, working demos, short feedback loops, and clear progress against the agreed roadmap.",
+    body: "Working demos and short feedback loops, every week.",
   },
   {
     step: "04",
     icon: LockKeyhole,
     title: "Launch hardening",
-    body: "Performance, SEO, analytics, accessibility, security basics, QA, deployment, and handover documentation.",
+    body: "Performance, SEO, accessibility, QA and handover docs.",
   },
   {
     step: "05",
     icon: Rocket,
     title: "Improve and support",
-    body: "After launch, we monitor, refine, add features, and help your team keep moving with confidence.",
+    body: "Monitoring, refinements and new features after launch.",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function ServicesPage() {
             <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
               POS, Inventory and Web Systems
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               We build tools for sales, stock and online growth, tailored to your business.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -93,7 +93,7 @@ export default function ServicesPage() {
                   <MessageSquareText size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     What clients get
                   </p>
                   <p className="mt-1 text-sm font-semibold text-foreground">
@@ -158,8 +158,7 @@ export default function ServicesPage() {
                 A mature process for calm, predictable delivery.
               </h2>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                Professional software sites make the buying path feel safe. This process shows how
-                we reduce risk before, during, and after the build.
+                How we reduce risk before, during, and after the build.
               </p>
             </div>
           </Reveal>
@@ -190,15 +189,14 @@ export default function ServicesPage() {
           <div className="metric-strip overflow-hidden rounded-[2rem] p-7 text-white shadow-card md:p-10">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/78">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/78">
                   Start with clarity
                 </p>
                 <h2 className="mt-3 max-w-2xl text-2xl font-display font-semibold md:text-4xl">
                   Bring us the problem. We will help shape the right software path.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-7 text-white/82">
-                  You will leave the first call with a sharper scope, a realistic timeline, and a
-                  recommendation on what to build first.
+                  Leave the first call with a clear scope, timeline, and what to build first.
                 </p>
               </div>
               <Link

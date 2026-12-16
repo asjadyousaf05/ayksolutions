@@ -30,22 +30,22 @@ const values = [
   {
     icon: Target,
     title: "Outcome-led",
-    body: "We connect design and engineering decisions to business goals, user needs, and measurable product results.",
+    body: "Design and engineering tied to your business goals and measurable results.",
   },
   {
     icon: BadgeCheck,
     title: "Senior ownership",
-    body: "You work with people who can make product, architecture, and delivery decisions without hiding behind layers.",
+    body: "Direct access to the people making product and delivery decisions.",
   },
   {
     icon: Sparkles,
     title: "High craft",
-    body: "Interfaces should feel refined, fast, accessible, and maintainable after your team starts using them.",
+    body: "Refined, fast, accessible interfaces your team can maintain.",
   },
   {
     icon: ShieldCheck,
     title: "Built responsibly",
-    body: "We care about documentation, deployment, security basics, analytics, and handover as much as launch day.",
+    body: "Documentation, security, analytics and handover — not just launch day.",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function AboutPage() {
             <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
               Practical Software for Growing Businesses
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               We build POS systems, cloud inventory and websites that make daily work simpler.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground shadow-soft">
@@ -90,7 +90,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
                     Studio profile
                   </p>
                   <h2 className="mt-1 text-xl font-display font-semibold">Novalix</h2>
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 ].map(([value, label]) => (
                   <div key={label} className="rounded-2xl bg-secondary/70 p-3">
                     <div className="text-base font-display font-semibold text-primary">{value}</div>
-                    <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       {label}
                     </div>
                   </div>
@@ -124,8 +124,8 @@ export default function AboutPage() {
               Professional software work should feel clear from the first call.
             </h2>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              Good technology partners reduce uncertainty. They explain tradeoffs, show progress
-              early, build for real users, and leave you with a system your team can own.
+              We explain tradeoffs, show progress early, and leave you with a system your team
+              can own.
             </p>
           </div>
         </Reveal>
@@ -153,10 +153,9 @@ export default function AboutPage() {
               <h2 className="mt-3 max-w-3xl text-2xl font-display font-semibold md:text-4xl">
                 We design the full operating experience, not just the visible pages.
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-                A beautiful website is only part of the job. Software also needs to be fast, usable,
-                reliable, secure enough for its context, and understandable to the people who will
-                run it.
+              <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
+                Software also needs to be fast, reliable, secure, and understandable to the
+                people who run it.
               </p>
             </div>
           </Reveal>
@@ -190,15 +189,14 @@ export default function AboutPage() {
           <div className="metric-strip overflow-hidden rounded-[2rem] p-7 text-white shadow-card md:p-10">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/78">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/78">
                   Work with Novalix
                 </p>
                 <h2 className="mt-3 max-w-2xl text-2xl font-display font-semibold md:text-4xl">
                   Build a website that helps your business look professional and win more customers.
                 </h2>
-                <p className="mt-3 text-sm text-white/70 max-w-xl">
-                  We serve small businesses in Belgium, Saudi Arabia, Europe and Australia. All
-                  collaboration happens remotely — clear, fast and focused on your goals.
+                <p className="mt-3 text-base leading-7 text-white/80 max-w-xl">
+                  Remote collaboration — clear, fast and focused on your goals.
                 </p>
               </div>
               <Link

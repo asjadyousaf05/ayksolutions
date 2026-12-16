@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
                     >
                       <span>Visit Live</span>
                       <ExternalLink size={13} />
@@ -151,7 +151,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         {/* Sidebar Info */}
         <Reveal>
           <aside className="technical-card rounded-[1.5rem] p-6 lg:sticky lg:top-28">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
               Categories
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -167,7 +167,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
             <div className="my-6 soft-divider" />
 
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
               Technologies & Tags
             </p>
             <div className="mt-3 space-y-2">
@@ -189,7 +189,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <Reveal>
             <article className="professional-card rounded-[1.75rem] p-8">
               <h2 className="font-display text-2xl font-semibold text-foreground">
-                Project Overview & Architecture
+                Overview
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
                 {project.longDescription}
@@ -200,7 +200,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <Reveal delay={0.08}>
             <article className="professional-card rounded-[1.75rem] p-8">
               <h2 className="font-display text-2xl font-semibold text-foreground">
-                Delivered Features & Capabilities
+                Features
               </h2>
               <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
                 {project.features.map((feature) => (
@@ -220,7 +220,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 <div className="flex items-center gap-2 mb-6">
                   <ImageIcon size={18} className="text-primary" />
                   <h2 className="font-display text-2xl font-semibold text-foreground">
-                    Project Gallery & Interfaces
+                    Gallery
                   </h2>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -253,7 +253,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             className="group metric-strip flex flex-col gap-6 rounded-[2rem] p-7 text-white shadow-card transition hover:shadow-glow md:flex-row md:items-center md:justify-between md:p-10"
           >
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/78">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/78">
                 Next Featured Project
               </p>
               <h3 className="mt-2 max-w-3xl font-display text-2xl font-semibold md:text-3xl">

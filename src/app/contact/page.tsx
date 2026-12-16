@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   CheckCircle2,
-  Clock,
   Loader2,
   Mail,
   MapPin,
@@ -175,9 +174,8 @@ function ContactPageContent() {
             <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
               Tell us what you need to build, improve, or automate.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-              Share the problem, timeline, and business context. We will reply with the right next
-              step, whether that is a discovery call, audit, or scoped proposal.
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+              Share the problem and timeline. We reply with the right next step.
             </p>
           </Reveal>
 
@@ -188,7 +186,7 @@ function ContactPageContent() {
                   <MessagesSquare size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     First response
                   </p>
                   <p className="mt-1 text-sm font-semibold text-foreground">
@@ -280,14 +278,13 @@ function ContactPageContent() {
             />
             <InfoCard icon={Phone} title="Phone" body="+32 466 31 77 14" href="tel:+32466317714" />
             <InfoCard icon={MapPin} title="Location" body="Bruxelles, Belgium" />
-            <InfoCard icon={Clock} title="Response time" body="Within one business day" />
             <InfoCard
               icon={ShieldCheck}
               title="Best fit"
               body="Websites, apps, automation, and custom software"
             />
             <div className="metric-strip rounded-[1.5rem] p-5 text-white shadow-card">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/78">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/78">
                 Prefer email?
               </p>
               <p className="mt-2 text-sm leading-6 text-white/84">
@@ -316,12 +313,6 @@ function ContactPageContent() {
                 >
                   Email project brief <ArrowRight size={15} />
                 </a>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:border-primary/60 hover:text-primary"
-                >
-                  Review services
-                </Link>
               </div>
             </div>
           </aside>

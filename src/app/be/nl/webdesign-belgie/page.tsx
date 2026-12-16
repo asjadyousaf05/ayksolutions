@@ -135,23 +135,23 @@ export default function WebdesignBelgiePage() {
           <div className="mb-8 flex flex-wrap gap-2">
             <Link
               href="/be/en/web-design-belgium/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 English
             </Link>
             <Link
               href="/be/fr/creation-site-web-belgique/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 Français
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               🇧🇪 Nederlands
             </span>
           </div>
 
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
               <Sparkles size={12} aria-hidden="true" />
               Webdesign België
             </div>
@@ -161,7 +161,7 @@ export default function WebdesignBelgiePage() {
             >
               Professioneel webdesign voor kleine bedrijven in België
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               Wij helpen Belgische startups, lokale ondernemers en dienstverleners een
               professionele, mobiel-vriendelijke website te bouwen die vertrouwen wekt en meer
               aanvragen genereert. Snelle oplevering. Transparante prijs. Ondersteuning na
@@ -209,7 +209,7 @@ export default function WebdesignBelgiePage() {
             >
               Wat is inbegrepen in onze websitedienst in België
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
               Elke website die wij opleveren, is ontworpen rond uw bedrijfsdoelen — geen generieke
               sjablonen.
             </p>
@@ -223,7 +223,7 @@ export default function WebdesignBelgiePage() {
                     className="mt-0.5 shrink-0 text-primary"
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-medium leading-5 text-foreground/90">{item}</span>
+                  <span className="text-sm font-medium leading-6 text-foreground/90">{item}</span>
                 </div>
               </Reveal>
             ))}
@@ -280,7 +280,7 @@ export default function WebdesignBelgiePage() {
                 className="group border-b border-border p-6 last:border-b-0 open:bg-secondary/35"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                  <span className="font-display font-semibold text-sm">{f.q}</span>
+                  <span className="font-display font-semibold text-base">{f.q}</span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
@@ -311,7 +311,7 @@ export default function WebdesignBelgiePage() {
                   Neem contact op voor een duidelijke aanbeveling en transparante prijsopgave voor
                   uw Belgisch bedrijf.
                 </p>
-                <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+                <div className="mt-4 flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <span className="font-semibold text-foreground">Zakelijk contact in België</span>
                   <span>
                     {businessIdentity.streetAddress}, {businessIdentity.postalCode}{" "}

@@ -35,14 +35,14 @@ export default function ProjectsPage() {
         <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pt-24 pb-14 md:pt-28 md:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.52fr)] lg:items-end">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary">
               <Sparkles size={12} />
               SELECTED WORK
             </div>
             <h1 className="mt-4 max-w-4xl font-display text-3xl font-semibold leading-tight text-foreground md:text-5xl">
               Projects Built for Real Businesses
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
               Explore Dine3D and the websites and systems we have built.
             </p>
           </Reveal>
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
                   <Layers size={20} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     Engineering Discipline
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-foreground">
@@ -62,7 +62,7 @@ export default function ProjectsPage() {
                   </p>
                 </div>
               </div>
-              <div className="mt-4 grid gap-2.5 border-t border-border pt-4 text-xs text-muted-foreground">
+              <div className="mt-4 grid gap-2.5 border-t border-border pt-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Check size={14} className="text-primary" /> Production-ready software systems
                 </div>
@@ -89,7 +89,7 @@ export default function ProjectsPage() {
                 key={category}
                 onClick={() => setActiveCategory(category)}
                 type="button"
-                className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] transition-all duration-300 ${
+                className={`rounded-full px-5 py-2.5 text-sm font-bold uppercase tracking-[0.14em] transition-all duration-300 ${
                   isActive
                     ? "bg-primary text-primary-foreground shadow-[0_6px_20px_rgba(214,9,18,0.3)] scale-105"
                     : "border border-border bg-card text-muted-foreground hover:border-foreground/20 hover:text-foreground"
@@ -142,19 +142,12 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
         {/* Abstract UI Pattern Layer inside thumbnail */}
         <div className="absolute inset-0 p-5 flex flex-col justify-between z-10">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+            <span className="truncate rounded-full border border-white/20 bg-black/50 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
               {project.category.split("·")[0].trim()}
             </span>
-            <span className="shrink-0 rounded-full bg-black/50 border border-white/20 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+            <span className="shrink-0 rounded-full bg-black/50 border border-white/20 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
               {project.status}
             </span>
-          </div>
-
-          <div className="relative rounded-xl border border-white/15 bg-black/60 p-3 backdrop-blur-md">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
-              {project.tags[0]}
-            </p>
-            <h4 className="mt-0.5 text-base font-display font-bold text-white">{project.title}</h4>
           </div>
         </div>
       </div>
@@ -165,7 +158,7 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
           <h3 className="text-xl font-display font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
             {project.title}
           </h3>
-          <p className="mt-2.5 line-clamp-3 text-xs leading-6 text-muted-foreground">
+          <p className="mt-2.5 line-clamp-3 text-sm leading-7 text-muted-foreground">
             {project.shortDescription}
           </p>
 
@@ -174,7 +167,7 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
             {project.tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border bg-secondary/80 px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground"
+                className="rounded-full border border-border bg-secondary/80 px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
               >
                 {tag}
               </span>
@@ -187,7 +180,7 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
           <button
             onClick={onOpenDetails}
             type="button"
-            className="flex-1 rounded-xl border border-border bg-secondary/70 py-2.5 text-center text-xs font-bold text-foreground transition hover:border-primary/30 hover:bg-secondary hover:text-primary min-h-[44px]"
+            className="flex-1 rounded-xl border border-border bg-secondary/70 py-2.5 text-center text-sm font-bold text-foreground transition hover:border-primary/30 hover:bg-secondary hover:text-primary min-h-[44px]"
           >
             View Case Study
           </button>
@@ -197,7 +190,7 @@ function ProjectCard({ project, onOpenDetails }: { project: Project; onOpenDetai
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b] min-h-[44px]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b] min-h-[44px]"
             >
               <span>View Project</span>
               <ExternalLink size={13} />
@@ -231,7 +224,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
 
         {/* Modal Header */}
         <div className="pr-8">
-          <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-primary">
+          <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary">
             {project.category}
           </span>
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -257,7 +250,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 The Challenge
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {project.challenge}
               </p>
             </div>
@@ -269,7 +262,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Our Approach
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {project.approach}
               </p>
             </div>
@@ -281,7 +274,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 What We Delivered
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-foreground/90">
+              <p className="mt-2 text-sm leading-7 text-foreground/90">
                 {project.whatWeDelivered}
               </p>
             </div>
@@ -322,7 +315,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
           {/* Confirmed Technology Stack */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-              Confirmed Technology Stack & Badges
+              Technology
             </h3>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
@@ -340,9 +333,9 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
           {project.valueStatement && (
             <div className="rounded-2xl border border-primary/25 bg-primary/10 p-4">
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                Project Value Statement
+                Value
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed font-medium text-foreground">
+              <p className="mt-1.5 text-sm leading-7 font-medium text-foreground">
                 {project.valueStatement}
               </p>
             </div>
@@ -357,7 +350,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b] min-h-[44px]"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b] min-h-[44px]"
               >
                 <span>View Live Website</span>
                 <ExternalLink size={14} />
@@ -372,7 +365,7 @@ function ProjectDetailsModal({ project, onClose }: { project: Project; onClose: 
           <Link
             href="/contact"
             onClick={onClose}
-            className="inline-flex items-center gap-2 text-xs font-bold text-primary transition hover:gap-3"
+            className="inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:gap-3"
           >
             Start a project like this <ArrowRight size={14} />
           </Link>

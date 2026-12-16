@@ -36,9 +36,9 @@ export default function PrivacyPolicyPage() {
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
 
-      <div className="mt-10 space-y-8 text-sm leading-7 text-muted-foreground">
+      <div className="mt-10 space-y-10 text-base leading-8 text-muted-foreground">
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">1. Who We Are</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">1. Who We Are</h2>
           <p className="mt-3">
             {businessIdentity.name} (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) operates the
             website{" "}
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             2. What Data We Collect
           </h2>
           <p className="mt-3">
@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             3. How We Use Your Data
           </h2>
           <p className="mt-3">We use personal data to:</p>
@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             4. Legal Basis for Processing (GDPR)
           </h2>
           <p className="mt-3">
@@ -117,7 +117,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">5. Data Retention</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">5. Data Retention</h2>
           <p className="mt-3">
             We retain contact enquiry data for no longer than three years unless a continuing client
             relationship requires longer retention. Analytics data is anonymised and retained
@@ -126,7 +126,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">6. Cookies</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">6. Cookies</h2>
           <p className="mt-3">
             This website may use cookies for analytics and performance purposes. See our{" "}
             <Link href="/cookies" className="text-primary hover:underline">
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">7. Your Rights</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">7. Your Rights</h2>
           <p className="mt-3">Under GDPR (and equivalent legislation), you have the right to:</p>
           <ul className="mt-3 list-disc pl-5 space-y-1">
             <li>Access the personal data we hold about you</li>
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             8. Third-Party Services
           </h2>
           <p className="mt-3">
@@ -166,7 +166,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             9. Changes to This Policy
           </h2>
           <p className="mt-3">
@@ -176,7 +176,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">10. Contact</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">10. Contact</h2>
           <p className="mt-3">
             For privacy questions or data requests, contact us at{" "}
             <a href={`mailto:${businessIdentity.email}`} className="text-primary hover:underline">

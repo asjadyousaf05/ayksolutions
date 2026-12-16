@@ -143,23 +143,23 @@ export default function CreationSiteWebBelgiquePage() {
           <div className="mb-8 flex flex-wrap gap-2">
             <Link
               href="/be/en/web-design-belgium/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 English
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               🇧🇪 Français
             </span>
             <Link
               href="/be/nl/webdesign-belgie/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition"
             >
               🇧🇪 Nederlands
             </Link>
           </div>
 
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-primary mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
               <Sparkles size={12} aria-hidden="true" />
               Création site web Belgique
             </div>
@@ -169,7 +169,7 @@ export default function CreationSiteWebBelgiquePage() {
             >
               Création de site web professionnel pour les entreprises en Belgique
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               Nous aidons les startups, commerces locaux et prestataires de services belges à se
               doter d'un site web crédible, responsive et optimisé pour attirer des contacts
               qualifiés. Livraison rapide. Tarification claire. Accompagnement après la mise en
@@ -217,7 +217,7 @@ export default function CreationSiteWebBelgiquePage() {
             >
               Ce qui est inclus dans notre service de création de site web en Belgique
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-2xl text-base leading-8 text-muted-foreground">
               Chaque site que nous livrons est conçu autour de vos objectifs commerciaux — pas d'un
               modèle générique.
             </p>
@@ -231,7 +231,7 @@ export default function CreationSiteWebBelgiquePage() {
                     className="mt-0.5 shrink-0 text-primary"
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-medium leading-5 text-foreground/90">{item}</span>
+                  <span className="text-sm font-medium leading-6 text-foreground/90">{item}</span>
                 </div>
               </Reveal>
             ))}
@@ -288,7 +288,7 @@ export default function CreationSiteWebBelgiquePage() {
                 className="group border-b border-border p-6 last:border-b-0 open:bg-secondary/35"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                  <span className="font-display font-semibold text-sm">{f.q}</span>
+                  <span className="font-display font-semibold text-base">{f.q}</span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
@@ -319,7 +319,7 @@ export default function CreationSiteWebBelgiquePage() {
                   Contactez-nous pour recevoir une recommandation claire et une tarification
                   transparente pour votre entreprise en Belgique.
                 </p>
-                <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+                <div className="mt-4 flex flex-col gap-1.5 text-sm text-muted-foreground">
                   <span className="font-semibold text-foreground">
                     Contact commercial en Belgique
                   </span>

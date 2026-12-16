@@ -30,9 +30,9 @@ export default function CookiePolicyPage() {
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
 
-      <div className="mt-10 space-y-8 text-sm leading-7 text-muted-foreground">
+      <div className="mt-10 space-y-10 text-base leading-8 text-muted-foreground">
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             1. What Are Cookies?
           </h2>
           <p className="mt-3">
@@ -42,7 +42,7 @@ export default function CookiePolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             2. How We Use Cookies
           </h2>
           <p className="mt-3">
@@ -55,22 +55,22 @@ export default function CookiePolicyPage() {
 
           <div className="mt-5 space-y-4">
             <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="font-semibold text-foreground text-sm">Essential Cookies</h3>
-              <p className="mt-2 text-xs">
+              <h3 className="font-semibold text-foreground text-base">Essential Cookies</h3>
+              <p className="mt-2 text-base leading-8">
                 Required for the website to function. These cannot be disabled.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="font-semibold text-foreground text-sm">Analytics Cookies</h3>
-              <p className="mt-2 text-xs">
+              <h3 className="font-semibold text-foreground text-base">Analytics Cookies</h3>
+              <p className="mt-2 text-base leading-8">
                 Used to understand how visitors use the website (e.g. pages visited, time on site).
                 We may use Google Analytics for this purpose. This data is anonymised or
                 pseudonymised wherever possible.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="font-semibold text-foreground text-sm">Functional Cookies</h3>
-              <p className="mt-2 text-xs">
+              <h3 className="font-semibold text-foreground text-base">Functional Cookies</h3>
+              <p className="mt-2 text-base leading-8">
                 Used to remember your preferences (e.g. language). These improve your experience but
                 are not strictly required.
               </p>
@@ -79,7 +79,7 @@ export default function CookiePolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             3. Managing Cookies
           </h2>
           <p className="mt-3">
@@ -98,7 +98,7 @@ export default function CookiePolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             4. Third-Party Cookies
           </h2>
           <p className="mt-3">
@@ -108,7 +108,7 @@ export default function CookiePolicyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-lg font-semibold text-foreground">5. Contact</h2>
+          <h2 className="font-display text-xl font-semibold text-foreground">5. Contact</h2>
           <p className="mt-3">
             Questions about our use of cookies?{" "}
             <a href={`mailto:${businessIdentity.email}`} className="text-primary hover:underline">
