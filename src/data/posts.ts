@@ -34,6 +34,56 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-get-your-belgian-business-found-on-google",
+    title: "How to Get Your Belgian Business Found on Google",
+    description:
+      "An honest guide to local SEO for small businesses in Belgium — how customers actually search, what to fix first, and what to avoid.",
+    category: "SEO",
+    date: "2026-12-17",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "When someone in your town needs a plumber, a baker, an accountant or a web designer, the search usually starts on Google — often on a phone, often with the town name or “near me” added. If your business does not appear in those results, that customer does not wait. They contact a competitor who did appear. Being found on Google is therefore not a technical extra; for many small businesses in Belgium it is the difference between a steady flow of free enquiries and depending entirely on word of mouth or paid advertising. This guide explains, in plain language, what actually helps you get found — and what to ignore.",
+      },
+      { type: "heading", text: "Think like your customer, not like your industry" },
+      {
+        type: "paragraph",
+        text: "Customers rarely search using the words businesses use to describe themselves. They search for the problem and the place: the service they need, plus the city or neighbourhood they are in. In Belgium that search may be in Dutch, French or English depending on the region and the customer, which makes clear, plain wording even more important. Read your homepage and service pages and ask one question: does this page name, in ordinary words, what we do and where we do it? If a visitor — or Google — has to guess, both will move on. One clear page per main service, naming the service and the areas you serve, gives Google something concrete to match against real searches. Our [services page](/services/) follows that structure for exactly this reason.",
+      },
+      { type: "heading", text: "Your Google Business Profile is your shop window" },
+      {
+        type: "paragraph",
+        text: "For local searches, the map results and business listings Google shows first are often where the decision is made. A complete, accurate Google Business Profile — correct name, address, phone number, opening hours, category and photos — helps customers choose you with confidence and helps Google understand where you belong. Keep the details identical everywhere they appear: on your profile, your website and any directories. Inconsistent phone numbers or old addresses create doubt for customers and confusion for search engines. And when happy customers are willing, ask them for a review and reply to reviews politely; genuine reviews are one of the clearest trust signals a local business can earn, and they cost nothing but the asking.",
+      },
+      { type: "heading", text: "Answer the questions customers already ask you" },
+      {
+        type: "paragraph",
+        text: "Every business hears the same questions again and again: what does it cost, how long does it take, do you serve my area, what should I prepare? Each of those questions is also a search someone types into Google. Publishing short, helpful pages or articles that answer them honestly does two jobs at once — it brings in visitors who are already looking for what you offer, and it builds trust before they ever contact you. This is the real value of regular blogging for a small business: not writing for its own sake, but steadily adding useful pages that match real customer searches, so your reach grows beyond the people who already know your name. Start with the five questions you answered this week; that is your first month of topics.",
+      },
+      {
+        type: "list",
+        items: [
+          "Name each service and the towns or regions you serve, in the words customers use.",
+          "Keep your Google Business Profile complete, accurate and consistent with your website.",
+          "Ask satisfied customers for reviews, and reply to every review you receive.",
+          "Publish helpful answers to real customer questions, a little at a time, and keep going.",
+          "Make sure every page loads quickly and reads easily on a phone.",
+        ],
+      },
+      { type: "heading", text: "What to avoid: shortcuts and guarantees" },
+      {
+        type: "paragraph",
+        text: "Be careful with anyone who guarantees a first-place ranking. Nobody outside Google controls Google’s results, and honest SEO cannot promise a position — it can only improve your chances by making your business clearer, more useful and more trusted than the alternatives. Avoid buying links, stuffing pages with repeated keywords, or copying text from other websites; these shortcuts can damage the visibility you already have. Realistic expectations matter too: a new or improved website does not transform enquiries overnight. Visibility builds as Google recrawls your pages, as reviews accumulate, and as your helpful content grows. Businesses that treat this as steady housekeeping — a little every month — are the ones that end up consistently findable, while competitors who did nothing wonder where the enquiries went.",
+      },
+      { type: "heading", text: "A sensible order to do things in" },
+      {
+        type: "paragraph",
+        text: "You do not need to do everything at once. First, make sure your website clearly says what you do and where, and that contacting you is effortless. Second, complete and tidy your Google Business Profile and start asking for reviews. Third, begin publishing one helpful article at a time, answering real questions. If you would like help with any of that — a website built to be found, or the regular content that keeps it growing — [talk to Novalix](/contact/) or look at our [pricing](/pricing/) to see how we work. We will tell you plainly what we would do first for your business, and what can wait.",
+      },
+    ],
+  },
+  {
     slug: "five-signs-your-website-is-costing-you-customers",
     title: "Five Signs Your Website Is Costing Your Business Customers",
     description:

@@ -30,14 +30,6 @@ const upcomingArticles = [
     comingSoon: true,
   },
   {
-    category: "SEO",
-    title: "How to Get Your Belgian Business Found on Google",
-    description:
-      "An honest guide to local and international SEO for small businesses in Belgium — what to prioritise, what to avoid and realistic timelines.",
-    readTime: "10 min read",
-    comingSoon: true,
-  },
-  {
     category: "E-commerce",
     title: "Shopify vs. Custom Ecommerce: What's Right for Your Business?",
     description:
