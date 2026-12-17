@@ -7,20 +7,14 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  Code2,
-  FileCheck,
-  HelpCircle,
-  Layers,
-  MessageSquareText,
-  Rocket,
   ShieldCheck,
   Sparkles,
-  Zap,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { services, type ServiceDetail } from "@/data/services";
-import { ServiceDomainVisual } from "@/components/ui/animated-card-chart";
+import { ServiceHeroVisual } from "@/components/ServiceHeroVisual";
 import { caseStudies } from "@/data/caseStudies";
+import { serviceContent } from "@/data/serviceContent";
 
 export function generateStaticParams() {
   return services.map((s) => ({
@@ -61,8 +55,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
-  const Icon = service.icon;
   const relatedStudies = caseStudies.slice(0, 3);
+  const content = serviceContent[slug];
+  const faqs = [...service.faqs, ...(content?.extraFaqs ?? [])];
   const canonicalUrl = `https://www.novalix.tech/services/${slug}/`;
   const structuredData = {
     "@context": "https://schema.org",
@@ -89,6 +84,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           { "@type": "ListItem", position: 3, name: service.title, item: canonicalUrl },
         ],
       },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${canonicalUrl}#faq`,
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: { "@type": "Answer", text: faq.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -146,7 +154,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-soft transition hover:bg-[#b8040b] hover:shadow-glow"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-soft transition hover:bg-[#b8040b]"
                 >
                   Scope a project{" "}
                   <ArrowRight
@@ -163,30 +171,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </div>
             </Reveal>
 
-            {/* Interactive Domain Hero Visual */}
+            {/* Service-specific animated device, like the homepage phone */}
             <Reveal delay={0.15}>
-              <div className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-card p-4 shadow-card">
-                <div className="flex items-center justify-between border-b border-border/60 pb-3 px-2">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon size={16} />
-                    </div>
-                    <span className="text-xs font-bold text-foreground">{service.title}</span>
-                  </div>
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Live System Simulation
-                  </span>
-                </div>
-
-                <div className="relative h-[250px] sm:h-[280px] w-full rounded-xl overflow-hidden mt-3 border border-border/60 bg-secondary/30">
-                  <ServiceDomainVisual
-                    slug={service.slug}
-                    mainColor={service.mainColor}
-                    secondaryColor={service.secondaryColor}
-                  />
-                </div>
-              </div>
+              <ServiceHeroVisual slug={service.slug} title={service.title} />
             </Reveal>
           </div>
         </div>
@@ -211,6 +198,83 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
+      {/* PLAIN-TERMS INTRO AND PROBLEMS IT SOLVES */}
+      {content && (
+        <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+          <Reveal>
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                IN PLAIN TERMS
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                {content.introHeading}
+              </h2>
+              {content.intro.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 40)}
+                  className="mt-4 text-base leading-relaxed text-muted-foreground"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <h3 className="mt-14 font-display text-xl font-bold text-foreground sm:text-2xl">
+              Problems this solves
+            </h3>
+          </Reveal>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {content.problems.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.06}>
+                <div className="h-full rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
+                  <div className="h-1 w-10 rounded-full bg-primary" />
+                  <h4 className="mt-4 font-display text-base font-bold text-foreground">
+                    {item.title}
+                  </h4>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* WHAT THE CLIENT GAINS */}
+      {content && (
+        <section className="border-y border-border bg-secondary/40 py-16 md:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <Reveal>
+              <div className="max-w-3xl">
+                <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                  WHAT YOUR BUSINESS GAINS
+                </span>
+                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                  The difference it makes day to day
+                </h2>
+              </div>
+            </Reveal>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {content.outcomes.map((item, i) => (
+                <Reveal key={item.title} delay={i * 0.06}>
+                  <div className="flex h-full gap-4 rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
+                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-primary" />
+                    <div>
+                      <h3 className="font-display text-base font-bold text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* DETAILED DELIVERABLES GRID */}
       <section className="mx-auto max-w-7xl px-6 py-20">
         <Reveal>
@@ -231,15 +295,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {service.deliverables.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.06}>
-              <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card">
+              <div className="relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary font-bold text-xs">
                       0{i + 1}
                     </div>
-                    <CheckCircle2 size={16} className="text-emerald-500" />
+                    <CheckCircle2 size={16} className="text-primary" />
                   </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-foreground transition-colors group-hover:text-primary">
+                  <h3 className="mt-4 font-display text-base font-bold text-foreground">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
@@ -294,6 +358,37 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
+      {/* WHO IT FITS */}
+      {content && (
+        <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
+          <Reveal>
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                WHO IT FITS
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+                A good fit if this sounds like you
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Not sure? Tell us how your business works today and we will say honestly whether
+                this service is the right spend, or whether something simpler would do.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {content.fits.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.06}>
+                <div className="h-full rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
+                  <h3 className="font-display text-base font-bold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* SERVICE SPECIFIC FAQS */}
       <section className="mx-auto max-w-4xl px-6 py-20">
         <Reveal>
@@ -308,7 +403,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </Reveal>
 
         <div className="mt-10 space-y-4">
-          {service.faqs.map((faq) => (
+          {faqs.map((faq) => (
             <details
               key={faq.q}
               className="group rounded-2xl border border-border bg-card p-6 open:bg-secondary/30 transition-colors"
@@ -324,6 +419,43 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           ))}
         </div>
       </section>
+
+      {/* RELATED READING AND NEXT STEPS */}
+      {content && (
+        <section className="mx-auto max-w-7xl px-6 pb-16 md:pb-20">
+          <Reveal>
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                KEEP EXPLORING
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Related reading and next steps
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {content.related.map((item, i) => (
+              <Reveal key={item.href} delay={i * 0.06}>
+                <Link
+                  href={item.href}
+                  className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-soft transition-colors hover:border-primary/40"
+                >
+                  <span className="font-display text-base font-bold leading-snug text-foreground">
+                    {item.label}
+                  </span>
+                  <span className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">
+                    {item.body}
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                    Read more <ArrowRight size={14} />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FINAL CONVERSION BANNER */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
