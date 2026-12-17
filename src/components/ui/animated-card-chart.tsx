@@ -40,7 +40,7 @@ export function AnimatedCard({ className, ...props }: CardProps) {
     <div
       role="region"
       className={cn(
-        "group/animated-card relative w-full flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-glow",
+        "group/animated-card relative w-full flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-colors duration-300 hover:border-primary/40",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function CardVisual({ className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "relative h-[210px] w-full overflow-hidden border-b border-border/60 bg-gradient-to-b from-secondary/50 via-background to-secondary/30",
+        "relative h-[210px] w-full overflow-hidden border-b border-border/60 bg-secondary/50",
         className,
       )}
       {...props}
@@ -104,11 +104,8 @@ function WebsiteDevelopmentVisual({
 }) {
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
-      {/* Ambient Grid Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(#d60912_1px,transparent_1px)] [bg-size:16px_16px] opacity-15" />
-
       {/* Main Desktop Screen Frame */}
-      <div className="relative w-[210px] sm:w-[230px] rounded-xl border border-border/90 bg-card p-2 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:-translate-y-2 group-hover/animated-card:scale-105">
+      <div className="relative w-[210px] sm:w-[230px] rounded-xl border border-border/90 bg-card p-2 shadow-card">
         {/* Browser Top Header Bar */}
         <div className="flex items-center gap-1.5 pb-2 border-b border-border/60">
           <span className="h-2 w-2 rounded-full bg-red-500/80" />
@@ -121,7 +118,7 @@ function WebsiteDevelopmentVisual({
 
         {/* Website Content Mockup Layout */}
         <div className="mt-2 space-y-2">
-          <div className="h-4 w-3/4 rounded-md bg-primary/20 animate-pulse" />
+          <div className="h-4 w-3/4 rounded-md bg-primary/20" />
           <div className="grid grid-cols-3 gap-1.5">
             <div className="h-10 rounded-md bg-secondary/80 border border-border/40 p-1">
               <div className="h-2 w-full rounded bg-primary/30" />
@@ -140,7 +137,7 @@ function WebsiteDevelopmentVisual({
       </div>
 
       {/* Overlapping Mobile Phone Mockup */}
-      <div className="absolute right-6 bottom-3 z-10 w-[76px] rounded-[1.2rem] border-2 border-border/90 bg-card p-1.5 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:translate-y-[-8px] group-hover/animated-card:scale-110">
+      <div className="absolute right-6 bottom-3 z-10 w-[76px] rounded-[1.2rem] border-2 border-border/90 bg-card p-1.5 shadow-card">
         <div className="mx-auto h-1 w-6 rounded-full bg-border" />
         <div className="mt-2 space-y-1.5">
           <div className="h-2.5 w-full rounded bg-primary/30" />
@@ -153,7 +150,7 @@ function WebsiteDevelopmentVisual({
       </div>
 
       {/* Floating Speed & Responsive Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md transition-all duration-300 group-hover/animated-card:scale-105">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
         <Laptop size={12} className="text-primary" />
         <span>Responsive 100%</span>
       </div>
@@ -172,17 +169,16 @@ function WebAppVisual({
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
       {/* Background Ambient Pulse */}
-      <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-primary/10" />
 
       {/* SaaS Dashboard Window */}
-      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:scale-105">
+      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card">
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <LayoutDashboard size={14} className="text-[color:var(--accent-technical)]" />
             <span className="text-xs font-bold text-foreground">SaaS Control Panel</span>
           </div>
-          <span className="flex items-center gap-1 text-[0.75rem] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="flex items-center gap-1 text-[0.75rem] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             Live WS
           </span>
         </div>
@@ -213,13 +209,13 @@ function WebAppVisual({
 
         {/* Floating Endpoint Callout */}
         <div className="mt-2.5 flex items-center justify-between rounded-lg bg-background border border-border/60 px-2.5 py-1.5 text-[0.75rem] font-mono font-medium text-foreground">
-          <span className="text-emerald-600 font-bold">GET /api/v1/auth</span>
+          <span className="text-primary font-bold">GET /api/v1/auth</span>
           <span className="text-muted-foreground">200 OK</span>
         </div>
       </div>
 
       {/* Floating Real-Time Sync Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
         <Database size={12} className="text-[color:var(--accent-technical)]" />
         <span>Realtime Sync</span>
       </div>
@@ -237,43 +233,41 @@ function WordPressVisual({
 }) {
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-indigo-500/10" />
-
       {/* Gutenberg Block Canvas */}
-      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:-translate-y-1">
+      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card">
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
-            <Globe size={14} className="text-blue-600" />
+            <Globe size={14} className="text-primary" />
             <span className="text-xs font-bold text-foreground">WP Gutenberg Engine</span>
           </div>
-          <span className="text-[0.75rem] font-bold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full">
             Custom Theme
           </span>
         </div>
 
         {/* Floating Gutenberg Content Blocks */}
         <div className="mt-3 space-y-2">
-          <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-500/5 p-2 transition-transform group-hover/animated-card:translate-x-1">
+          <div className="flex items-center justify-between rounded-lg border border-primary/20 bg-primary/5 p-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-blue-600" />
               <span className="text-[0.75rem] font-bold text-foreground">Hero Header Block</span>
             </div>
-            <CheckCircle2 size={12} className="text-blue-600" />
+            <CheckCircle2 size={12} className="text-primary" />
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-border/60 bg-secondary/60 p-2 transition-transform group-hover/animated-card:translate-x-2">
+          <div className="flex items-center justify-between rounded-lg border border-border/60 bg-secondary/60 p-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span className="text-[0.75rem] font-bold text-foreground">WooCommerce Grid</span>
             </div>
-            <CheckCircle2 size={12} className="text-emerald-500" />
+            <CheckCircle2 size={12} className="text-primary" />
           </div>
         </div>
       </div>
 
       {/* Floating Security Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
-        <ShieldCheck size={12} className="text-blue-600" />
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
+        <ShieldCheck size={12} className="text-primary" />
         <span>Hardened Security</span>
       </div>
     </div>
@@ -290,29 +284,27 @@ function EcommerceVisual({
 }) {
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-green-500/10" />
-
       {/* Product Shopping Card */}
-      <div className="relative w-full max-w-[260px] rounded-xl border border-border/90 bg-card p-3 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:scale-105">
+      <div className="relative w-full max-w-[260px] rounded-xl border border-border/90 bg-card p-3 shadow-card">
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
-            <ShoppingBag size={14} className="text-emerald-600" />
+            <ShoppingBag size={14} className="text-primary" />
             <span className="text-xs font-bold text-foreground">Shopify Storefront</span>
           </div>
-          <span className="text-[0.75rem] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full">
             +88.4% Conv.
           </span>
         </div>
 
         <div className="mt-3 flex items-center gap-3">
-          <div className="h-14 w-14 shrink-0 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 font-extrabold text-xs">
+          <div className="h-14 w-14 shrink-0 rounded-lg bg-primary/5 border border-primary/20 flex items-center justify-center text-primary font-extrabold text-xs">
             SKU #1
           </div>
           <div className="flex-1">
             <div className="text-xs font-bold text-foreground">Premium Product</div>
-            <div className="text-sm font-extrabold text-emerald-600 mt-0.5">$199.00</div>
+            <div className="text-sm font-extrabold text-primary mt-0.5">$199.00</div>
             <div className="mt-1 flex items-center gap-1 text-[0.75rem] text-muted-foreground">
-              <CreditCard size={10} className="text-emerald-600" />
+              <CreditCard size={10} className="text-primary" />
               <span>Apple Pay & Stripe</span>
             </div>
           </div>
@@ -320,8 +312,8 @@ function EcommerceVisual({
       </div>
 
       {/* Floating Checkout Success Alert */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
-        <Sparkles size={12} className="text-emerald-600" />
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
+        <Sparkles size={12} className="text-primary" />
         <span>Instant Checkout</span>
       </div>
     </div>
@@ -338,31 +330,29 @@ function CustomSoftwareVisual({
 }) {
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-primary/10" />
-
       {/* Interconnected Cloud Nodes Network */}
-      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:-translate-y-1">
+      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card">
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
-            <Cpu size={14} className="text-purple-600" />
+            <Cpu size={14} className="text-primary" />
             <span className="text-xs font-bold text-foreground">Microservices Mesh</span>
           </div>
-          <span className="text-[0.75rem] font-bold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full">
             Fault-Tolerant
           </span>
         </div>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105">
-            <Server size={14} className="mx-auto text-purple-600" />
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-2">
+            <Server size={14} className="mx-auto text-primary" />
             <span className="mt-1 block text-[0.75rem] font-bold text-foreground">API Gateway</span>
           </div>
-          <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105 delay-75">
-            <Cpu size={14} className="mx-auto text-purple-600" />
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-2 delay-75">
+            <Cpu size={14} className="mx-auto text-primary" />
             <span className="mt-1 block text-[0.75rem] font-bold text-foreground">Auth Worker</span>
           </div>
-          <div className="rounded-lg border border-purple-500/30 bg-purple-500/10 p-2 transition-transform group-hover/animated-card:scale-105 delay-150">
-            <Database size={14} className="mx-auto text-purple-600" />
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-2 delay-150">
+            <Database size={14} className="mx-auto text-primary" />
             <span className="mt-1 block text-[0.75rem] font-bold text-foreground">
               Postgres Cluster
             </span>
@@ -371,8 +361,8 @@ function CustomSoftwareVisual({
       </div>
 
       {/* Floating Architecture Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
-        <Zap size={12} className="text-purple-600" />
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
+        <Zap size={12} className="text-primary" />
         <span>10x Throughput</span>
       </div>
     </div>
@@ -389,16 +379,14 @@ function InventoryVisual({
 }) {
   return (
     <div className="relative h-full w-full flex items-center justify-center p-4 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-amber-600/10" />
-
       {/* Live Barcode Stock Card */}
-      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card transition-transform duration-500 ease-out group-hover/animated-card:scale-105">
+      <div className="relative w-full max-w-[270px] rounded-xl border border-border/90 bg-card p-3 shadow-card">
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
-            <PackageSearch size={14} className="text-amber-600" />
+            <PackageSearch size={14} className="text-primary" />
             <span className="text-xs font-bold text-foreground">Stock Scanner</span>
           </div>
-          <span className="text-[0.75rem] font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-full">
+          <span className="text-[0.75rem] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full">
             100% SKU Sync
           </span>
         </div>
@@ -408,7 +396,7 @@ function InventoryVisual({
           <div className="flex items-center justify-between">
             <div>
               <div className="text-[0.75rem] font-bold text-foreground">Warehouse Central A</div>
-              <div className="text-xs font-extrabold text-amber-600 mt-0.5">
+              <div className="text-xs font-extrabold text-primary mt-0.5">
                 1,420 Units Available
               </div>
             </div>
@@ -416,13 +404,13 @@ function InventoryVisual({
           </div>
 
           {/* Animated Laser Scanning Line */}
-          <div className="absolute inset-x-2 top-1/2 h-0.5 bg-amber-500 shadow-[0_0_8px_#f59e0b] animate-pulse" />
+          <div className="absolute inset-x-2 top-1/2 h-0.5 bg-primary/60" />
         </div>
       </div>
 
       {/* Floating Stock Sync Badge */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft backdrop-blur-md">
-        <PackageSearch size={12} className="text-amber-600" />
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1 text-[0.75rem] font-bold text-foreground shadow-soft">
+        <PackageSearch size={12} className="text-primary" />
         <span>Multi-Warehouse</span>
       </div>
     </div>
@@ -483,7 +471,7 @@ export function AnimatedServiceCard({
   index,
 }: ServiceCardProps) {
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card sm:p-6">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-soft transition-colors duration-300 hover:border-primary/40 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary">
           <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
