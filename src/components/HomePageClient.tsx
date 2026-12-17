@@ -1,17 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowRight,
   BadgeCheck,
-  CheckCircle2,
   Globe,
   MonitorSmartphone,
-  Rocket,
   ShieldCheck,
   Sparkles,
   Zap,
@@ -31,10 +27,10 @@ import {
   type SimpleIcon,
 } from "simple-icons";
 import { Reveal } from "@/components/Reveal";
+import { HeroDeviceVisual } from "@/components/HeroDeviceVisual";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { PricingTeaser } from "@/components/sections/PricingTeaser";
 import { AnimatedServiceCard } from "@/components/ui/animated-card-chart";
-import { PredictiveArcCanvas } from "@/shaders/predictive-arc/PredictiveArcCanvas";
 import { StackedProductCards } from "@/components/ui/stacked-product-cards";
 import { caseStudies, type CaseStudy } from "@/data/caseStudies";
 import { services } from "@/data/services";
@@ -129,42 +125,23 @@ function BrandIcon({ icon, color, name }: { icon?: SimpleIcon; color?: string; n
 
 // ── Page component ───────────────────────────────────────────────────────────
 export default function Home() {
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroCopyY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const heroPreviewY = useTransform(scrollYProgress, [0, 1], [0, -45]);
-  const heroGridOpacity = useTransform(scrollYProgress, [0, 1], [0.65, 0.22]);
-
   return (
     <>
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <section
-        ref={heroRef}
         aria-labelledby="hero-heading"
         className="relative overflow-hidden border-b border-border bg-background lg:min-h-[calc(100svh-4rem)]"
       >
-        {/* Animated background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* One quiet background treatment: a faint static grid, nothing moving */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-hero" />
-          <div className="absolute inset-0 opacity-[0.6] mix-blend-multiply dark:opacity-[0.25] dark:mix-blend-screen">
-            <Image
-              src="/footer.png"
-              alt=""
-              fill
-              sizes="100vw"
-              quality={70}
-              className="block h-full w-full object-cover object-center dark:invert dark:hue-rotate-180"
-            />
-          </div>
-          <div className="absolute inset-0 brand-grid animate-grid-drift opacity-100 [mask-image:radial-gradient(ellipse_at_top,black_50%,transparent_80%)]" />
-          <div className="absolute inset-0 matrix-grid animate-matrix-grid opacity-100 [mask-image:radial-gradient(ellipse_at_top,black_50%,transparent_80%)]" />
-          <div className="absolute inset-0 hero-light-sweep opacity-30" />
+          <div className="brand-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_78%)]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-12 sm:pt-28 md:pt-36 md:pb-16 lg:flex lg:min-h-[calc(100svh-4rem)] lg:flex-col lg:justify-center lg:pt-36">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:items-center lg:gap-12">
             {/* Copy column */}
-            <motion.div style={{ y: heroCopyY }}>
+            <div>
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -238,65 +215,18 @@ export default function Home() {
                   </div>
                 ))}
               </motion.div>
-            </motion.div>
+            </div>
 
-            {/* Visual column */}
-            <motion.div style={{ y: heroPreviewY }}>
-              <Reveal delay={0.25}>
-                <aside
-                  data-cursor="focus"
-                  aria-label="Novalix illustration"
-                  className="relative overflow-hidden rounded-[2rem] border border-foreground/10 bg-foreground p-4 text-background shadow-card dark:border-white/10 dark:bg-[#10141c] dark:text-white sm:p-5"
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(205,4,11,0.18),transparent_30%),linear-gradient(180deg,#161616_0%,#0f0f10_100%)]" />
-                  <div className="relative">
-                    <div className="relative">
-                      <motion.div
-                        animate={{ y: [0, -8, 0] }}
-                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                        className="rounded-[2rem] border border-white/10 bg-[#171717] p-3 shadow-[0_30px_60px_rgba(0,0,0,0.3)] sm:p-4"
-                      >
-                        <div className="screen-panel relative overflow-hidden rounded-[1.6rem] border border-black/10 p-3 sm:p-4">
-                          <div className="hero-device-scan absolute inset-0 pointer-events-none rounded-[1.6rem]" />
-                          <div className="mb-3 flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className="h-2.5 w-2.5 rounded-full bg-primary"
-                                aria-hidden="true"
-                              />
-                              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                                Design preview
-                              </span>
-                            </div>
-                            <div className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground shadow-soft dark:bg-secondary">
-                              Mobile-first
-                            </div>
-                          </div>
-                          <div className="overflow-hidden rounded-[1.35rem] border border-black/8 bg-white dark:border-white/10 dark:bg-[#090b10]">
-                            <Image
-                              src="/footer.png"
-                              alt="Novalix web development illustration with a computer and city skyline."
-                              width={1716}
-                              height={916}
-                              className="block w-full object-cover dark:invert dark:hue-rotate-180"
-                              priority
-                              sizes="(max-width: 768px) 100vw, 45vw"
-                              quality={80}
-                            />
-                          </div>
-                        </div>
-                      </motion.div>
-                    </div>
-                  </div>
-                </aside>
-              </Reveal>
-            </motion.div>
+            {/* Visual column — the Novalix website on a real phone, built in code */}
+            <Reveal delay={0.15}>
+              <HeroDeviceVisual />
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* ── TECH MARQUEE ───────────────────────────────────────────────────── */}
-      <section className="border-b border-border bg-gradient-soft" aria-label="Technologies we use">
+      <section className="border-b border-border bg-background" aria-label="Technologies we use">
         <Reveal>
           <div className="overflow-hidden border-y border-border/80 bg-white/45 py-5 dark:bg-card/60 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
             <div className="flex w-max animate-marquee-reverse items-center gap-2 pr-2 hover:[animation-play-state:paused]">
@@ -321,7 +251,7 @@ export default function Home() {
       <section
         id="website-problems"
         aria-labelledby="problem-heading"
-        className="relative overflow-hidden border-b border-border/70 bg-gradient-to-b from-secondary/30 to-background py-20"
+        className="relative overflow-hidden border-b border-border/70 bg-background py-20"
       >
         <div className="mx-auto max-w-7xl px-6">
           <Reveal>
@@ -359,7 +289,7 @@ export default function Home() {
           </div>
 
           <Reveal delay={0.2}>
-            <div className="mt-12 rounded-[1.75rem] border border-primary/20 bg-gradient-to-br from-primary/5 to-transparent p-8 text-center md:p-10">
+            <div className="mt-12 rounded-[1.75rem] border border-border bg-card shadow-soft p-8 text-center md:p-10">
               <h3 className="font-display text-2xl font-semibold text-foreground md:text-3xl">
                 Software Built Around Your Business
               </h3>
@@ -382,18 +312,8 @@ export default function Home() {
       <section
         id="services"
         aria-labelledby="services-heading"
-        className="relative isolate overflow-hidden border-y border-border/70 bg-gradient-to-b from-background via-secondary/40 to-background py-12 lg:py-14"
+        className="relative isolate overflow-hidden border-y border-border/70 bg-secondary/40 py-12 lg:py-14"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-20">
-          <PredictiveArcCanvas
-            variant="signal-particles"
-            mode="light"
-            speed={1.0}
-            hue={0}
-            saturation={1.0}
-            brightness={1.0}
-          />
-        </div>
         <div className="relative mx-auto max-w-7xl px-6">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
@@ -473,21 +393,19 @@ export default function Home() {
                   delay={i * 0.08}
                   className={i === 4 ? "col-span-2 lg:col-span-1" : ""}
                 >
-                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card">
+                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-soft transition-colors duration-300 hover:border-primary/40">
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="font-display text-2xl sm:text-3xl font-bold text-primary/30 group-hover:text-primary transition-colors duration-300">
                           {step.num}
                         </span>
                         {!isLast && (
-                          <motion.div
-                            animate={{ x: [0, 4, 0] }}
-                            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                          <div
                             className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
                             aria-hidden="true"
                           >
                             <ArrowRight size={13} />
-                          </motion.div>
+                          </div>
                         )}
                       </div>
                       <h3 className="mt-3 font-display text-base font-semibold text-foreground">
@@ -503,7 +421,7 @@ export default function Home() {
                         whileInView={{ width: "100%" }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: i * 0.15 }}
-                        className="h-full bg-gradient-to-r from-primary/40 to-primary"
+                        className="h-full bg-primary"
                       />
                     </div>
                   </div>
@@ -524,7 +442,7 @@ export default function Home() {
       <section
         id="final-cta"
         aria-labelledby="final-cta-heading"
-        className="relative overflow-hidden border-t border-border/70 bg-gradient-to-b from-background to-secondary/30 py-24"
+        className="relative overflow-hidden border-t border-border/70 bg-secondary/40 py-24"
       >
         <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>

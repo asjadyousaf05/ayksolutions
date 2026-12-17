@@ -10,12 +10,9 @@ export function Footer() {
     <div className="relative w-full overflow-hidden bg-white pb-64 dark:bg-background sm:pb-80 md:pb-[340px]">
       {/* Floating Footer Card Container — Positioned at z-10 so it slides OVER the fixed background image */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-4 sm:px-6">
-        <footer className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#0d0d0f] text-white shadow-[0_30px_90px_rgba(0,0,0,0.35)]">
-          {/* Background Image & Ambient Glow Layer */}
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(205,4,11,0.25)_0%,transparent_45%),radial-gradient(circle_at_bottom_left,rgba(205,4,11,0.14)_0%,transparent_40%),linear-gradient(180deg,#141418_0%,#08080a_100%)]" />
-          <div className="absolute inset-0 -z-10 circuit-lines opacity-25" />
-          <div className="absolute -right-16 -top-16 -z-10 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
-          <div className="absolute -left-16 -bottom-16 -z-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+        <footer className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d0d0f] text-white shadow-[0_20px_50px_rgba(0,0,0,0.25)]">
+          {/* One soft glow in the corner, nothing else */}
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(205,4,11,0.16)_0%,transparent_45%),linear-gradient(180deg,#141418_0%,#08080a_100%)]" />
 
           {/* Top Floating CTA Strip inside Footer Card */}
           <div className="border-b border-white/10 bg-white/[0.03] px-6 py-8 sm:px-10 sm:py-10">
@@ -31,7 +28,7 @@ export function Footer() {
               </div>
               <Link
                 href="/contact"
-                className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(205,4,11,0.3)] transition hover:-translate-y-0.5 hover:bg-[#b8040b] hover:shadow-glow"
+                className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#b8040b]"
               >
                 Get a Free Consultation
                 <ArrowRight

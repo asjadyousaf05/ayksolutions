@@ -54,8 +54,8 @@ export function Header() {
       <div
         className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border bg-white/95 px-4 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-[#111319]/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_48px_rgba(0,0,0,0.4)] sm:px-5 ${
           scrolled
-            ? "border-border shadow-[0_14px_42px_rgb(16_17_20/0.12)]"
-            : "border-foreground/10 shadow-[0_10px_34px_rgb(16_17_20/0.08)]"
+            ? "border-border shadow-[0_8px_28px_rgb(16_17_20/0.09)]"
+            : "border-foreground/10 shadow-[0_4px_18px_rgb(16_17_20/0.06)]"
         }`}
       >
         {/* Logo */}
@@ -65,7 +65,7 @@ export function Header() {
           onClick={() => setOpen(false)}
           aria-label="Novalix home"
         >
-          <div className="relative grid h-9 w-9 place-items-center rounded-lg transition duration-300 group-hover:-translate-y-0.5">
+          <div className="relative grid h-9 w-9 place-items-center rounded-lg">
             <Image
               src="/transparent-logo.png"
               alt=""
@@ -114,7 +114,7 @@ export function Header() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="group flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-[0_8px_24px_rgb(214_9_18/0.22)] transition hover:-translate-y-0.5 hover:bg-[#b8040b] hover:shadow-glow"
+              className="group flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-[#b8040b]"
             >
               <span>Free Consultation</span>
               <ArrowRight

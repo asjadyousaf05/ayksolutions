@@ -75,9 +75,8 @@ export function WhyChooseUs() {
         <div className="mt-14 grid gap-8 lg:grid-cols-2 lg:items-stretch">
           {/* Novalix Delivers Card (Shown first on mobile using order-first lg:order-last) */}
           <Reveal delay={0.1} className="order-first lg:order-last flex">
-            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-primary/35 bg-gradient-to-b from-card via-card to-primary/5 p-6 shadow-card transition-all duration-300 hover:border-primary/50 hover:shadow-[0_20px_50px_rgba(214,9,18,0.12)] sm:p-8">
+            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-primary/30 bg-card p-6 shadow-soft sm:p-8">
               {/* Subtle ambient red glow */}
-              <div className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
 
               <div>
                 <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-5">
@@ -146,12 +145,12 @@ export function WhyChooseUs() {
             const Icon = card.icon;
             return (
               <Reveal key={card.title} delay={0.1 + idx * 0.05}>
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card">
+                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-soft transition-colors duration-300 hover:border-primary/40">
                   <div>
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                       <Icon size={20} />
                     </div>
-                    <h4 className="mt-4 font-display text-lg font-semibold text-foreground transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <h4 className="mt-4 font-display text-lg font-semibold text-foreground">
                       {card.title}
                     </h4>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{card.body}</p>

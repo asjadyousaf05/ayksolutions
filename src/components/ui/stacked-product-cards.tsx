@@ -69,16 +69,11 @@ function StackedCardItem({ study, index, total, scrollYProgress, isActive }: Sta
       }}
       className="absolute inset-0 flex items-center justify-center p-2 sm:p-4 will-change-transform"
     >
-      <div className="relative w-full max-w-[540px] aspect-[4/3] overflow-hidden rounded-[1.8rem] sm:rounded-[2.2rem] border border-border/80 bg-card shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] group">
+      <div className="relative w-full max-w-[540px] aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-card shadow-card group">
         {/* Darkening depth overlay when stacked underneath */}
         <motion.div
           style={{ opacity: overlayOpacity }}
           className="absolute inset-0 bg-black pointer-events-none z-30 transition-opacity duration-300"
-        />
-
-        {/* Ambient Gradient Overlay */}
-        <div
-          className={`absolute inset-0 bg-gradient-to-br ${study.coverGradient} opacity-30 mix-blend-overlay z-10 pointer-events-none`}
         />
 
         {/* Product Screenshot */}
@@ -88,7 +83,7 @@ function StackedCardItem({ study, index, total, scrollYProgress, isActive }: Sta
           fill
           sizes="(max-width: 768px) 100vw, 540px"
           quality={80}
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover object-top"
         />
 
         {/* Status Badge */}

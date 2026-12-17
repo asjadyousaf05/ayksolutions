@@ -66,9 +66,8 @@ export function PricingTeaser() {
   };
 
   return (
-    <section className="relative overflow-hidden border-t border-border/70 bg-gradient-to-b from-background via-secondary/40 to-background py-20">
+    <section className="relative overflow-hidden border-t border-border/70 bg-background py-20">
       {/* Background Ambient Glow */}
-      <div className="absolute right-0 top-1/4 -z-10 h-96 w-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
@@ -139,7 +138,7 @@ export function PricingTeaser() {
                   href="/pricing"
                   className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-all duration-300 ${
                     pkg.popular
-                      ? "border-primary/50 bg-gradient-to-b from-card to-primary/5 shadow-card ring-2 ring-primary/20"
+                      ? "border-primary/50 bg-card shadow-soft ring-1 ring-primary/20"
                       : "border-border bg-card shadow-soft"
                   }`}
                 >
@@ -235,10 +234,10 @@ export function PricingTeaser() {
             <Reveal key={pkg.title} delay={idx * 0.06}>
               <Link
                 href="/pricing"
-                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-6 ${
                   pkg.popular
-                    ? "border-primary/50 bg-gradient-to-b from-card to-primary/5 shadow-card ring-2 ring-primary/20 hover:shadow-[0_20px_50px_rgba(214,9,18,0.14)]"
-                    : "border-border bg-card shadow-soft hover:border-primary/40 hover:shadow-card"
+                    ? "border-primary/50 bg-card shadow-soft ring-1 ring-primary/20"
+                    : "border-border bg-card shadow-soft hover:border-primary/40"
                 }`}
               >
                 <div>
