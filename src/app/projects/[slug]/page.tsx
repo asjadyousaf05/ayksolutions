@@ -55,6 +55,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  * this map still renders, using its category and tags.
  */
 const META: Record<string, { industry: string; market: string; scope: string }> = {
+  toolmixo: {
+    industry: "Online tools",
+    market: "Our own product · Eight languages",
+    scope: "Platform, image and PDF processing, multilingual SEO",
+  },
   dine3d: {
     industry: "Restaurants",
     market: "Our own product",

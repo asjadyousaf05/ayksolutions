@@ -557,7 +557,7 @@ export const ANSWERS: Record<string, () => BotTurn> = {
   work: () => ({
     messages: [
       {
-        text: "Here's work you can actually open and judge — Saudi corporate sites, a Shopify fragrance store, and Dine3D, the restaurant POS we build ourselves.",
+        text: "Here's work you can actually open and judge — Saudi corporate sites, a Shopify fragrance store, and two products we run ourselves: Dine3D, our restaurant POS, and Tool Mixo, 109 free tools in eight languages.",
       },
       {
         card: { kind: "projects" },

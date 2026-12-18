@@ -149,6 +149,56 @@ function Dine3dScreen({ domain }: { domain: string }) {
   );
 }
 
+function ToolMixoScreen({ domain }: { domain: string }) {
+  const tools = [
+    { name: "Background Remover", sub: "Transparent PNG or WebP", bg: "#E4F0FE" },
+    { name: "Merge PDF", sub: "Combine files in seconds", bg: "#EDE7FF" },
+    { name: "Image Compressor", sub: "Under 100 KB, your call", bg: "#E2F5EF" },
+  ];
+  return (
+    <div className="shot" style={{ background: "#F2F7FC" }}>
+      <div className="bar">
+        <i />
+        <i />
+        <i />
+        <em>{domain}</em>
+      </div>
+      <div className="site">
+        <div className="snav">
+          <b style={{ color: "#075DCC" }}>
+            Tool<span style={{ color: "#0B8A6E" }}>Mixo</span>
+          </b>
+          <span className="l">
+            <span>All tools</span>
+            <span>Finance</span>
+            <span>Guides</span>
+          </span>
+          <span className="b" style={{ background: "#075DCC" }}>
+            Find a tool
+          </span>
+        </div>
+        <div className="shero">
+          <p className="seyebrow" style={{ color: "#0B7A63" }}>
+            Free to use · No account needed
+          </p>
+          <h6 style={{ color: "#0B2A52" }}>Useful tools. Less effort.</h6>
+          <p className="ssub" style={{ color: "#526273" }}>
+            109 PDF, image and everyday tools in eight languages — open one, finish the job, done.
+          </p>
+        </div>
+        <div className="scards">
+          {tools.map((tool) => (
+            <div className="scard" key={tool.name} style={{ background: tool.bg }}>
+              <b style={{ color: "#0B2A52" }}>{tool.name}</b>
+              <p style={{ color: "#526273" }}>{tool.sub}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function RoyalEssenceScreen({ domain }: { domain: string }) {
   const bottles = [
     {
@@ -316,6 +366,18 @@ const CARDS: CardPresentation[] = [
     screen: (domain) => <Dine3dScreen domain={domain} />,
   },
   {
+    slug: "toolmixo",
+    pill: "Our own product",
+    category: "Tools platform · Eight languages",
+    outcome:
+      "109 free PDF and image tools in eight languages — proof we can build fast pages at a thousand-URL scale.",
+    tags: ["Next.js", "Multilingual SEO", "Image processing", "PDF tools"],
+    glow: "rgba(11,138,110,.48)",
+    accent: "#6FD3BE",
+    visual: "linear-gradient(155deg,#0B5C7A,#06202E 74%)",
+    screen: (domain) => <ToolMixoScreen domain={domain} />,
+  },
+  {
     slug: "royal-essence",
     pill: "E-commerce · Pakistan",
     category: "Shopify storefront · Luxury fragrance",
@@ -425,7 +487,7 @@ export function SelectedWork() {
           if (shot) shot.style.transform = `translate3d(${clamp(distance, -1, 1) * -22}px,0,0)`;
         }
       });
-      // The counter counts projects, so the closing CTA card still reads 04.
+      // The counter counts projects, so the closing CTA card keeps the last number.
       currentEl.textContent = `0${clamp(active + 1, 1, CARDS.length)}`.slice(-2);
       prev.disabled = x <= 4;
       next.disabled = x >= max - 4;
@@ -583,7 +645,7 @@ export function SelectedWork() {
         <div className="wrap work-head">
           <div>
             <p className="eyebrow">Selected work</p>
-            <h2 className="fill">Real businesses, live websites, and a product of our own.</h2>
+            <h2 className="fill">Real businesses, live websites, and products of our own.</h2>
           </div>
           <div className="work-head-side">
             <p>
@@ -651,7 +713,7 @@ export function SelectedWork() {
               <span className="gcard-glow" aria-hidden="true" />
               <div className="gcta-in">
                 <p className="gcard-cat">
-                  <span>05</span>Next project
+                  <span>{`0${projects.length + 1}`.slice(-2)}</span>Next project
                 </p>
                 <h3>
                   Your project could be <em>next.</em>

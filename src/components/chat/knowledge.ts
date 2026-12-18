@@ -117,6 +117,13 @@ export const CHAT_PROJECTS: ChatProject[] = [
       "Restaurant POS we build and run ourselves — ordering, tables and inventory in one place.",
     href: "/projects/dine3d",
   },
+  {
+    name: "Tool Mixo",
+    kind: "Our own product · Online tools",
+    detail:
+      "109 free PDF and image tools in eight languages, over 1,000 URLs — the same speed and SEO discipline we build for clients.",
+    href: "/projects/toolmixo",
+  },
 ];
 
 export const CHAT_SERVICES = [
