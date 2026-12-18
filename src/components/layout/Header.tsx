@@ -1,23 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
+import { businessIdentity } from "@/data/businessIdentity";
 
-const links = [
-  { href: "/", label: "Home" },
+/**
+ * The desktop bar carries five links, the way the v7 design does: the logo is
+ * the way home and "Start a project" goes to /contact, so all seven routes
+ * stay one click away without the bar overflowing a laptop. The mobile menu
+ * lists every route in full.
+ */
+const desktopLinks = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/pricing", label: "Pricing" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
+] as const;
+
+const mobileLinks = [
+  { href: "/", label: "Home" },
+  ...desktopLinks,
   { href: "/contact", label: "Contact" },
 ] as const;
 
+function ArrowChip() {
+  return (
+    <span className="chip">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M4 12L12 4M5.5 4H12v6.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
@@ -37,139 +64,206 @@ export function Header() {
     setDark(next);
   };
 
+  // v7 flips the bar once the dark hero has passed underneath it.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 90);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // A menu left open across a navigation would cover the new page.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
+  /**
+   * Transparent with white text only over the homepage hero. Inner pages open
+   * on light heroes, so they start in the solid state; opening the mobile
+   * menu also forces it, which gives the panel the bar's own blurred white
+   * background instead of needing a second one.
+   */
+  const solid = !isHome || scrolled || open;
+  const quietBorder = solid ? "rgba(11,13,16,.14)" : undefined;
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
-      <div
-        className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border bg-white/95 px-4 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-[#111319]/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_18px_48px_rgba(0,0,0,0.4)] sm:px-5 ${
-          scrolled
-            ? "border-border shadow-[0_8px_28px_rgb(16_17_20/0.09)]"
-            : "border-foreground/10 shadow-[0_4px_18px_rgb(16_17_20/0.06)]"
-        }`}
-      >
-        {/* Logo */}
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center gap-2.5"
-          onClick={() => setOpen(false)}
-          aria-label="Novalix home"
-        >
-          <div className="relative grid h-9 w-9 place-items-center rounded-lg">
-            <Image
-              src="/transparent-logo.png"
-              alt=""
-              width={55}
-              height={50}
-              priority
-              className="relative h-auto w-9 object-contain"
-            />
-          </div>
-          <span className="font-display text-lg font-bold uppercase tracking-wide">Novalix</span>
+    <header className={`nvx nav${solid ? " scrolled" : ""}`}>
+      <div className="wrap">
+        <Link className="logo" href="/" aria-label="Novalix home" onClick={() => setOpen(false)}>
+          novalix<i>.</i>
         </Link>
 
-        {/* Desktop nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center lg:flex">
-          {links.map((link) => (
+        <nav className="nav-links" aria-label="Primary navigation">
+          {desktopLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`relative flex h-10 items-center px-2.5 text-sm font-semibold transition-colors ${
+              // The preview has no active rule, so the current page keeps the
+              // hover underline permanently rather than inventing a new mark.
+              style={
                 isActive(link.href)
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              } after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-center after:rounded-full after:bg-primary after:transition-transform ${
-                isActive(link.href)
-                  ? "after:scale-x-100"
-                  : "after:scale-x-0 hover:after:scale-x-100"
-              }`}
+                  ? { opacity: 1, boxShadow: "inset 0 -2px 0 var(--red,#E8332A)" }
+                  : undefined
+              }
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Theme and desktop CTA */}
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="nav-cta">
+          {/* Five links, the address and the button don't fit below ~1280px. */}
+          <a
+            className="nav-mail hidden min-[1280px]:block"
+            href={`mailto:${businessIdentity.email}`}
+          >
+            {businessIdentity.email}
+          </a>
+
+          {/*
+            v7 has no theme toggle, but the inner pages still support dark and
+            the choice persists in localStorage. Dropping the button would
+            strand anyone who picked dark with no way back, so it stays as a
+            quiet circle that takes the bar's own colour in either state.
+          */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
             aria-pressed={dark}
-            className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-foreground shadow-soft transition hover:border-primary/50 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-white/15 dark:bg-white/5"
+            style={{
+              width: 38,
+              height: 38,
+              flex: "none",
+              display: "grid",
+              placeItems: "center",
+              borderRadius: "50%",
+              border: `1px solid ${quietBorder ?? "rgba(255,255,255,.12)"}`,
+              background: "none",
+              color: "inherit",
+              cursor: "pointer",
+              opacity: 0.82,
+            }}
           >
-            {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+            {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
           </button>
-          <div className="hidden lg:block">
-            <Link
-              href="/contact"
-              className="group flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-[#b8040b]"
-            >
-              <span>Free Consultation</span>
-              <ArrowRight
-                size={15}
-                aria-hidden="true"
-                className="transition-transform group-hover:translate-x-0.5"
-              />
-            </Link>
-          </div>
-        </div>
 
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card transition hover:bg-secondary lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+          <Link className="btn btn-red" href="/contact">
+            Start a project <ArrowChip />
+          </Link>
+
+          <button
+            type="button"
+            className="burger"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            // The preview's burger border is a white hairline for the hero;
+            // on the solid bar it would vanish.
+            style={quietBorder ? { borderColor: quietBorder } : undefined}
+          >
+            <span style={open ? { transform: "translateY(2px) rotate(45deg)" } : undefined} />
+            <span style={open ? { transform: "translateY(-2px) rotate(-45deg)" } : undefined} />
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <div
           id="mobile-navigation"
-          className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-[#111319]/95 lg:hidden"
+          style={{ borderTop: "1px solid rgba(11,13,16,.08)" }}
+          className="min-[921px]:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 py-4">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(l.href) ? "page" : undefined}
-                className={`rounded-xl px-3 py-3 text-sm font-semibold ${
-                  isActive(l.href)
-                    ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
+          <div
+            className="wrap"
+            style={{ display: "block", height: "auto", paddingTop: 8, paddingBottom: 28 }}
+          >
+            <nav aria-label="Mobile navigation">
+              <ul style={{ listStyle: "none" }}>
+                {mobileLinks.map((link) => (
+                  <li key={link.href} style={{ borderBottom: "1px solid rgba(11,13,16,.07)" }}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "15px 0",
+                        fontSize: 19,
+                        fontWeight: 500,
+                        letterSpacing: "-.01em",
+                        color: isActive(link.href) ? "var(--red,#E8332A)" : "inherit",
+                      }}
+                    >
+                      {link.label}
+                      {isActive(link.href) && (
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            width: 7,
+                            height: 7,
+                            borderRadius: "50%",
+                            background: "var(--red,#E8332A)",
+                          }}
+                        />
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/*
+              Inline display is load-bearing: v7 hides `.nav .btn` below
+              560px to keep the bar to a logo and a burger, and that rule
+              would otherwise take this button with it.
+            */}
             <Link
+              className="btn btn-red"
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                width: "100%",
+                height: 56,
+                marginTop: 22,
+              }}
             >
-              Let&apos;s build
-              <ArrowRight size={15} aria-hidden="true" />
+              Start a project <ArrowChip />
             </Link>
-          </nav>
+            <a
+              href={`mailto:${businessIdentity.email}`}
+              style={{
+                display: "block",
+                marginTop: 18,
+                textAlign: "center",
+                fontSize: 15,
+                fontWeight: 500,
+                opacity: 0.7,
+              }}
+            >
+              {businessIdentity.email}
+            </a>
+          </div>
         </div>
       )}
     </header>
