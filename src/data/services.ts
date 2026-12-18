@@ -43,7 +43,7 @@ export const services: ServiceDetail[] = [
       "We design and build custom websites using Next.js, React, and TypeScript. No slow page builders, no security vulnerabilities — just clean, maintainable code engineered to convert visitors into qualified leads.",
     timeline: "7 – 14 Working Days",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
-    matchingPlan: "Starter Website",
+    matchingPlan: "Business Growth",
     deliverables: [
       {
         title: "Bespoke Modern UI/UX Design",
@@ -270,7 +270,7 @@ export const services: ServiceDetail[] = [
       "WP-CLI",
       "Cloudflare",
     ],
-    matchingPlan: "Starter Website",
+    matchingPlan: "Business Growth",
     deliverables: [
       {
         title: "Bespoke Gutenberg Block Editor",

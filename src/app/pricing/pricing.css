@@ -46,7 +46,7 @@
 
 .nvx .pr-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: stretch;
 }
@@ -317,9 +317,13 @@
   background: rgba(255, 255, 255, 0.07);
 }
 
-@media (max-width: 1240px) {
+/* Three packages: keep the full row while the cards have room, then stack
+   them in one centred column instead of leaving a 2+1 orphan. */
+@media (max-width: 1020px) {
   .nvx .pr-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    margin: 0 auto;
   }
 }
 @media (max-width: 960px) {
@@ -378,5 +382,12 @@
     padding: 10px 4px;
     font-size: 13.5px;
     white-space: nowrap;
+  }
+}
+/* Business Growth's subtitle runs three lines against two on the others;
+   reserve the row so "Starting from" lines up across the three cards. */
+@media (min-width: 1021px) {
+  .nvx .pr-card .sub {
+    min-height: 76px;
   }
 }
