@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PricingSection } from "@/components/sections/PricingSection";
+import "../inner.css";
+import "./pricing.css";
 
 export const metadata: Metadata = {
   title: "Pricing & Packages | Transparent Software & Website Plans | Novalix",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="pt-16">
+    <div className="nvx inner">
       <PricingSection />
     </div>
   );

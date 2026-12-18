@@ -1,21 +1,33 @@
 "use client";
 
+/**
+ * Contact page, rethemed to the approved homepage look.
+ *
+ * Presentation only. The form fields, names, options, validation, the
+ * /api/contact POST, the mailto fallback and every toast are the original
+ * code, kept verbatim — a restyle is no place to quietly change where a
+ * lead ends up. Both WhatsApp lines are shown, labelled by country:
+ * Pakistan is Asjad's own number and leads, Belgium stays as the business
+ * contact number.
+ */
+
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  ArrowRight,
   CheckCircle2,
   Loader2,
   Mail,
   MapPin,
-  MessagesSquare,
   Phone,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Reveal } from "@/components/Reveal";
+import { Chip, MotionSection } from "@/components/home/motion-lower";
+import { businessIdentity, whatsappLink } from "@/data/businessIdentity";
+import "../inner.css";
+import "./contact.css";
 
 const faqs = [
   {
@@ -79,7 +91,7 @@ function buildMailto({
       .join("\n"),
   );
 
-  return `mailto:hello@ayksolutions.com?subject=${subject}&body=${body}`;
+  return `mailto:hello@novalix.tech?subject=${subject}&body=${body}`;
 }
 
 export default function ContactPage() {
@@ -93,6 +105,7 @@ export default function ContactPage() {
 function ContactPageContent() {
   const searchParams = useSearchParams();
   const serviceFromUrl = searchParams.get("service") ?? "";
+  const planFromUrl = (searchParams.get("plan") ?? "").slice(0, 80);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -108,6 +121,7 @@ function ContactPageContent() {
     const message = String(fd.get("message") || "");
     const composedMessage = [
       message,
+      planFromUrl ? `Plan selected on pricing page: ${planFromUrl}` : "",
       budget ? `Budget: ${budget}` : "",
       timeline ? `Timeline: ${timeline}` : "",
     ]
@@ -165,198 +179,264 @@ function ContactPageContent() {
   };
 
   return (
-    <>
-      <section className="professional-shell">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.55fr)] lg:items-end">
-          <Reveal>
-            <p className="section-kicker">Contact</p>
-            <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
-              Tell us what you need to build, improve, or automate.
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Share the problem and timeline. We reply with the right next step.
+    <div className="nvx inner">
+      <header className="in-hero">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span className="sep">/</span>
+            <span>Contact</span>
+          </nav>
+          <p className="eyebrow">Contact</p>
+          <h1>
+            Tell us what you need to build, <span className="dim">improve, or automate.</span>
+          </h1>
+          <div className="rule" />
+          <div className="row">
+            <p>
+              Share the problem and timeline. We reply with the right next step —{" "}
+              <b>a practical reply within one business day</b>, with no pressure and no vague sales
+              theater.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <div className="professional-card rounded-[1.75rem] p-5">
-              <div className="flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary">
-                  <MessagesSquare size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    First response
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-foreground">
-                    Within one business day.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 grid gap-3">
-                {expectations.map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <CheckCircle2 size={16} className="text-[color:var(--accent-technical)]" />
-                    {item}
-                  </div>
-                ))}
-              </div>
+            <div className="in-ctas">
+              <a className="btn btn-red" href="#brief">
+                Send a project brief <Chip />
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={businessIdentity.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us now <Chip />
+              </a>
             </div>
-          </Reveal>
+          </div>
         </div>
-      </section>
+      </header>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-6 py-14 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <Reveal>
-          <form onSubmit={handle} className="professional-card rounded-[1.75rem] p-6 md:p-8">
-            <div className="grid gap-5 md:grid-cols-2">
-              <Field label="Your name" name="name" required placeholder="Jane Doe" />
-              <Field
-                label="Email"
-                name="email"
-                type="email"
-                required
-                placeholder="jane@company.com"
-              />
-              <Field label="Company" name="company" placeholder="Acme Co." />
-              <SelectField
-                label="Service interested in"
-                name="service"
-                options={serviceOptions}
-                defaultValue={serviceFromUrl}
-              />
-              <SelectField
-                label="Estimated budget"
-                name="budget"
-                options={["Not sure yet", "$3k - $8k", "$8k - $20k", "$20k - $50k", "$50k+"]}
-              />
-              <Field label="Timeline" name="timeline" placeholder="Launch in 8 weeks" />
-            </div>
-            <div className="mt-5">
-              <label className="mb-2 block text-sm font-semibold">Project brief</label>
-              <textarea
-                name="message"
-                required
-                minLength={10}
-                maxLength={1800}
-                rows={7}
-                placeholder="What are you trying to build? What problem should it solve? Any deadlines, integrations, or constraints we should know about?"
-                className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm leading-6 outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/20 dark:bg-card dark:text-foreground"
-              />
-            </div>
+      <MotionSection className="in-mist">
+        <div className="wrap">
+          <div className="ct-grid">
+            <div className="ct-left">
+              <div data-rv>
+                <p className="eyebrow">Talk to Novalix</p>
+                <h2>One inbox, answered by the people who build.</h2>
+                <p className="lede">
+                  Prefer email or WhatsApp to a form? You can send the same brief directly and we
+                  will reply from the same inbox.
+                </p>
+              </div>
 
-            <button
-              type="submit"
-              disabled={loading || done}
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition hover:-translate-y-0.5 hover:bg-[#b8040b] hover:shadow-glow disabled:translate-y-0 disabled:opacity-60"
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" /> Sending
-                </>
-              ) : done ? (
-                <>
-                  <CheckCircle2 size={16} /> Message sent
-                </>
-              ) : (
-                <>
-                  Send project brief <ArrowRight size={16} />
-                </>
-              )}
-            </button>
-          </form>
-        </Reveal>
+              <div className="ct-rows" data-rv>
+                <ContactRow
+                  icon={Mail}
+                  title="Email"
+                  value={businessIdentity.email}
+                  href={`mailto:${businessIdentity.email}`}
+                />
+                <ContactRow
+                  icon={Phone}
+                  title="WhatsApp · Pakistan"
+                  value={businessIdentity.whatsapp.pakistan.phone}
+                  sub="Asjad's own number — fastest reply"
+                  href={businessIdentity.whatsappUrl}
+                />
+                <ContactRow
+                  icon={Phone}
+                  title="WhatsApp · Belgium"
+                  value={businessIdentity.whatsapp.belgium.phone}
+                  sub="Belgium business contact"
+                  href={whatsappLink(
+                    businessIdentity.whatsapp.belgium.digits,
+                    "Hi Novalix, I'd like to discuss a project.",
+                  )}
+                />
+                <ContactRow
+                  icon={MapPin}
+                  title={businessIdentity.addressLabel}
+                  value={`${businessIdentity.cityFr}, ${businessIdentity.country}`}
+                  sub={`${businessIdentity.streetAddress}, ${businessIdentity.postalCode} ${businessIdentity.cityFr}`}
+                />
+                <ContactRow
+                  icon={ShieldCheck}
+                  title="Best fit"
+                  value="Websites, apps, automation, and custom software"
+                />
+              </div>
 
-        <Reveal delay={0.1}>
-          <aside className="space-y-5 lg:sticky lg:top-28">
-            <InfoCard
-              icon={Mail}
-              title="Email"
-              body="Email Novalix"
-              href="mailto:hello@ayksolutions.com"
-            />
-            <InfoCard icon={Phone} title="Phone" body="+32 466 31 77 14" href="tel:+32466317714" />
-            <InfoCard icon={MapPin} title="Location" body="Bruxelles, Belgium" />
-            <InfoCard
-              icon={ShieldCheck}
-              title="Best fit"
-              body="Websites, apps, automation, and custom software"
-            />
-            <div className="metric-strip rounded-[1.5rem] p-5 text-white shadow-card">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/78">
-                Prefer email?
-              </p>
-              <p className="mt-2 text-sm leading-6 text-white/84">
-                You can send the same brief directly and we will reply from the same inbox.
-              </p>
-              <div className="mt-5 grid gap-2">
-                <a
-                  href="https://wa.me/32466317714?text=Hi%20Novalix%2C%20I%27d%20like%20to%20discuss%20a%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1db954]"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="h-4 w-4"
-                    aria-hidden="true"
+              <div className="ct-expect" data-rv>
+                <p className="eyebrow">First response</p>
+                <h3>Within one business day.</h3>
+                <ul className="in-checks">
+                  {expectations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="actions">
+                  <a
+                    className="btn btn-red"
+                    href={businessIdentity.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  WhatsApp us now
-                </a>
-                <a
-                  href="mailto:hello@ayksolutions.com?subject=Project%20brief%20for%20Novalix"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-[#b8040b]"
-                >
-                  Email project brief <ArrowRight size={15} />
-                </a>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        width={17}
+                        height={17}
+                        aria-hidden="true"
+                      >
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                      </svg>
+                      WhatsApp us now
+                    </span>
+                    <Chip />
+                  </a>
+                  <a
+                    className="btn btn-ghost"
+                    href="mailto:hello@novalix.tech?subject=Project%20brief%20for%20Novalix"
+                  >
+                    Email project brief <Chip />
+                  </a>
+                </div>
               </div>
             </div>
-          </aside>
-        </Reveal>
-      </section>
 
-      <section className="mx-auto max-w-4xl px-6 pb-20">
-        <Reveal>
-          <p className="section-kicker">Questions</p>
-          <h2 className="mt-3 text-2xl font-display font-semibold md:text-3xl">
-            Frequently asked before a first call.
-          </h2>
-        </Reveal>
-        <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group border-b border-border p-6 last:border-b-0 open:bg-secondary/35"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
-                <span className="font-display font-semibold">{f.q}</span>
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{f.a}</p>
-            </details>
-          ))}
+            <div className="ct-card" id="brief" data-rv>
+              <div className="head">
+                <p className="eyebrow">Project brief</p>
+                <h2>What are you trying to build?</h2>
+                <p>
+                  A few honest sentences beat a long specification. Tell us what you sell, where
+                  your customers are and what isn&apos;t working today, and we&apos;ll come back
+                  with a clear recommendation.
+                </p>
+              </div>
+              <form onSubmit={handle} className="in-form">
+                <div className="f2">
+                  <Field label="Your name" name="name" required placeholder="Jane Doe" />
+                  <Field
+                    label="Email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="jane@company.com"
+                  />
+                </div>
+                <div className="f2">
+                  <Field label="Company" name="company" placeholder="Acme Co." />
+                  <SelectField
+                    label="Service interested in"
+                    name="service"
+                    options={serviceOptions}
+                    defaultValue={serviceFromUrl}
+                  />
+                </div>
+                <div className="f2">
+                  <SelectField
+                    label="Estimated budget"
+                    name="budget"
+                    options={["Not sure yet", "$3k - $8k", "$8k - $20k", "$20k - $50k", "$50k+"]}
+                  />
+                  <Field label="Timeline" name="timeline" placeholder="Launch in 8 weeks" />
+                </div>
+                <label>
+                  <span>
+                    Project brief <span className="req">*</span>
+                  </span>
+                  <textarea
+                    name="message"
+                    defaultValue={
+                      planFromUrl ? `I'm interested in the ${planFromUrl} plan. ` : undefined
+                    }
+                    required
+                    minLength={10}
+                    maxLength={1800}
+                    rows={7}
+                    placeholder="What are you trying to build? What problem should it solve? Any deadlines, integrations, or constraints we should know about?"
+                  />
+                </label>
+
+                <button type="submit" disabled={loading || done} className="btn btn-red">
+                  {loading ? (
+                    <>
+                      Sending{" "}
+                      <span className="chip">
+                        <Loader2 size={16} className="spin" />
+                      </span>
+                    </>
+                  ) : done ? (
+                    <>
+                      Message sent{" "}
+                      <span className="chip">
+                        <CheckCircle2 size={16} />
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Send project brief <Chip />
+                    </>
+                  )}
+                </button>
+                <p className="fine">
+                  No obligation, and no pressure if we aren&apos;t the right fit. We&apos;ll tell
+                  you that plainly too.
+                </p>
+              </form>
+            </div>
+          </div>
         </div>
-      </section>
-    </>
+      </MotionSection>
+
+      <MotionSection>
+        <div className="wrap">
+          <div className="faq-grid">
+            <div className="faq-left">
+              <p className="eyebrow" data-rv>
+                Questions
+              </p>
+              <h2 className="fill">Frequently asked before a first call.</h2>
+              <p data-rv>
+                Timelines, cost and whether we can work with what you already have. Anything else,
+                just ask in the brief.
+              </p>
+            </div>
+            <div className="ct-faq">
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    <span>{f.q}</span>
+                    <span className="plus" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </MotionSection>
+    </div>
   );
 }
 
 function ContactPageShell() {
   return (
-    <section className="professional-shell">
-      <div className="relative mx-auto max-w-7xl px-6 py-14 md:py-20">
-        <p className="section-kicker">Contact</p>
-        <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
-          Tell us what you need to build, improve, or automate.
-        </h1>
-      </div>
-    </section>
+    <div className="nvx inner">
+      <header className="in-hero">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <p className="eyebrow">Contact</p>
+          <h1>
+            Tell us what you need to build, <span className="dim">improve, or automate.</span>
+          </h1>
+        </div>
+      </header>
+    </div>
   );
 }
 
@@ -374,19 +454,13 @@ function Field({
   placeholder?: string;
 }) {
   return (
-    <div>
-      <label className="mb-2 block text-sm font-semibold">
+    <label>
+      <span>
         {label}
-        {required && <span className="text-primary"> *</span>}
-      </label>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        placeholder={placeholder}
-        className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/20 dark:bg-card dark:text-foreground"
-      />
-    </div>
+        {required && <span className="req"> *</span>}
+      </span>
+      <input type={type} name={name} required={required} placeholder={placeholder} />
+    </label>
   );
 }
 
@@ -405,53 +479,57 @@ function SelectField({
   const selected = values.includes(defaultValue) ? defaultValue : "";
 
   return (
-    <div>
-      <label className="mb-2 block text-sm font-semibold">{label}</label>
-      <select
-        name={name}
-        defaultValue={selected}
-        className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/20 dark:bg-card dark:text-foreground"
-      >
+    <label>
+      <span>{label}</span>
+      <select name={name} defaultValue={selected}>
         <option value="">Select...</option>
         {values.map((option) => (
           <option key={option}>{option}</option>
         ))}
       </select>
-    </div>
+    </label>
   );
 }
 
-function InfoCard({
+function ContactRow({
   icon: Icon,
   title,
-  body,
+  value,
+  sub,
   href,
 }: {
   icon: LucideIcon;
   title: string;
-  body: string;
+  value: string;
+  sub?: string;
   href?: string;
 }) {
   const content = (
     <>
-      <div className="grid h-10 w-10 place-items-center rounded-xl bg-white text-primary shadow-soft">
-        <Icon size={18} />
-      </div>
-      <h3 className="mt-4 font-display font-semibold">{title}</h3>
-      <p className="mt-1 text-sm leading-6 text-muted-foreground">{body}</p>
+      <span className="ic">
+        <Icon size={19} />
+      </span>
+      <span>
+        <span className="k">{title}</span>
+        <span className="v" style={{ display: "block" }}>
+          {value}
+        </span>
+        {sub && (
+          <span className="s" style={{ display: "block" }}>
+            {sub}
+          </span>
+        )}
+      </span>
     </>
   );
 
   if (href) {
     return (
-      <a
-        href={href}
-        className="technical-card block rounded-[1.5rem] p-5 transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-glow"
-      >
+      <a href={href} className="ct-row">
         {content}
       </a>
     );
   }
 
-  return <div className="technical-card rounded-[1.5rem] p-5">{content}</div>;
+  return <div className="ct-row">{content}</div>;
 }

@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Projects listing + case-study detail, in the approved homepage theme.
+
+   Tokens, buttons, glass .gcard chrome and .shot browser frames come from
+   the .nvx block in styles.css; heroes, cards, rows and prose come from
+   inner.css. This file only sizes the homepage glass cards for a static
+   two-column grid (the homepage track fixes them at 490px for its pinned
+   horizontal scroll) and adds the case-study furniture: meta strip,
+   browser frame, feature checks and the next-project card.
+   ========================================================================== */
+
+/* inner.css sets `.nvx.inner section { padding: 104px 0 }`, and two
+   classes plus an element beat `.nvx .in-hero`, so a dark hero written as
+   a <section> would lose the top padding that clears the fixed header.
+   Restated here at winning specificity for these pages; the light hero
+   (.in-hero.light, three classes) was never affected. */
+.nvx.inner section.in-hero {
+  padding: 176px 0 96px;
+}
+/* The closing CTA brings its own card; it doesn't need a section's top
+   padding on top of the previous section's bottom padding. */
+.nvx.inner section.cta-sec {
+  padding: 8px 0 120px;
+}
+/* The glass section continues the dark hero, and the next-project card
+   continues the features section, so neither needs a full top pad. */
+.nvx.inner section.pj-work {
+  padding: 80px 0 112px;
+}
+.nvx.inner section.pj-next-sec {
+  padding-top: 0;
+}
+
+/* ---------- listing: dark glass section ---------- */
+.nvx .pj-work {
+  background:
+    radial-gradient(1100px 620px at 88% -6%, #182233 0%, transparent 58%),
+    radial-gradient(900px 700px at -8% 106%, #1b1116 0%, transparent 55%),
+    linear-gradient(180deg, #0a0e15, #07090d 46%, #090c11);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.nvx .pj-work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 95% 82% at 50% 30%, #000 24%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 82% at 50% 30%, #000 24%, transparent 82%);
+  pointer-events: none;
+}
+.nvx .pj-work .wrap {
+  position: relative;
+  z-index: 1;
+}
+.nvx .pj-work .sec-head p:not(.eyebrow) {
+  color: var(--muted-dark);
+}
+
+/* Two columns at a professional card size: wide enough for a real
+   screenshot to read, nowhere near the giant cards Asjad rejected. */
+.nvx .pj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.nvx .pj-grid .gcard {
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  user-select: auto;
+}
+.nvx .pj-grid .gcard-visual {
+  aspect-ratio: 16/9.4;
+  padding: 32px 34px 0;
+  flex: none;
+}
+.nvx .pj-grid .gcard-shot .shot {
+  display: flex;
+  flex-direction: column;
+}
+.nvx .pj-grid .gcard-shot .shot img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top;
+}
+.nvx .pj-status {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(8, 11, 16, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 6px 11px;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.nvx .pj-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ecf7a;
+  flex: none;
+}
+.nvx .pj-grid .gcard h3 a {
+  transition: color 0.3s var(--ease);
+}
+.nvx .pj-grid .gcard h3 a:hover {
+  color: var(--accent);
+}
+/* The homepage hides a fourth tag to fit 490px; these cards have room. */
+.nvx .pj-grid .gcard-tags span:nth-child(4) {
+  display: inline;
+}
+.nvx .pj-grid .gcard-foot {
+  align-items: stretch;
+}
+.nvx .pj-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nvx .pj-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.68);
+  transition: color 0.3s var(--ease);
+}
+.nvx .pj-live:hover {
+  color: #fff;
+}
+.nvx .pj-live svg {
+  transition: transform 0.35s var(--ease);
+}
+.nvx .pj-live:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- listing: the rest of the archive, quieter ---------- */
+.nvx .pj-more .ph {
+  position: relative;
+}
+/* height:auto matters: next/image writes width/height attributes, and
+   without it the attribute height beats inner.css's aspect-ratio and the
+   screenshots render portrait. */
+.nvx .pj-more .ph img {
+  height: auto;
+  aspect-ratio: 16/10;
+  object-position: top;
+}
+.nvx .pj-more .pj-status {
+  top: 12px;
+  right: 12px;
+}
+.nvx .pj-cat {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #98a1ae;
+}
+.nvx .pj-more .pj-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nvx a.in-card.rv.in:hover {
+  transform: translateY(-5px);
+}
+
+/* Sixth cell of the archive grid: the invitation, not a fake project. */
+.nvx .pj-nextcard {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  gap: 16px;
+}
+.nvx .pj-nextcard::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 320px;
+  right: -140px;
+  top: -140px;
+  background: radial-gradient(closest-side, rgba(232, 51, 42, 0.4), transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.nvx .pj-nextcard > * {
+  position: relative;
+  z-index: 1;
+}
+.nvx .pj-nextcard h3 {
+  font-size: 28px;
+  line-height: 1.12;
+}
+.nvx .pj-nextcard h3 em {
+  font-style: normal;
+  color: #ff6a61;
+}
+.nvx .pj-nextcard p {
+  color: var(--muted-dark);
+}
+.nvx .pj-nextcard .eyebrow {
+  color: #ff7a70;
+}
+.nvx .pj-nextcard .btn {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* ---------- detail: browser frame in the dark hero ---------- */
+.nvx .pj-frame {
+  margin-top: 64px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: #fff;
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.85);
+}
+.nvx .pj-frame .bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.nvx .pj-frame .bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dce1e8;
+  flex: none;
+}
+.nvx .pj-frame .bar i:first-child {
+  background: var(--red);
+}
+.nvx .pj-frame .bar em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #98a1ae;
+  margin-left: 12px;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nvx .pj-frame .bar .pj-frame-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: none;
+}
+.nvx .pj-frame .bar .pj-frame-status i {
+  width: 6px;
+  height: 6px;
+  background: #3ecf7a;
+}
+.nvx .pj-frame > img {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 16/8.2;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* meta strip under the frame, still on the dark hero */
+.nvx .pj-meta {
+  margin-top: 56px;
+  border-top: 1px solid var(--line-dark);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.nvx .pj-meta > div {
+  padding: 28px 32px 4px 0;
+}
+.nvx .pj-meta > div + div {
+  border-left: 1px solid var(--line-dark);
+  padding-left: 32px;
+}
+.nvx .pj-meta dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6e7887;
+  margin-bottom: 12px;
+}
+.nvx .pj-meta dd {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #fff;
+}
+.nvx .pj-meta dd a {
+  color: #ff7a70;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.nvx .pj-meta dd a:hover {
+  color: #fff;
+}
+
+/* ---------- detail: story ---------- */
+.nvx .pj-story {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 88px;
+}
+.nvx .pj-story .pj-story-head .eyebrow {
+  margin-bottom: 22px;
+}
+.nvx .pj-story .prose {
+  max-width: 720px;
+}
+.nvx .pj-story .prose .pj-lead {
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.nvx .pj-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 56px;
+}
+.nvx .pj-panel {
+  margin-top: 56px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 36px;
+}
+.nvx .pj-panel h3 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+.nvx .pj-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.nvx .pj-gallery figure {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.nvx .pj-gallery img {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- detail: next project ---------- */
+.nvx .pj-next {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  background: var(--ink);
+  color: #fff;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+}
+.nvx .pj-next .pj-next-in {
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.nvx .pj-next::before {
+  content: "";
+  position: absolute;
+  width: 620px;
+  height: 420px;
+  left: -200px;
+  bottom: -220px;
+  background: radial-gradient(closest-side, rgba(232, 51, 42, 0.32), transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.nvx .pj-next h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+}
+.nvx .pj-next .pj-next-cat {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+.nvx .pj-next .pj-next-desc {
+  color: var(--muted-dark);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 480px;
+}
+.nvx .pj-next .pj-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 12px;
+}
+.nvx .pj-next .pj-next-link .gchip {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s var(--ease);
+}
+.nvx .pj-next:hover .pj-next-link .gchip {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translate(2px, -2px);
+}
+.nvx .pj-next .pj-next-ph {
+  position: relative;
+  min-height: 380px;
+}
+.nvx .pj-next .pj-next-ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.9s var(--ease);
+}
+.nvx .pj-next:hover .pj-next-ph img {
+  transform: scale(1.04);
+}
+.nvx a.pj-next.rv.in {
+  transform: none;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .nvx .pj-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nvx .pj-meta > div {
+    padding: 24px 24px 8px 0;
+  }
+  .nvx .pj-meta > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .nvx .pj-story {
+    gap: 56px;
+  }
+}
+@media (max-width: 920px) {
+  .nvx .pj-grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+  .nvx .pj-story {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .nvx .pj-next {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pj-next .pj-next-ph {
+    min-height: 0;
+    aspect-ratio: 16/9;
+    order: -1;
+  }
+  .nvx .pj-next .pj-next-in {
+    padding: 40px 32px 44px;
+  }
+}
+@media (max-width: 860px) {
+  .nvx.inner section.in-hero {
+    padding: 144px 0 72px;
+  }
+  .nvx.inner section.cta-sec {
+    padding: 0 0 80px;
+  }
+  .nvx.inner section.pj-work {
+    padding: 64px 0 80px;
+  }
+  .nvx .pj-frame {
+    margin-top: 44px;
+    border-radius: 18px;
+  }
+  .nvx .pj-frame > img {
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  .nvx .pj-features {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pj-gallery {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pj-panel {
+    padding: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .nvx .pj-meta {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pj-meta > div {
+    padding: 20px 0 4px;
+  }
+  .nvx .pj-meta > div + div {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .nvx .pj-grid .gcard-visual {
+    aspect-ratio: 16/11;
+    padding: 26px 18px 0;
+  }
+  /* The pill and the status would collide at this width, and the live
+     domain still sits in the card footer. */
+  .nvx .pj-grid .pj-status {
+    display: none;
+  }
+  .nvx .pj-frame .bar em {
+    display: none;
+  }
+}

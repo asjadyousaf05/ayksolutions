@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Globe,
-  HeartHandshake,
-  ShieldCheck,
-  Sparkles,
-  Target,
-} from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import type { CSSProperties } from "react";
+import { ContactCta, Process } from "@/components/home/Sections";
+import { ArrowUpRightIcon, Chip, MotionSection } from "@/components/home/motion-lower";
+import "../inner.css";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About Novalix",
@@ -26,26 +21,74 @@ export const metadata: Metadata = {
   },
 };
 
-const values = [
+const delay = (ms: number): CSSProperties | undefined =>
+  ms ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined;
+
+/* The six real service pages, described by what the client gets rather than
+   by the stack behind it. Slugs must stay in step with src/data/services.ts. */
+const builds = [
   {
-    icon: Target,
+    title: "Custom websites",
+    href: "/services/custom-websites/",
+    image: "/home/svc-websites.jpg",
+    body: "Fast, custom-designed sites with a page for every service, so Google can read what you offer and customers can act on it.",
+  },
+  {
+    title: "Web applications",
+    href: "/services/web-apps/",
+    image: "/home/svc-webapps.jpg",
+    body: "Dashboards, portals and internal tools that replace spreadsheets and manual follow-up with one place your team trusts.",
+  },
+  {
+    title: "WordPress websites",
+    href: "/services/wordpress/",
+    image: "/home/svc-wordpress.jpg",
+    body: "WordPress when it's genuinely the right tool — set up properly, kept fast, and easy for your team to update without us.",
+  },
+  {
+    title: "Shopify & e-commerce",
+    href: "/services/shopify-ecommerce/",
+    image: "/home/svc-ecommerce.jpg",
+    body: "Stores built around the buying decision: clear products, honest delivery information and a checkout that doesn't lose people.",
+  },
+  {
+    title: "Custom software",
+    href: "/services/custom-software/",
+    image: "/home/svc-software.jpg",
+    body: "POS and business systems shaped around how your operation actually runs, not around what an off-the-shelf product allows.",
+  },
+  {
+    title: "Inventory management",
+    href: "/services/inventory/",
+    image: "/home/svc-inventory.jpg",
+    body: "Cloud inventory that keeps stock, orders and locations in sync, so the number on screen matches the shelf.",
+  },
+];
+
+const principles = [
+  {
     title: "Outcome-led",
-    body: "Design and engineering tied to your business goals and measurable results.",
+    body: "Design and engineering tied to your business goals and measurable results. If a feature won't bring enquiries or save hours, we'll say so before you pay for it.",
   },
   {
-    icon: BadgeCheck,
     title: "Senior ownership",
-    body: "Direct access to the people making product and delivery decisions.",
+    body: "Direct access to the people making product and delivery decisions. You won't explain your business to an account manager and hope the message survives.",
   },
   {
-    icon: Sparkles,
     title: "High craft",
-    body: "Refined, fast, accessible interfaces your team can maintain.",
+    body: "Refined, fast, accessible interfaces your team can maintain. Speed is tested on real pages, not promised in a proposal.",
   },
   {
-    icon: ShieldCheck,
     title: "Built responsibly",
-    body: "Documentation, security, analytics and handover — not just launch day.",
+    body: "Documentation, security, analytics and handover — not just launch day. Your domain, content, code and data stay yours.",
+  },
+  {
+    title: "Honest numbers only",
+    body: "No invented client counts and no guaranteed first place on Google. We'd rather lose a sale than sell a result nobody can promise.",
+  },
+  {
+    title: "We stay after launch",
+    body: "Blogs, updates, backups and small improvements every month — the part most agencies skip, and the part that actually compounds.",
   },
 ];
 
@@ -56,159 +99,237 @@ const standards = [
   "Maintainable code with practical handover documentation",
 ];
 
+const markets = [
+  {
+    code: "BE",
+    name: "Belgium",
+    body: "Multilingual structure from the start, so French, Dutch and English customers each land on a page that reads like it was written for them.",
+  },
+  {
+    code: "SA",
+    name: "Saudi Arabia",
+    body: "Arabic-ready layouts and WhatsApp-first enquiries, because that's how customers there actually start a conversation.",
+  },
+  {
+    code: "AU",
+    name: "Australia",
+    body: "Service and suburb pages for trades and local businesses that live or die by being found in their own area.",
+  },
+  {
+    code: "EU",
+    name: "Europe, remotely",
+    body: "Remote collaboration with clear weekly demos, so distance never becomes a reason you don't know where your project stands.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <>
-      <section className="professional-shell">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pt-24 pb-14 md:pt-28 md:pb-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(320px,0.55fr)] lg:items-center">
-          <Reveal>
-            <p className="section-kicker">About Novalix</p>
-            <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">
-              Practical Software for Growing Businesses
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-              We build POS systems, cloud inventory and websites that make daily work simpler.
+    <div className="nvx inner">
+      <header className="in-hero">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span className="sep">/</span>
+            <span>About</span>
+          </nav>
+          <p className="eyebrow">About Novalix</p>
+          <h1>
+            Practical software <span className="dim">for growing businesses.</span>
+          </h1>
+          <div className="rule" />
+          <div className="row">
+            <p>
+              We build POS systems, cloud inventory and websites that make daily work simpler —{" "}
+              <b>serving small businesses in Belgium, Saudi Arabia, Europe and Australia</b>{" "}
+              remotely, with the people who build your project on the call.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-muted-foreground shadow-soft">
-              <Globe size={12} className="text-primary" aria-hidden="true" />
-              Serving small businesses in Belgium, Saudi Arabia, Europe &amp; Australia remotely
+            <div className="in-ctas">
+              <Link className="btn btn-red" href="/contact/">
+                Get a free consultation <Chip />
+              </Link>
+              <Link className="btn btn-ghost" href="/services/">
+                What we build <Chip />
+              </Link>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <div className="professional-card overflow-hidden rounded-[1.75rem] p-6">
-              <div className="flex items-center gap-4">
-                <div className="relative grid h-16 w-16 place-items-center rounded-3xl border border-border bg-card shadow-soft dark:border-white/10 dark:bg-white/5">
-                  <span className="absolute inset-0 logo-sheen" />
-                  <Image
-                    src="/transparent-logo.png"
-                    alt=""
-                    width={112}
-                    height={102}
-                    className="relative h-auto w-14 object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    Studio profile
-                  </p>
-                  <h2 className="mt-1 text-xl font-display font-semibold">Novalix</h2>
-                </div>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                {[
-                  ["BE 🇧🇪", "Belgium"],
-                  ["SA 🇸🇦", "Saudi Arabia"],
-                  ["AU 🇦🇺", "Australia"],
-                  ["EU 🇪🇺", "Europe"],
-                ].map(([value, label]) => (
-                  <div key={label} className="rounded-2xl bg-secondary/70 p-3">
-                    <div className="text-base font-display font-semibold text-primary">{value}</div>
-                    <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      {label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+          </div>
+          <div className="in-hero-media tall">
+            <Image
+              src="/home/hero-screens.jpg"
+              alt="Website and software designs on screens"
+              width={2048}
+              height={1152}
+              sizes="(max-width: 920px) 100vw, 1330px"
+              priority
+            />
+          </div>
         </div>
-      </section>
+      </header>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
-        <Reveal>
-          <div className="lg:sticky lg:top-28">
-            <p className="section-kicker">How we think</p>
-            <h2 className="mt-3 text-2xl font-display font-semibold md:text-4xl">
-              Professional software work should feel clear from the first call.
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              We explain tradeoffs, show progress early, and leave you with a system your team can
-              own.
+      <MotionSection>
+        <div className="wrap">
+          <div className="in-split">
+            <div className="ph" data-rv="scale">
+              <Image
+                src="/home/office-interior.jpg"
+                alt="A modern software office"
+                width={2048}
+                height={1152}
+                sizes="(max-width: 860px) 100vw, 640px"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <p className="eyebrow" data-rv>
+                How we think
+              </p>
+              <h2 className="fill">
+                Professional software work should feel clear from the first call.
+              </h2>
+              <p className="lede" data-rv>
+                We explain tradeoffs, show progress early, and leave you with a system your team can
+                own.
+              </p>
+              <div className="prose" data-rv>
+                <p>
+                  Novalix exists because small businesses kept getting one of two bad options: an
+                  expensive agency that disappears after launch, or a cheap template that Google
+                  can&apos;t read and customers don&apos;t trust. We do the unglamorous middle
+                  properly — a page for every service, forms that land where you&apos;ll see them,
+                  and blogs that keep new customers arriving after the launch post is forgotten.
+                </p>
+                <p>
+                  We also run our own software. Dine3D serves real restaurants, so uptime, offline
+                  sync and support aren&apos;t theory for us. That discipline — checking the live
+                  site page by page, documenting the handover, answering after launch — goes into
+                  every client build.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </MotionSection>
+
+      <MotionSection className="in-mist">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                What we build
+              </p>
+              <h2 className="fill">Websites that bring work in. Systems that run it.</h2>
+            </div>
+            <p data-rv>
+              Most clients start with the website, because that&apos;s where customers arrive. The
+              systems come when growth makes spreadsheets painful.
             </p>
           </div>
-        </Reveal>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          {values.map((v, i) => (
-            <Reveal key={v.title} delay={(i % 2) * 0.06}>
-              <div className="professional-card h-full rounded-[1.5rem] p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-glow">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary">
-                  <v.icon size={20} />
+          <div className="in-grid c3">
+            {builds.map((item, i) => (
+              <Link
+                className="in-card"
+                href={item.href}
+                key={item.title}
+                data-rv
+                style={delay((i % 3) * 70)}
+              >
+                <div className="ph">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    width={1100}
+                    height={733}
+                    sizes="(max-width: 620px) 100vw, (max-width: 1080px) 50vw, 420px"
+                    loading="lazy"
+                  />
                 </div>
-                <h3 className="mt-5 text-lg font-display font-semibold">{v.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted-foreground">{v.body}</p>
-              </div>
-            </Reveal>
-          ))}
+                <span className="no">/ {`0${i + 1}`.slice(-2)}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <span className="more">
+                  See the service <ArrowUpRightIcon />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </section>
+      </MotionSection>
 
-      <section className="border-y border-border bg-secondary/55">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.55fr)] lg:items-center">
-          <Reveal>
+      {/* The homepage process, reused rather than rewritten: one description
+          of how projects run, so the two pages can't drift apart. */}
+      <Process />
+
+      <MotionSection className="in-dark on-dark">
+        <div className="wrap">
+          <div className="sec-head">
             <div>
-              <p className="section-kicker">Quality standards</p>
-              <h2 className="mt-3 max-w-3xl text-2xl font-display font-semibold md:text-4xl">
-                We design the full operating experience, not just the visible pages.
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
+              <p className="eyebrow" data-rv>
+                Our principles
+              </p>
+              <h2 className="fill">Small enough to care. Experienced enough to ship.</h2>
+            </div>
+            <p data-rv>
+              These aren&apos;t wall posters. They&apos;re the decisions we make when a shortcut
+              would be easier and you&apos;d never know.
+            </p>
+          </div>
+          <div className="why-grid">
+            {principles.map((item, i) => (
+              <div className="why-cell" data-rv style={delay((i % 3) * 70)} key={item.title}>
+                <span className="no">/ {`0${i + 1}`.slice(-2)}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </MotionSection>
+
+      <MotionSection>
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                Where we work
+              </p>
+              <h2 className="fill">Built for your market, not translated into it.</h2>
+            </div>
+            <p data-rv>
+              A plumber in Melbourne, a clinic in Riyadh and a studio in Brussels don&apos;t win
+              customers the same way. The site structure shouldn&apos;t pretend they do.
+            </p>
+          </div>
+          <div className="ab-markets">
+            {markets.map((market, i) => (
+              <div className="ab-market" data-rv style={delay(i * 70)} key={market.name}>
+                <span className="code">{market.code}</span>
+                <h3>{market.name}</h3>
+                <p>{market.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="ab-standards">
+            <div data-rv>
+              <p className="eyebrow" style={{ marginBottom: 22 }}>
+                Quality standards
+              </p>
+              <h3>We design the full operating experience, not just the visible pages.</h3>
+              <p className="lede">
                 Software also needs to be fast, reliable, secure, and understandable to the people
                 who run it.
               </p>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="technical-card rounded-[1.75rem] p-6">
-              <div className="flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[rgb(15_159_154_/_0.12)] text-[color:var(--accent-technical)]">
-                  <HeartHandshake size={20} />
-                </div>
-                <p className="font-display text-lg font-semibold">What we protect</p>
-              </div>
-              <ul className="mt-5 grid gap-3">
-                {standards.map((standard) => (
-                  <li
-                    key={standard}
-                    className="flex items-start gap-3 text-sm text-muted-foreground"
-                  >
-                    <span className="mt-1 h-2 w-2 rounded-full bg-primary" />
-                    {standard}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <Reveal>
-          <div className="metric-strip overflow-hidden rounded-[2rem] p-7 text-white shadow-card md:p-10">
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/78">
-                  Work with Novalix
-                </p>
-                <h2 className="mt-3 max-w-2xl text-2xl font-display font-semibold md:text-4xl">
-                  Build a website that helps your business look professional and win more customers.
-                </h2>
-                <p className="mt-3 text-base leading-7 text-white/80 max-w-xl">
-                  Remote collaboration — clear, fast and focused on your goals.
-                </p>
-              </div>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-[#b8040b]"
-              >
-                Get a Free Consultation <ArrowRight size={16} />
-              </Link>
-            </div>
+            <ul className="in-checks" data-rv>
+              {standards.map((standard) => (
+                <li key={standard}>{standard}</li>
+              ))}
+            </ul>
           </div>
-        </Reveal>
-      </section>
-    </>
+        </div>
+      </MotionSection>
+
+      <ContactCta />
+    </div>
   );
 }

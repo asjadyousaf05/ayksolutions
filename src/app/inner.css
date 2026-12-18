@@ -1,0 +1,671 @@
+/* ==========================================================================
+   Inner pages in the approved homepage theme.
+
+   Root contract: every inner page renders <div className="nvx inner">.
+   The .nvx block in styles.css owns tokens, buttons, eyebrows, wraps,
+   reveals and heading fill; this file only adds what the homepage never
+   needed (page heroes under the solid header, prose, lists, forms, legal
+   text). Page groups may add their own scoped CSS file for specifics.
+
+   Header decision: inner pages keep the solid blurred bar. Dark heroes
+   start below it with generous top padding, so white nav text can never
+   land on a light section if a hero is shorter than expected.
+   ========================================================================== */
+
+.nvx.inner {
+  background: var(--paper);
+}
+
+/* ---------- page hero ---------- */
+.nvx .in-hero {
+  background: var(--ink);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 176px 0 96px;
+}
+.nvx .in-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 80%);
+}
+.nvx .in-hero .glow {
+  position: absolute;
+  width: 900px;
+  height: 560px;
+  right: -240px;
+  top: -220px;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 51, 42, 0.28),
+    rgba(232, 51, 42, 0.07) 55%,
+    transparent 72%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+}
+.nvx .in-hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+.nvx .in-hero .eyebrow {
+  margin-bottom: 30px;
+}
+.nvx .in-hero h1 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+  max-width: 1050px;
+}
+.nvx .in-hero h1 .dim {
+  color: #6e7887;
+}
+.nvx .in-hero h1 .red {
+  color: var(--red);
+}
+.nvx .in-hero .rule {
+  height: 1px;
+  background: var(--line-dark);
+  margin: 44px 0 34px;
+}
+.nvx .in-hero .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 56px;
+}
+.nvx .in-hero .row > p {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--muted-dark);
+  max-width: 620px;
+}
+.nvx .in-hero .row > p b {
+  color: #fff;
+  font-weight: 500;
+}
+.nvx .in-ctas {
+  display: flex;
+  gap: 14px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.nvx .in-hero-media {
+  margin-top: 64px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line-dark);
+}
+.nvx .in-hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.nvx .in-hero-media.tall img {
+  aspect-ratio: 21/9;
+  object-fit: cover;
+}
+.nvx .crumbs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+.nvx .crumbs a:hover {
+  color: #fff;
+}
+.nvx .crumbs .sep {
+  color: var(--red);
+}
+
+/* light hero variant (articles, legal) */
+.nvx .in-hero.light {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 176px 0 72px;
+}
+.nvx .in-hero.light::before {
+  display: none;
+}
+.nvx .in-hero.light .row > p {
+  color: var(--muted);
+}
+.nvx .in-hero.light .rule {
+  background: var(--line);
+}
+.nvx .in-hero.light .crumbs {
+  color: var(--muted);
+}
+.nvx .in-hero.light .crumbs a:hover {
+  color: var(--ink);
+}
+
+/* ---------- sections ---------- */
+.nvx.inner section {
+  padding: 104px 0;
+}
+/* section.in-hero / section.cta-sec must beat the rule above */
+.nvx.inner section.in-hero {
+  padding: 176px 0 96px;
+}
+.nvx.inner section.in-hero.light {
+  padding: 176px 0 72px;
+}
+.nvx.inner section.cta-sec {
+  padding-top: 0;
+}
+.nvx.inner .sec-head .eyebrow {
+  font-size: 12px;
+}
+.nvx .in-mist {
+  background: var(--mist);
+}
+.nvx .in-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.nvx .in-dark .sec-head p {
+  color: var(--muted-dark);
+}
+.nvx.inner section.in-tight {
+  padding: 72px 0;
+}
+
+/* ---------- generic cards / grids ---------- */
+.nvx .in-grid {
+  display: grid;
+  gap: 24px;
+}
+.nvx .in-grid.c2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.nvx .in-grid.c3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.nvx .in-grid.c4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.nvx .in-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+}
+.nvx a.in-card:hover,
+.nvx .in-card.lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px -24px rgba(11, 13, 16, 0.22);
+}
+.nvx .in-card .no {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+}
+.nvx .in-card h3 {
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.nvx .in-card p {
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.nvx .in-card .more {
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 600;
+  font-size: 15.5px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.nvx .in-card .more svg {
+  transition: transform 0.35s var(--ease);
+}
+.nvx a.in-card:hover .more svg {
+  transform: translate(2px, -2px);
+}
+.nvx .in-dark .in-card {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--line-dark);
+}
+.nvx .in-dark .in-card p {
+  color: var(--muted-dark);
+}
+.nvx .in-card .ph {
+  border-radius: 16px;
+  overflow: hidden;
+  margin: -8px -8px 8px;
+}
+.nvx .in-card .ph img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.nvx a.in-card:hover .ph img {
+  transform: scale(1.035);
+}
+.nvx .in-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nvx .in-tags span {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.nvx .in-dark .in-tags span {
+  border-color: var(--line-dark);
+  color: var(--muted-dark);
+}
+
+/* check lists */
+.nvx .in-checks {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.nvx .in-checks li {
+  position: relative;
+  padding-left: 34px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.nvx .in-checks li b,
+.nvx .in-checks li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nvx .in-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23000' d='M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.6-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23000' d='M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.6-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.nvx .in-dark .in-checks li {
+  color: var(--muted-dark);
+}
+.nvx .in-dark .in-checks li b {
+  color: #fff;
+}
+
+/* numbered rows (process-like) */
+.nvx .in-rows {
+  border-top: 1px solid var(--line);
+}
+.nvx .in-rows .r {
+  display: grid;
+  grid-template-columns: 90px 1fr 1.2fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.nvx .in-rows .no {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--red);
+  letter-spacing: 0.12em;
+  padding-top: 6px;
+}
+.nvx .in-rows h3 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.nvx .in-rows p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* split with photo */
+.nvx .in-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.nvx .in-split .ph {
+  border-radius: 24px;
+  overflow: hidden;
+}
+.nvx .in-split .ph img {
+  width: 100%;
+  aspect-ratio: 4/3.4;
+  object-fit: cover;
+}
+.nvx .in-split .eyebrow {
+  margin-bottom: 22px;
+}
+.nvx .in-split h2 {
+  margin-bottom: 22px;
+}
+.nvx .in-split .lede {
+  margin-bottom: 30px;
+}
+
+/* ---------- prose (articles / legal / long copy) ---------- */
+.nvx .prose {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.78;
+  color: #2a313b;
+}
+.nvx .prose > * + * {
+  margin-top: 22px;
+}
+.nvx .prose h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.15;
+  margin-top: 56px;
+  color: var(--ink);
+}
+.nvx .prose h3 {
+  font-size: 24px;
+  margin-top: 40px;
+  color: var(--ink);
+}
+.nvx .prose h4 {
+  font-size: 19px;
+  margin-top: 32px;
+}
+.nvx .prose a {
+  color: var(--red-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(232, 51, 42, 0.35);
+}
+.nvx .prose a:hover {
+  text-decoration-color: var(--red);
+}
+.nvx .prose ul,
+.nvx .prose ol {
+  padding-left: 24px;
+  display: grid;
+  gap: 10px;
+}
+.nvx .prose li::marker {
+  color: var(--red);
+  font-weight: 700;
+}
+.nvx .prose blockquote {
+  border-left: 3px solid var(--red);
+  padding: 4px 0 4px 26px;
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 500;
+}
+.nvx .prose img {
+  border-radius: 20px;
+  width: 100%;
+  height: auto;
+}
+.nvx .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.nvx .prose th,
+.nvx .prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 12px;
+  text-align: left;
+}
+.nvx .prose th {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nvx .prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--mist);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* ---------- forms ---------- */
+.nvx .in-form {
+  display: grid;
+  gap: 18px;
+}
+.nvx .in-form .f2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.nvx .in-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.nvx .in-form input,
+.nvx .in-form select,
+.nvx .in-form textarea {
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  width: 100%;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.nvx .in-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+.nvx .in-form input:focus,
+.nvx .in-form select:focus,
+.nvx .in-form textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(232, 51, 42, 0.12);
+}
+.nvx .in-form .err {
+  color: var(--red-deep);
+  font-size: 14px;
+  font-weight: 500;
+}
+.nvx .in-form button.btn {
+  justify-self: start;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nvx .in-form button[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ---------- RTL (Arabic) ---------- */
+.nvx.inner[dir="rtl"] .eyebrow {
+  flex-direction: row;
+}
+.nvx.inner[dir="rtl"] .in-checks li {
+  padding-left: 0;
+  padding-right: 34px;
+}
+.nvx.inner[dir="rtl"] .in-checks li::before {
+  left: auto;
+  right: 0;
+}
+.nvx.inner[dir="rtl"] .prose blockquote {
+  border-left: 0;
+  border-right: 3px solid var(--red);
+  padding: 4px 26px 4px 0;
+}
+.nvx.inner[dir="rtl"] .btn {
+  padding: 6px 28px 6px 8px;
+}
+.nvx.inner[dir="rtl"] .btn .chip svg {
+  transform: scaleX(-1);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .nvx .in-grid.c4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nvx .in-grid.c3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nvx .in-split {
+    gap: 48px;
+  }
+}
+@media (max-width: 860px) {
+  .nvx .in-hero {
+    padding: 144px 0 72px;
+  }
+  .nvx .in-hero.light {
+    padding: 144px 0 56px;
+  }
+  .nvx.inner section {
+    padding: 72px 0;
+  }
+  .nvx.inner section.in-hero {
+    padding: 144px 0 72px;
+  }
+  .nvx.inner section.in-hero.light {
+    padding: 144px 0 56px;
+  }
+  .nvx .in-hero .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .nvx .in-split {
+    grid-template-columns: 1fr;
+  }
+  .nvx .in-rows .r {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 28px 0;
+  }
+  .nvx .in-form .f2 {
+    grid-template-columns: 1fr;
+  }
+  .nvx .in-hero-media.tall img {
+    aspect-ratio: 4/3;
+  }
+}
+@media (max-width: 620px) {
+  .nvx .in-grid.c2,
+  .nvx .in-grid.c3,
+  .nvx .in-grid.c4 {
+    grid-template-columns: 1fr;
+  }
+  .nvx .in-card {
+    padding: 26px;
+  }
+  .nvx .prose {
+    font-size: 17px;
+  }
+}
+
+/* styles.css `.proc-left p` / `.faq-left p` outrank `.eyebrow`, so the
+   reused Process/Faq sections showed a grey 17.5px eyebrow on inner pages
+   (seen on About). Services fixed its own scope; this covers the rest. */
+.nvx.inner .proc-left .eyebrow,
+.nvx.inner .faq-left .eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 0;
+  max-width: none;
+}
+
+/* Same cascade, other contexts: the dark section head (About principles,
+   Projects featured) and the homepage CTA card both greyed/enlarged the
+   eyebrow. Inner scope only, so the approved homepage stays untouched. */
+.nvx.inner .in-dark .sec-head .eyebrow,
+.nvx.inner .cta .eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 0;
+  max-width: none;
+}
+
+/* Tailwind preflight strips list markers and prose never restored them, so
+   legal and article lists rendered as bare indented lines. */
+.nvx .prose ul {
+  list-style: disc;
+}
+.nvx .prose ol {
+  list-style: decimal;
+}
+
+/* Arabic: letter-spacing breaks the script's joining in the eyebrow, the
+   Latin line-height lets dots and diacritics collide between heading
+   lines, and the flipped button padding must not hit the LTR
+   "View in English" button. */
+.nvx.inner[dir="rtl"] .eyebrow,
+.nvx.inner[dir="rtl"] h1,
+.nvx.inner[dir="rtl"] h2,
+.nvx.inner[dir="rtl"] .btn {
+  letter-spacing: 0;
+}
+.nvx.inner[dir="rtl"] .in-hero h1 {
+  line-height: 1.3;
+}
+.nvx.inner[dir="rtl"] .cta h2 {
+  line-height: 1.35;
+}
+.nvx.inner[dir="rtl"] .btn[dir="ltr"] {
+  padding: 6px 8px 6px 28px;
+}
+.nvx.inner[dir="rtl"] .btn[dir="ltr"] .chip svg {
+  transform: none;
+}
+.nvx.inner[dir="rtl"] .eyebrow {
+  font-size: 14.5px;
+  font-weight: 600;
+}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { businessIdentity } from "@/data/businessIdentity";
+import { businessIdentity, whatsappLink } from "@/data/businessIdentity";
 
 /**
  * These six are written out rather than imported from src/data/services.ts.
@@ -97,10 +97,26 @@ export function Footer() {
             <p>
               <a href={`mailto:${businessIdentity.email}`}>{businessIdentity.email}</a>
               <br />
-              <a href={`tel:${businessIdentity.phonePlain}`}>{businessIdentity.phone}</a>
+              <a
+                href={whatsappLink(
+                  businessIdentity.whatsapp.pakistan.digits,
+                  "Hi Novalix, I'd like to discuss a project.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Pakistan · {businessIdentity.whatsapp.pakistan.phone}
+              </a>
               <br />
-              <a href={businessIdentity.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+              <a
+                href={whatsappLink(
+                  businessIdentity.whatsapp.belgium.digits,
+                  "Hi Novalix, I'd like to discuss a project.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Belgium · {businessIdentity.whatsapp.belgium.phone}
               </a>
               <br />
               {businessIdentity.addressLabel}

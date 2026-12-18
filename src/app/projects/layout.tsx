@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "../inner.css";
+import "./projects.css";
 
 export const metadata: Metadata = {
   title: "Projects and Dine3D | Novalix",

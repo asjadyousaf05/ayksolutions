@@ -1,20 +1,104 @@
+/**
+ * Service detail page, restyled to the approved homepage theme.
+ *
+ * Nothing about the page's contract changed: the same six routes, the same
+ * metadata and canonicals, and the same Service / Breadcrumb / FAQPage
+ * graph. All of the content is still here too — the plain-terms intro,
+ * problems, outcomes, deliverables, delivery process, who it fits, every
+ * FAQ from both data files, and the related links. What changed is the
+ * presentation, plus the handful of unverified claims itemised below.
+ *
+ * The hero keeps the animated device for each service, now framed as a
+ * product shot on the dark hero. The professional photo isn't in the hero
+ * with it, because a device and a photograph competing for the same
+ * column helps neither; the photo leads the intro section instead, where
+ * it has room to be a real picture.
+ *
+ * Claims: services.ts predates the honest-numbers rule, and a few strings
+ * in it promise things nobody measured. The override maps below replace
+ * exactly those strings where they're rendered, rather than editing the
+ * data file from here or filtering copy with regexes. The badges and
+ * tooltips ("+99.8%", "3.4x", "10x", "Malware proof") were only ever read
+ * by the old listing cards, so they simply don't render anywhere now.
+ * Metadata still reads the data file untouched, which means the custom
+ * websites meta description keeps its "no security vulnerabilities" line
+ * until someone decides to clean the data itself.
+ */
+
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  ChevronRight,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import { Reveal } from "@/components/Reveal";
-import { services, type ServiceDetail } from "@/data/services";
-import { ServiceHeroVisual } from "@/components/ServiceHeroVisual";
-import { caseStudies } from "@/data/caseStudies";
+import type { CSSProperties } from "react";
+import { Check, Clock, Plus, ShieldCheck } from "lucide-react";
+import { ArrowUpRightIcon, Chip, MotionSection } from "@/components/home/motion-lower";
+import { ContactCta } from "@/components/home/Sections";
+import { ServiceHeroVisual, servicePhotos } from "@/components/ServiceHeroVisual";
 import { serviceContent } from "@/data/serviceContent";
+import { services } from "@/data/services";
+import "../../inner.css";
+import "../services.css";
+
+const delay = (ms: number): CSSProperties | undefined =>
+  ms ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined;
+
+/* ------------------------------------------------------------------ */
+/* Honest replacements for unverified claims in services.ts            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Hero subheads, only where the original promised too much: custom
+ * websites claimed "no security vulnerabilities", web apps leaned on
+ * "enterprise-ready", and inventory promised to "eliminate" stockouts.
+ * The other three subheads render exactly as written.
+ */
+const HERO_SUBHEAD: Record<string, string> = {
+  "custom-websites":
+    "We design and build custom websites using Next.js, React and TypeScript. No slow page builders and no pile of plugins to maintain — just clean, maintainable code, with every page built to turn visitors into enquiries.",
+  "web-apps":
+    "We design and engineer SaaS platforms, internal admin dashboards, client portals and real-time business web applications using React, Node.js and Supabase / PostgreSQL.",
+  inventory:
+    "Cut stockouts, manual spreadsheets and fulfilment errors. We build custom inventory management platforms featuring real-time SKU tracking, barcode scanning, multi-warehouse sync, and automated supplier reordering.",
+};
+
+/**
+ * Deliverables, keyed by their title in services.ts. "Sub-Second Page
+ * Performance" went on to ensure "95+ Google Lighthouse scores" and "zero
+ * cumulative layout shifts", so both the title and the description now
+ * describe the work and the testing instead of the score. The support
+ * entry said "guaranteed response times" without an SLA anywhere on the
+ * site to back it; agreed response times are what a care plan actually
+ * contains. The other thirty-four deliverables render as written.
+ */
+const DELIVERABLE_COPY: Record<string, { title?: string; description: string }> = {
+  "Sub-Second Page Performance": {
+    title: "Performance Built In, Then Tested",
+    description:
+      "Static generation, compressed images and lean code, with speed and Core Web Vitals checked on the real pages before launch — not promised in the abstract.",
+  },
+  "SLA Support & Continuous Maintenance": {
+    description:
+      "Agreed response times, uptime monitoring alerts, routine security updates, and feature enhancement roadmaps.",
+  },
+};
+
+/** Process outputs. One entry promised a Lighthouse score as a deliverable. */
+const PROCESS_OUTPUT: Record<string, string> = {
+  "Lighthouse 95+ QA report": "Speed, SEO & QA report",
+};
+
+/**
+ * FAQ answers, keyed by question. The speed answer "guaranteed" fast
+ * loading on all devices; the other fix is a plain typo ("Absoloutely").
+ * These feed both the rendered FAQ and the FAQPage schema, because schema
+ * that disagrees with the page is worse than either version alone.
+ */
+const FAQ_ANSWERS: Record<string, string> = {
+  "Will my website be fast on mobile devices?":
+    "Yes. Every website we build is engineered mobile-first, with lightweight code, compressed images and modern web frameworks, and we test the real pages for speed before launch rather than assuming.",
+  "Can I update text and images myself later?":
+    "Absolutely. We can integrate a headless CMS or clear content files so your team can easily update content without touching source code.",
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({
@@ -55,9 +139,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
-  const relatedStudies = caseStudies.slice(0, 3);
+  const index = services.indexOf(service);
   const content = serviceContent[slug];
-  const faqs = [...service.faqs, ...(content?.extraFaqs ?? [])];
+  const photo = servicePhotos[slug];
+  const contactHref = `/contact/?service=${encodeURIComponent(service.title)}`;
+  const faqs = [...service.faqs, ...(content?.extraFaqs ?? [])].map((faq) => ({
+    q: faq.q,
+    a: FAQ_ANSWERS[faq.q] ?? faq.a,
+  }));
   const canonicalUrl = `https://www.novalix.tech/services/${slug}/`;
   const structuredData = {
     "@context": "https://schema.org",
@@ -101,397 +190,341 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   };
 
   return (
-    <>
+    <div className="nvx inner">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {/* HERO SECTION */}
-      <section className="professional-shell">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-40 [mask-image:linear-gradient(180deg,black,transparent_85%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-16 md:pt-32 md:pb-24">
-          {/* Breadcrumb Navigation */}
-          <nav className="mb-6 flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <Link href="/" className="transition hover:text-foreground">
-              Home
-            </Link>
-            <ChevronRight size={12} />
-            <Link href="/services" className="transition hover:text-foreground">
-              Services
-            </Link>
-            <ChevronRight size={12} />
-            <span className="text-foreground">{service.title}</span>
+
+      {/* ---------- hero ---------- */}
+      <header className="in-hero srv-dhero">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span className="sep" aria-hidden="true">
+              /
+            </span>
+            <Link href="/services/">Services</Link>
+            <span className="sep" aria-hidden="true">
+              /
+            </span>
+            <span aria-current="page">{service.title}</span>
           </nav>
 
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-center">
-            <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                <Sparkles size={12} />
-                SOFTWARE SERVICE
-              </div>
-
-              <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl leading-[1.15]">
-                {service.heroHeadline}
-              </h1>
-
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                {service.heroSubhead}
+          <div className="srv-dhero-grid">
+            <div>
+              <p className="eyebrow">
+                Software service · {String(index + 1).padStart(2, "0")} of{" "}
+                {String(services.length).padStart(2, "0")}
               </p>
-
-              {/* Quick Signal Badges */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium text-foreground">
-                <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 shadow-sm">
-                  <Clock size={14} className="text-primary" />
-                  <span>Timeline: {service.timeline}</span>
-                </div>
-                <div className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 shadow-sm">
-                  <ShieldCheck size={14} className="text-emerald-500" />
-                  <span>Post-Launch Support Included</span>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-soft transition hover:bg-[#b8040b]"
-                >
-                  Scope a project{" "}
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
-                >
-                  View Pricing Plans
-                </Link>
-              </div>
-            </Reveal>
-
-            {/* Service-specific animated device, like the homepage phone */}
-            <Reveal delay={0.15}>
-              <ServiceHeroVisual slug={service.slug} title={service.title} />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* TECH STACK BAR */}
-      <section className="border-y border-border bg-gradient-soft py-6">
-        <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground shrink-0">
-            Engineered with:
-          </span>
-          <div className="flex flex-wrap items-center gap-2">
-            {service.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="inline-flex items-center rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PLAIN-TERMS INTRO AND PROBLEMS IT SOLVES */}
-      {content && (
-        <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-          <Reveal>
-            <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                IN PLAIN TERMS
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-                {content.introHeading}
-              </h2>
-              {content.intro.map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 40)}
-                  className="mt-4 text-base leading-relaxed text-muted-foreground"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal>
-            <h3 className="mt-14 font-display text-xl font-bold text-foreground sm:text-2xl">
-              Problems this solves
-            </h3>
-          </Reveal>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {content.problems.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <div className="h-full rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
-                  <div className="h-1 w-10 rounded-full bg-primary" />
-                  <h4 className="mt-4 font-display text-base font-bold text-foreground">
-                    {item.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* WHAT THE CLIENT GAINS */}
-      {content && (
-        <section className="border-y border-border bg-secondary/40 py-16 md:py-20">
-          <div className="mx-auto max-w-7xl px-6">
-            <Reveal>
-              <div className="max-w-3xl">
-                <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                  WHAT YOUR BUSINESS GAINS
+              <h1>{service.heroHeadline}</h1>
+              <p className="srv-sub">{HERO_SUBHEAD[slug] ?? service.heroSubhead}</p>
+              <div className="srv-signals">
+                <span>
+                  <Clock size={16} aria-hidden="true" />
+                  Timeline: {service.timeline}
                 </span>
-                <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-                  The difference it makes day to day
-                </h2>
+                <span>
+                  <ShieldCheck size={16} aria-hidden="true" />
+                  Post-launch support included
+                </span>
               </div>
-            </Reveal>
+              <div className="in-ctas">
+                <Link className="btn btn-red" href={contactHref}>
+                  Scope a project <Chip />
+                </Link>
+                <Link className="btn btn-ghost" href="/pricing/">
+                  View pricing plans <Chip />
+                </Link>
+              </div>
+            </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {content.outcomes.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.06}>
-                  <div className="flex h-full gap-4 rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
-                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-primary" />
-                    <div>
-                      <h3 className="font-display text-base font-bold text-foreground">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
-                    </div>
-                  </div>
-                </Reveal>
+            {/* The service's animated device, framed on the dark hero. */}
+            <div className="srv-device">
+              <ServiceHeroVisual slug={service.slug} title={service.title} />
+              <p className="srv-device-cap" aria-hidden="true">
+                Live illustration · Hover to pause
+              </p>
+            </div>
+          </div>
+
+          <div className="srv-tech">
+            <span className="k">Engineered with</span>
+            <div className="pills">
+              {service.techStack.map((tech) => (
+                <span key={tech}>{tech}</span>
               ))}
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </header>
 
-      {/* DETAILED DELIVERABLES GRID */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <Reveal>
-          <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              DELIVERABLES & CAPABILITIES
-            </span>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-              What You Get with {service.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Every deliverable is defined before development starts and built to standard
-              engineering protocols.
+      {/* ---------- plain-terms intro, with the service photo ---------- */}
+      {content ? (
+        <MotionSection className="srv-sec">
+          <div className="wrap">
+            <div className="srv-intro">
+              <div>
+                <p className="eyebrow" data-rv>
+                  In plain terms
+                </p>
+                <h2 className="fill">{content.introHeading}</h2>
+                {content.intro.map((paragraph) => (
+                  <p className="body" data-rv key={paragraph.slice(0, 40)}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              {photo ? (
+                <div className="srv-photo" data-rv="scale">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1000}
+                    height={1250}
+                    sizes="(max-width: 860px) 100vw, 560px"
+                    loading="lazy"
+                  />
+                  <span className="cap">{photo.caption}</span>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </MotionSection>
+      ) : null}
+
+      {/* ---------- problems it solves ---------- */}
+      {content ? (
+        <MotionSection className="in-mist srv-sec">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  Problems this solves
+                </p>
+                <h2 className="fill">If any of this sounds familiar, it&apos;s fixable.</h2>
+              </div>
+              <p data-rv>
+                These are the situations clients describe on the first call, in their words rather
+                than ours.
+              </p>
+            </div>
+            <div className="in-grid c2">
+              {content.problems.map((item, i) => (
+                <div className="in-card" data-rv style={delay((i % 2) * 70)} key={item.title}>
+                  <span className="no">/ {String(i + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </MotionSection>
+      ) : null}
+
+      {/* ---------- what the client gains ---------- */}
+      {content ? (
+        <MotionSection className="in-dark on-dark srv-sec">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  What your business gains
+                </p>
+                <h2 className="fill">The difference it makes day to day</h2>
+              </div>
+              <p data-rv>
+                Not features on a spec sheet — what actually changes for your customers and your
+                team once this is live.
+              </p>
+            </div>
+            <div className="in-grid c2">
+              {content.outcomes.map((item, i) => (
+                <div className="in-card" data-rv style={delay((i % 2) * 70)} key={item.title}>
+                  <span className="srv-check-dot" aria-hidden="true">
+                    <Check size={17} strokeWidth={2.6} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </MotionSection>
+      ) : null}
+
+      {/* ---------- deliverables ---------- */}
+      <MotionSection className="srv-sec">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                Deliverables &amp; capabilities
+              </p>
+              <h2 className="fill">What you get with {service.title}</h2>
+            </div>
+            <p data-rv>
+              Every deliverable is defined before development starts, so the scope you approve is
+              the scope you receive.
             </p>
           </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {service.deliverables.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.06}>
-              <div className="relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary font-bold text-xs">
-                      0{i + 1}
-                    </div>
-                    <CheckCircle2 size={16} className="text-primary" />
-                  </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
+          <div className="in-grid c3">
+            {service.deliverables.map((item, i) => {
+              const copy = DELIVERABLE_COPY[item.title];
+              return (
+                <div className="in-card" data-rv style={delay((i % 3) * 70)} key={item.title}>
+                  <span className="no">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{copy?.title ?? item.title}</h3>
+                  <p>{copy?.description ?? item.description}</p>
                 </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* PROVEN END-TO-END DELIVERY PROCESS */}
-      <section className="border-y border-border bg-secondary/40 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                DELIVERY METHODOLOGY
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl md:text-4xl">
-                How We Deliver
-              </h2>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Calm, predictable execution with clear milestones and weekly feedback loops.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {service.processSteps.map((step, i) => (
-              <Reveal key={step.phase} delay={i * 0.08}>
-                <div className="relative flex h-full flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-primary">{step.phase}</span>
-                      <span className="h-2 w-2 rounded-full bg-primary" />
-                    </div>
-                    <h3 className="mt-3 font-display text-sm font-bold text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 border-t border-border/60 pt-3 text-xs font-semibold text-primary">
-                    Output: {step.output}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
-      </section>
+      </MotionSection>
 
-      {/* WHO IT FITS */}
-      {content && (
-        <section className="mx-auto max-w-7xl px-6 pt-16 md:pt-20">
-          <Reveal>
-            <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                WHO IT FITS
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-                A good fit if this sounds like you
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      {/* ---------- delivery process ---------- */}
+      <MotionSection className="in-mist srv-sec">
+        <div className="wrap">
+          <div className="proc-grid">
+            <div className="proc-left">
+              <p className="eyebrow" data-rv>
+                Delivery methodology
+              </p>
+              <h2 className="fill">How we deliver, stage by stage.</h2>
+              <p data-rv>
+                Calm, predictable execution with clear milestones and weekly feedback loops. Most
+                projects here run {service.timeline.toLowerCase()}, and you see working software
+                long before the end.
+              </p>
+              <Link className="btn btn-line" data-rv href={contactHref}>
+                Start with stage one <Chip />
+              </Link>
+            </div>
+            <div>
+              {service.processSteps.map((step, i) => (
+                <div className="step" data-rv data-step style={delay(i * 60)} key={step.phase}>
+                  <span className="no">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                    <span className="out">
+                      <i aria-hidden="true" />
+                      Output: {PROCESS_OUTPUT[step.output] ?? step.output}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </MotionSection>
+
+      {/* ---------- who it fits ---------- */}
+      {content ? (
+        <MotionSection className="srv-sec">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  Who it fits
+                </p>
+                <h2 className="fill">A good fit if this sounds like you</h2>
+              </div>
+              <p data-rv>
                 Not sure? Tell us how your business works today and we will say honestly whether
                 this service is the right spend, or whether something simpler would do.
               </p>
             </div>
-          </Reveal>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {content.fits.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <div className="h-full rounded-2xl border border-border/80 bg-card p-6 shadow-soft">
-                  <h3 className="font-display text-base font-bold text-foreground">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.body}</p>
+            <div className="in-grid c3">
+              {content.fits.map((item, i) => (
+                <div className="in-card" data-rv style={delay(i * 70)} key={item.title}>
+                  <span className="no">/ {String(i + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* SERVICE SPECIFIC FAQS */}
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        <Reveal>
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Questions About {service.title}
-            </h2>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 space-y-4">
-          {faqs.map((faq) => (
-            <details
-              key={faq.q}
-              className="group rounded-2xl border border-border bg-card p-6 open:bg-secondary/30 transition-colors"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-foreground">
-                <span>{faq.q}</span>
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary text-primary transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* RELATED READING AND NEXT STEPS */}
-      {content && (
-        <section className="mx-auto max-w-7xl px-6 pb-16 md:pb-20">
-          <Reveal>
-            <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                KEEP EXPLORING
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Related reading and next steps
-              </h2>
+              ))}
             </div>
-          </Reveal>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {content.related.map((item, i) => (
-              <Reveal key={item.href} delay={i * 0.06}>
-                <Link
-                  href={item.href}
-                  className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-6 shadow-soft transition-colors hover:border-primary/40"
-                >
-                  <span className="font-display text-base font-bold leading-snug text-foreground">
-                    {item.label}
-                  </span>
-                  <span className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">
-                    {item.body}
-                  </span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                    Read more <ArrowRight size={14} />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
           </div>
-        </section>
-      )}
+        </MotionSection>
+      ) : null}
 
-      {/* FINAL CONVERSION BANNER */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-r from-primary/15 via-card to-primary/10 p-8 text-center shadow-card md:p-12">
-            <div className="max-w-2xl mx-auto">
-              <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-                Ready to Start Your {service.title} Project?
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground md:text-sm">
-                Discuss your goals with a senior developer today. Receive a clear scope, estimated
-                timeline, and fixed price proposal.
+      {/* ---------- FAQs ---------- */}
+      <MotionSection className="in-mist srv-sec">
+        <div className="wrap">
+          <div className="faq-grid">
+            <div className="faq-left srv-faq-side">
+              <p className="eyebrow" data-rv>
+                Frequently asked questions
               </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
-                >
-                  <span>Start Your Project</span>
-                  <ArrowRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition hover:border-primary/40 hover:text-primary"
-                >
-                  Explore All Services
-                </Link>
-              </div>
+              <h2 className="fill">Questions about {service.title}</h2>
+              <p data-rv>
+                Something else on your mind? Discuss your goals with a senior developer and leave
+                the first call with a clear scope, an estimated timeline and what to build first.
+              </p>
+              <Link className="btn btn-dark" data-rv href={contactHref}>
+                Scope your project <Chip />
+              </Link>
+            </div>
+            <div className="faq">
+              {faqs.map((faq) => (
+                <details className="q" key={faq.q}>
+                  <summary>
+                    <span>{faq.q}</span>
+                    <span className="plus" aria-hidden="true">
+                      <Plus size={17} strokeWidth={2} />
+                    </span>
+                  </summary>
+                  <div className="a">
+                    <div>
+                      <p>{faq.a}</p>
+                    </div>
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
-        </Reveal>
-      </section>
-    </>
+        </div>
+      </MotionSection>
+
+      {/* ---------- related reading ---------- */}
+      {content ? (
+        <MotionSection className="srv-sec srv-related">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  Keep exploring
+                </p>
+                <h2 className="fill">Related reading and next steps</h2>
+              </div>
+              <Link className="btn btn-line" data-rv href="/services/">
+                All services <Chip />
+              </Link>
+            </div>
+            <div className="in-grid c4">
+              {content.related.map((item, i) => (
+                <Link
+                  className="in-card"
+                  data-rv
+                  style={delay(i * 70)}
+                  href={item.href}
+                  key={item.href}
+                >
+                  <h3>{item.label}</h3>
+                  <p>{item.body}</p>
+                  <span className="more">
+                    Read more <ArrowUpRightIcon size={14} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </MotionSection>
+      ) : null}
+
+      <ContactCta />
+    </div>
   );
 }
