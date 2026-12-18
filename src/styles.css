@@ -7778,7 +7778,13 @@ html.dark {
   transform: none;
   cursor: default;
 }
-/* native swipe fallback (mobile + reduced motion): no pin, no trap */
+/* Native swipe (phones, tablets up to 1024px, reduced motion): no pin,
+   no trap. touch-action MUST be restated here: the desktop viewport sets
+   pan-y so the drag handler can own horizontal pointer moves, and that
+   declaration survived into native mode, which told the browser never to
+   scroll this element sideways — the track looked swipeable and wasn't.
+   pan-x pan-y lets the browser take both axes and pick by gesture, so a
+   sideways swipe moves the cards and a vertical one still scrolls the page. */
 .nvx .work.native .work-pin {
   position: relative;
   height: auto;
@@ -7787,7 +7793,10 @@ html.dark {
 .nvx .work.native .work-viewport {
   overflow-x: auto;
   overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(56px, calc((100vw - 1440px) / 2 + 56px));
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   cursor: auto;
@@ -7801,7 +7810,9 @@ html.dark {
   height: auto;
 }
 .nvx .work.native .gcard {
-  scroll-snap-align: center;
+  /* Start, not centre: the first card rests on the page gutter exactly as
+     laid out, and the next card peeks in from the right edge. */
+  scroll-snap-align: start;
   transform: none !important;
   opacity: 1 !important;
 }
@@ -8212,8 +8223,27 @@ html.dark {
   .nvx .work-controls {
     padding-bottom: 52px;
   }
+  .nvx .work.native .work-viewport {
+    scroll-padding-inline: 20px;
+  }
   .nvx .gcard-shot .site h6 {
     font-size: 17px !important;
+  }
+}
+/* Tablet landscape (921-1024) swipes natively now, so it needs the head
+   spacing of a normal section rather than a pinned 100svh one, and cards
+   a touch narrower than desktop so the next one clearly peeks in. */
+@media (min-width: 921px) and (max-width: 1024px) {
+  .nvx .work-head {
+    padding-top: 84px;
+    padding-bottom: 28px;
+  }
+  .nvx .gcard,
+  .nvx .gcard-cta {
+    width: 460px;
+  }
+  .nvx .work-controls {
+    padding-bottom: 56px;
   }
 }
 /* v7 hero video */
@@ -8275,4 +8305,5 @@ html.dark {
 /* Without JS the work track has nothing driving it, so let it scroll. */
 .nvx .work:not(.js) .work-viewport {
   overflow-x: auto;
+  touch-action: pan-x pan-y;
 }

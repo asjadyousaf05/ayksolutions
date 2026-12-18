@@ -12,9 +12,10 @@
  * extra height. Scroll position maps 1:1 onto the track's X, smoothed with
  * an eased lerp in a rAF loop that stops as soon as it settles. Nothing
  * intercepts the wheel, so there's no scroll trap to escape from — the page
- * simply carries on when the track runs out. At 920px and below, or with
- * reduced motion, the section gets `.native` and the viewport becomes an
- * ordinary swipeable snap scroller.
+ * simply carries on when the track runs out. At 1024px and below — phones and
+ * tablets in either orientation, where a pinned track fights the
+ * touchscreen — or with reduced motion, the section gets `.native` and
+ * the viewport becomes an ordinary swipeable snap scroller.
  *
  * Projects come from src/data/caseStudies.ts by slug (title, live URL and
  * the /projects/<slug>/ route, which exists for every entry there). The
@@ -405,7 +406,9 @@ export function SelectedWork() {
           `translate3d(${-x * (0.05 + i * 0.035)}px,` +
           `${Math.sin(progress * Math.PI) * (i - 1) * 22}px,0)`;
       });
-      const centre = window.innerWidth * 0.38;
+      // Desktop cards travel toward a point left of centre; a swiped card
+      // is "current" when it's nearest the middle of the screen.
+      const centre = window.innerWidth * (native ? 0.5 : 0.38);
       let best = Number.POSITIVE_INFINITY;
       cards.forEach((card, i) => {
         const rect = card.getBoundingClientRect();
@@ -429,7 +432,7 @@ export function SelectedWork() {
     };
 
     const measure = () => {
-      native = reducedQuery.matches || window.innerWidth <= 920;
+      native = reducedQuery.matches || window.innerWidth <= 1024;
       section.classList.add("js");
       section.classList.toggle("native", native);
       if (native) {
@@ -469,6 +472,12 @@ export function SelectedWork() {
       // The first card stays aligned to the page gutter; the rest move
       // toward the centre of the screen.
       if (index <= 0) return 0;
+      if (native) {
+        // Match the CSS snap position (snap-align: start + scroll padding),
+        // otherwise mandatory snapping would pull the arrows' target away.
+        const pad = Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0;
+        return clamp(card.offsetLeft - pad, 0, max);
+      }
       return clamp(card.offsetLeft - (window.innerWidth - card.offsetWidth) / 2, 0, max);
     };
     const go = (index: number) => {
