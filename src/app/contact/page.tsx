@@ -240,14 +240,14 @@ function ContactPageContent() {
                   icon={Phone}
                   title="WhatsApp · Pakistan"
                   value={businessIdentity.whatsapp.pakistan.phone}
-                  sub="Asjad's own number — fastest reply"
+                  sub="Project enquiries and support"
                   href={businessIdentity.whatsappUrl}
                 />
                 <ContactRow
                   icon={Phone}
                   title="WhatsApp · Belgium"
                   value={businessIdentity.whatsapp.belgium.phone}
-                  sub="Belgium business contact"
+                  sub="Belgium and EU enquiries"
                   href={whatsappLink(
                     businessIdentity.whatsapp.belgium.digits,
                     "Hi Novalix, I'd like to discuss a project.",
