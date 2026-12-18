@@ -1,8 +1,22 @@
-import Link from "next/link";
+/**
+ * Case-study detail, in the approved homepage theme.
+ *
+ * Dark hero with the real screenshot in a browser frame and a meta strip
+ * (industry, market, what we built, live site), then the story the data
+ * already carries: overview, challenge, approach, what we delivered,
+ * features, and a gallery only when a project actually has one. The old
+ * page showed just the overview and features, so most of caseStudies.ts
+ * never reached a visitor — now it does, with no invented metrics added.
+ *
+ * Routes, metadata and the CreativeWork/BreadcrumbList JSON-LD are
+ * unchanged from the previous version.
+ */
+
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, ImageIcon } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import { ContactCta } from "@/components/home/Sections";
+import { ArrowUpRightIcon, Chip, MotionSection } from "@/components/home/motion-lower";
 import { projectsData, type Project } from "@/data/caseStudies";
 
 export const dynamicParams = false;
@@ -34,6 +48,79 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/**
+ * Industry, market and scope for the meta strip. caseStudies.ts doesn't
+ * carry these as fields, so they're read off each project's own copy
+ * here — nothing the data doesn't already say. A project missing from
+ * this map still renders, using its category and tags.
+ */
+const META: Record<string, { industry: string; market: string; scope: string }> = {
+  dine3d: {
+    industry: "Restaurants",
+    market: "Our own product",
+    scope: "POS, kitchen displays, QR menus, inventory",
+  },
+  "tamkeen-zone": {
+    industry: "Business services",
+    market: "Saudi Arabia",
+    scope: "Corporate website, SEO structure, WhatsApp enquiries",
+  },
+  "v-prep": {
+    industry: "Career preparation",
+    market: "Online candidates",
+    scope: "AI interview platform, structured feedback",
+  },
+  "royal-essence": {
+    industry: "Luxury fragrance",
+    market: "Pakistan",
+    scope: "Shopify storefront, scent profiles, gift sets",
+  },
+  kitchub: {
+    industry: "Kitchenware retail",
+    market: "Online shoppers",
+    scope: "Ecommerce storefront, reviews, fast checkout",
+  },
+  "ebn-al-arab": {
+    industry: "Modular buildings",
+    market: "Saudi Arabia",
+    scope: "Industrial website, gallery, quotation forms",
+  },
+  "portacabins-online": {
+    industry: "Modular buildings",
+    market: "Saudi Arabia",
+    scope: "Cabin catalogue, specifications, quote requests",
+  },
+  sparekart: {
+    industry: "Automotive parts",
+    market: "Pakistan",
+    scope: "Multi-vendor marketplace, vehicle fitment search",
+  },
+  "sirha-decor": {
+    industry: "Personalized home decor",
+    market: "Online shoppers",
+    scope: "Shopify store, product customizer, live previews",
+  },
+};
+
+function metaFor(project: Project) {
+  return (
+    META[project.slug] ?? {
+      industry: project.filterCategories[0] ?? project.category,
+      market: project.category,
+      scope: project.tags.slice(0, 3).join(", "),
+    }
+  );
+}
+
+function domainOf(liveUrl: string | null | undefined, fallback: string): string {
+  if (!liveUrl) return fallback;
+  try {
+    return new URL(liveUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return fallback;
+  }
+}
+
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
@@ -44,6 +131,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   const idx = projectsData.findIndex((p) => p.slug === project.slug);
   const nextProject = projectsData[(idx + 1) % projectsData.length];
+  const meta = metaFor(project);
+  const story = [
+    { title: "The challenge", text: project.challenge },
+    { title: "Our approach", text: project.approach },
+    { title: "What we delivered", text: project.whatWeDelivered },
+  ].filter((row): row is { title: string; text: string } => Boolean(row.text));
   const canonicalUrl = `https://www.novalix.tech/projects/${slug}/`;
   const structuredData = {
     "@context": "https://schema.org",
@@ -74,196 +167,232 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   };
 
   return (
-    <>
+    <div className="nvx inner">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {/* HERO BANNER */}
-      <section className="professional-shell">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-12 md:pt-32 md:pb-16">
-          <Reveal>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition hover:text-primary"
-            >
-              <ArrowLeft size={15} /> All projects
-            </Link>
-            <p className="mt-6 section-kicker">{project.category}</p>
-            <h1 className="mt-3 max-w-4xl font-display text-3xl font-semibold leading-tight text-foreground md:text-5xl">
-              {project.title}
-            </h1>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
-              {project.shortDescription}
-            </p>
-          </Reveal>
 
-          {/* PROJECT FEATURED SCREENSHOT HERO FRAME */}
-          <Reveal delay={0.12}>
-            <div className="mt-10 overflow-hidden rounded-[2rem] border border-border/80 bg-card shadow-card">
-              {/* Top Browser Bar */}
-              <div className="flex items-center justify-between border-b border-border/60 bg-secondary/50 px-5 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <span className="h-3 w-3 rounded-full bg-amber-500/80" />
-                  <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-3 hidden sm:inline-block rounded-md bg-background px-3 py-1 text-xs font-mono text-muted-foreground border border-border/60">
-                    {project.liveUrl || `https://www.novalix.tech/projects/${project.slug}`}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                    {project.status}
-                  </span>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-[#b8040b]"
-                    >
-                      <span>Visit Live</span>
-                      <ExternalLink size={13} />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Main Screenshot Container */}
-              <div className="relative w-full max-h-[600px] overflow-hidden bg-muted">
-                <Image
-                  src={project.thumbnail}
-                  alt={project.altText}
-                  width={1400}
-                  height={800}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  quality={80}
-                  className="w-full object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
-                  priority
-                />
-              </div>
+      <MotionSection className="in-hero on-dark">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb" data-rv>
+            <Link href="/">Home</Link>
+            <span className="sep" aria-hidden="true">
+              /
+            </span>
+            <Link href="/projects/">Projects</Link>
+            <span className="sep" aria-hidden="true">
+              /
+            </span>
+            <span aria-current="page">{project.title}</span>
+          </nav>
+          <p className="eyebrow" data-rv>
+            {project.category}
+          </p>
+          <h1 data-rv>{project.title}</h1>
+          <div className="rule" aria-hidden="true" />
+          <div className="row">
+            <p data-rv>{project.shortDescription}</p>
+            <div className="in-ctas" data-rv>
+              {project.liveUrl && (
+                <a
+                  className="btn btn-red"
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit the live site <Chip />
+                </a>
+              )}
+              <Link className="btn btn-ghost" href="/projects/">
+                All projects <Chip />
+              </Link>
             </div>
-          </Reveal>
+          </div>
+
+          <div className="pj-frame" data-rv="scale">
+            <div className="bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <em>{domainOf(project.liveUrl, `novalix.tech/projects/${project.slug}`)}</em>
+              <span className="pj-frame-status">
+                <i />
+                {project.status}
+              </span>
+            </div>
+            <Image
+              src={project.thumbnail}
+              alt={project.altText}
+              width={1600}
+              height={820}
+              sizes="(max-width: 920px) 100vw, 1330px"
+              quality={80}
+              priority
+            />
+          </div>
+
+          <dl className="pj-meta" data-rv>
+            <div>
+              <dt>Industry</dt>
+              <dd>{meta.industry}</dd>
+            </div>
+            <div>
+              <dt>Market</dt>
+              <dd>{meta.market}</dd>
+            </div>
+            <div>
+              <dt>What we built</dt>
+              <dd>{meta.scope}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>
+                {project.liveUrl ? (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {domainOf(project.liveUrl, project.status)} <ArrowUpRightIcon size={13} />
+                  </a>
+                ) : (
+                  project.status
+                )}
+              </dd>
+            </div>
+          </dl>
         </div>
-      </section>
+      </MotionSection>
 
-      {/* DETAILS BODY */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[300px_minmax(0,1fr)]">
-        {/* Sidebar Info */}
-        <Reveal>
-          <aside className="technical-card rounded-[1.5rem] p-6 lg:sticky lg:top-28">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              Categories
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.filterCategories.map((c) => (
-                <span
-                  key={c}
-                  className="rounded-full border border-border bg-white px-3 py-1 text-xs font-semibold text-foreground dark:bg-card"
-                >
-                  {c}
-                </span>
-              ))}
+      <MotionSection>
+        <div className="wrap">
+          <div className="pj-story">
+            <div className="pj-story-head">
+              <p className="eyebrow" data-rv>
+                Overview
+              </p>
+              <h2 className="fill">The project, in plain terms.</h2>
             </div>
+            <div className="prose" data-rv>
+              <p className="pj-lead">{project.longDescription}</p>
+              {project.valueStatement && <blockquote>{project.valueStatement}</blockquote>}
+            </div>
+          </div>
+        </div>
+      </MotionSection>
 
-            <div className="my-6 soft-divider" />
-
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              Technologies & Tags
-            </p>
-            <div className="mt-3 space-y-2">
-              {project.tags.map((tag) => (
-                <div
-                  key={tag}
-                  className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"
-                >
-                  <CheckCircle2 size={14} className="text-primary" />
-                  <span>{tag}</span>
+      {story.length > 0 && (
+        <MotionSection className="in-mist">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  How it came together
+                </p>
+                <h2 className="fill">Problem first, then the build.</h2>
+              </div>
+              <p data-rv>
+                Every project starts with how the business actually wins customers. The design
+                follows from that, not the other way round.
+              </p>
+            </div>
+            <div className="in-rows">
+              {story.map((row, i) => (
+                <div className="r" data-rv key={row.title}>
+                  <span className="no">/ {`0${i + 1}`.slice(-2)}</span>
+                  <h3>{row.title}</h3>
+                  <p>{row.text}</p>
                 </div>
               ))}
             </div>
-          </aside>
-        </Reveal>
+          </div>
+        </MotionSection>
+      )}
 
-        {/* Main Details Column */}
-        <div className="space-y-8">
-          <Reveal>
-            <article className="professional-card rounded-[1.75rem] p-8">
-              <h2 className="font-display text-2xl font-semibold text-foreground">Overview</h2>
-              <p className="mt-4 text-base leading-8 text-muted-foreground">
-                {project.longDescription}
+      <MotionSection>
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                Inside the build
               </p>
-            </article>
-          </Reveal>
+              <h2 className="fill">What the finished product does.</h2>
+            </div>
+            <div className="in-tags" data-rv>
+              {project.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </div>
+          <ul className="in-checks pj-features" data-rv>
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
 
-          <Reveal delay={0.08}>
-            <article className="professional-card rounded-[1.75rem] p-8">
-              <h2 className="font-display text-2xl font-semibold text-foreground">Features</h2>
-              <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
-                {project.features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3 text-sm text-foreground/88">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-primary" />
-                    <span className="leading-relaxed">{feature}</span>
-                  </div>
+          {project.servicesHighlighted && project.servicesHighlighted.length > 0 && (
+            <div className="pj-panel" data-rv>
+              <h3>Services the site sells</h3>
+              <div className="in-tags">
+                {project.servicesHighlighted.map((service) => (
+                  <span key={service}>{service}</span>
                 ))}
               </div>
-            </article>
-          </Reveal>
+            </div>
+          )}
 
-          {/* PROJECT GALLERY GRID (IF MULTIPLE SCREENSHOTS) */}
           {project.gallery && project.gallery.length > 0 && (
-            <Reveal delay={0.12}>
-              <article className="professional-card rounded-[1.75rem] p-8">
-                <div className="flex items-center gap-2 mb-6">
-                  <ImageIcon size={18} className="text-primary" />
-                  <h2 className="font-display text-2xl font-semibold text-foreground">Gallery</h2>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {project.gallery.map((imgSrc, idx) => (
-                    <div
-                      key={idx}
-                      className="overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition hover:shadow-card"
-                    >
-                      <Image
-                        src={imgSrc}
-                        alt={`${project.title} screenshot ${idx + 1}`}
-                        width={600}
-                        height={400}
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                        quality={80}
-                        className="w-full object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
+            <div className="pj-panel" data-rv>
+              <h3>Gallery</h3>
+              <div className="pj-gallery">
+                {project.gallery.map((imgSrc, i) => (
+                  <figure key={imgSrc}>
+                    <Image
+                      src={imgSrc}
+                      alt={`${project.title} screenshot ${i + 1}`}
+                      width={900}
+                      height={560}
+                      sizes="(max-width: 860px) 100vw, 620px"
+                      quality={80}
+                      loading="lazy"
+                    />
+                  </figure>
+                ))}
+              </div>
+            </div>
           )}
         </div>
-      </section>
+      </MotionSection>
 
-      {/* NEXT PROJECT STRIP */}
-      <section className="mx-auto max-w-7xl px-6 pb-16">
-        <Reveal>
-          <Link
-            href={`/projects/${nextProject.slug}`}
-            className="group metric-strip flex flex-col gap-6 rounded-[2rem] p-7 text-white shadow-card transition hover:shadow-glow md:flex-row md:items-center md:justify-between md:p-10"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/78">
-                Next Featured Project
-              </p>
-              <h3 className="mt-2 max-w-3xl font-display text-2xl font-semibold md:text-3xl">
-                {nextProject.title} — {nextProject.category}
-              </h3>
+      <MotionSection className="pj-next-sec">
+        <div className="wrap">
+          <Link className="pj-next" data-rv href={`/projects/${nextProject.slug}/`}>
+            <div className="pj-next-in">
+              <p className="eyebrow">Next project</p>
+              <h2>{nextProject.title}</h2>
+              <p className="pj-next-cat">{nextProject.category}</p>
+              <p className="pj-next-desc">{nextProject.shortDescription}</p>
+              <span className="pj-next-link">
+                Explore the next project{" "}
+                <span className="gchip">
+                  <ArrowUpRightIcon />
+                </span>
+              </span>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-white transition group-hover:gap-3">
-              Explore next project <ArrowRight size={16} />
-            </span>
+            <div className="pj-next-ph">
+              <Image
+                src={nextProject.thumbnail}
+                alt={nextProject.altText}
+                width={1000}
+                height={700}
+                sizes="(max-width: 920px) 100vw, 660px"
+                quality={80}
+                loading="lazy"
+              />
+            </div>
           </Link>
-        </Reveal>
-      </section>
-    </>
+        </div>
+      </MotionSection>
+
+      <ContactCta />
+    </div>
   );
 }

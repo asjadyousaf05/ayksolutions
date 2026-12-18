@@ -1,0 +1,998 @@
+/* ==========================================================================
+   Services listing + detail pages, on top of inner.css and the .nvx block
+   in styles.css. Everything here is .srv- prefixed on purpose: .svc- is
+   already spoken for twice over (the homepage accordion and the animated
+   service devices), and a third meaning would only invite collisions.
+
+   Body text stays at 16px or above throughout, and cards stay professional
+   size — the oversized cards and small type of the old listing are exactly
+   what this restyle replaces.
+   ========================================================================== */
+
+.nvx .srv-sec .sec-head {
+  margin-bottom: 56px;
+}
+/* .proc-left p / .faq-left p / .in-dark .sec-head p outrank .eyebrow. */
+.nvx .srv-sec .proc-left .eyebrow,
+.nvx .srv-sec .faq-left .eyebrow,
+.nvx .srv-sec .sec-head .eyebrow {
+  color: var(--red);
+}
+/* The homepage CTA assumes a white section above it supplies the gap.
+   After a mist section the card would sit right on the colour boundary. */
+.nvx.inner .in-mist + section.cta-sec {
+  padding-top: 104px;
+}
+@media (max-width: 860px) {
+  .nvx.inner .in-mist + section.cta-sec {
+    padding-top: 72px;
+  }
+}
+
+/* ---------- listing hero ---------- */
+.nvx .srv-hero-media img {
+  aspect-ratio: 21 / 8;
+  object-fit: cover;
+}
+.nvx .srv-proof {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line-dark);
+}
+.nvx .srv-proof .no {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  display: block;
+  margin-bottom: 12px;
+}
+.nvx .srv-proof p {
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 240px;
+}
+.nvx .srv-proof-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 56px;
+}
+.nvx .srv-proof-head .k {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+.nvx .srv-proof-head b {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.nvx .srv-proof-head + .srv-proof {
+  margin-top: 28px;
+}
+
+/* jump pills above the six rows */
+.nvx .srv-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -16px 0 48px;
+}
+.nvx .srv-jump a {
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  transition:
+    border-color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.nvx .srv-jump a:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- listing rows ---------- */
+.nvx .srv-rows {
+  border-top: 1px solid var(--line);
+}
+.nvx .srv-row {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.nvx .srv-row.flip {
+  grid-template-columns: minmax(0, 1fr) 480px;
+}
+.nvx .srv-row.flip .srv-photo {
+  order: 2;
+}
+.nvx .srv-photo {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: block;
+}
+.nvx .srv-photo img {
+  width: 100%;
+  /* Without this the height attribute Next renders (1250) wins over the
+     aspect ratio and every row turns into a portrait tower. */
+  height: auto;
+  aspect-ratio: 4 / 3.15;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.nvx a.srv-photo:hover img {
+  transform: scale(1.03);
+}
+.nvx .srv-photo .cap {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(11, 13, 16, 0.62);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.nvx .srv-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.nvx .srv-meta .no {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+}
+.nvx .srv-meta .when {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--mist);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.nvx .srv-row h3 {
+  font-size: clamp(30px, 2.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+.nvx .srv-row h3 a {
+  transition: color 0.3s var(--ease);
+}
+.nvx .srv-row h3 a:hover {
+  color: var(--red-deep);
+}
+.nvx .srv-lede {
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.68;
+  color: var(--muted);
+  max-width: 680px;
+}
+.nvx .srv-lede b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nvx .srv-checks {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 32px;
+  margin-top: 28px;
+  max-width: 680px;
+}
+.nvx .srv-checks li {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.nvx .srv-row .btn {
+  margin-top: 36px;
+}
+
+/* ---------- detail hero ---------- */
+.nvx .srv-dhero {
+  padding-bottom: 80px;
+}
+.nvx .srv-dhero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 72px;
+  align-items: center;
+}
+/* The data-file headlines run long, so they get a touch less than the
+   standard inner h1 — still huge, without turning into five lines. */
+.nvx .srv-dhero h1 {
+  font-size: clamp(36px, 3.5vw, 54px);
+  line-height: 1.07;
+}
+.nvx .srv-dhero .srv-sub {
+  margin-top: 26px;
+  font-size: 18.5px;
+  line-height: 1.68;
+  color: var(--muted-dark);
+  max-width: 610px;
+}
+.nvx .srv-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.nvx .srv-signals span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 9px 18px;
+}
+.nvx .srv-signals svg {
+  color: var(--red);
+  flex: none;
+}
+.nvx .srv-dhero .in-ctas {
+  margin-top: 40px;
+}
+
+/* The animated device, framed like a product shot on the dark hero:
+   glass panel, faint grid, one red glow. The device itself is untouched
+   apart from the cascade restore at the foot of this file. */
+.nvx .srv-device {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line-dark);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 55%);
+  padding: 40px 28px 24px;
+}
+.nvx .srv-device::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 20%, transparent 78%);
+}
+.nvx .srv-device::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 320px;
+  right: -140px;
+  top: -140px;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 51, 42, 0.32),
+    rgba(232, 51, 42, 0.08) 55%,
+    transparent 72%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+.nvx .srv-device .svc-stage {
+  position: relative;
+  z-index: 1;
+}
+.nvx .srv-device-cap {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+/* On dark, the device's own glow can carry a little more red and the
+   floor shadow needs to be darker than the panel to read at all. */
+.nvx .srv-device .svc-glow {
+  background: radial-gradient(
+    circle,
+    rgba(232, 51, 42, 0.22),
+    rgba(232, 51, 42, 0.07) 45%,
+    transparent 70%
+  );
+}
+.nvx .srv-device .svc-floor {
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+/* tech strip along the foot of the hero */
+.nvx .srv-tech {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-dark);
+}
+.nvx .srv-tech .k {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  flex: none;
+}
+.nvx .srv-tech .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.nvx .srv-tech .pills span {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  padding: 8px 17px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- detail body ---------- */
+.nvx .srv-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 88px;
+  align-items: start;
+}
+.nvx .srv-intro .eyebrow {
+  margin-bottom: 22px;
+}
+.nvx .srv-intro h2 {
+  margin-bottom: 30px;
+}
+.nvx .srv-intro .body {
+  font-size: 18px;
+  line-height: 1.78;
+  color: var(--muted);
+  max-width: 680px;
+}
+.nvx .srv-intro .body + .body {
+  margin-top: 22px;
+}
+.nvx .srv-intro .body:first-of-type {
+  color: #2a313b;
+}
+.nvx .srv-intro .srv-photo {
+  position: sticky;
+  top: 130px;
+}
+.nvx .srv-intro .srv-photo img {
+  aspect-ratio: 4 / 4.3;
+}
+
+.nvx .srv-check-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nvx .srv-related .in-card h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.nvx .srv-related .in-card p {
+  font-size: 16px;
+}
+
+/* FAQ: the homepage .faq/.q look, but built on <details> so the answers
+   work without JavaScript and stay in the HTML the schema describes.
+   The homepage rules style .q button and collapse .q .a to 0fr; here the
+   summary takes the button's styling and the browser owns open/closed. */
+.nvx details.q > summary {
+  width: 100%;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 4px;
+  font-size: 19.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.nvx details.q > summary::-webkit-details-marker {
+  display: none;
+}
+.nvx details.q > summary:hover .plus {
+  border-color: var(--ink);
+}
+.nvx details.q[open] > summary .plus {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  transform: rotate(45deg);
+}
+.nvx details.q .a {
+  display: block;
+}
+.nvx details.q .a p {
+  padding-top: 0;
+}
+.nvx .srv-faq-side .btn {
+  margin-top: 36px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .nvx .srv-row {
+    grid-template-columns: 410px minmax(0, 1fr);
+    gap: 52px;
+  }
+  .nvx .srv-row.flip {
+    grid-template-columns: minmax(0, 1fr) 410px;
+  }
+  .nvx .srv-dhero-grid {
+    gap: 52px;
+  }
+  .nvx .srv-intro {
+    gap: 56px;
+  }
+}
+@media (max-width: 980px) {
+  .nvx .srv-dhero-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .nvx .srv-device {
+    max-width: 620px;
+  }
+  .nvx .srv-proof {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 32px;
+  }
+}
+@media (max-width: 860px) {
+  .nvx .srv-row,
+  .nvx .srv-row.flip {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 0;
+  }
+  .nvx .srv-row.flip .srv-photo {
+    order: 0;
+  }
+  .nvx .srv-photo img {
+    aspect-ratio: 16 / 10;
+  }
+  .nvx .srv-intro {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .nvx .srv-intro .srv-photo {
+    /* relative, not static: the caption pill is absolute inside it */
+    position: relative;
+    top: auto;
+  }
+  .nvx .srv-intro .srv-photo img {
+    aspect-ratio: 16 / 10;
+  }
+  .nvx .srv-hero-media img {
+    aspect-ratio: 16 / 10;
+  }
+  .nvx .srv-tech {
+    gap: 18px;
+    margin-top: 56px;
+  }
+}
+@media (max-width: 620px) {
+  .nvx .srv-checks {
+    grid-template-columns: 1fr;
+  }
+  .nvx .srv-proof {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .nvx .srv-device {
+    padding: 28px 12px 18px;
+    border-radius: 22px;
+  }
+  .nvx .srv-row .btn,
+  .nvx .srv-dhero .in-ctas .btn {
+    justify-content: space-between;
+  }
+  .nvx .srv-dhero .in-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nvx .srv-proof-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .nvx details.q > summary {
+    font-size: 18px;
+    gap: 20px;
+    padding: 24px 2px;
+  }
+}
+
+/* ==========================================================================
+   Cascade restore for the animated devices — do not delete.
+
+   The .svc- device CSS in styles.css sits inside @layer utilities, while
+   the .nvx block is unlayered, and unlayered rules beat layered ones no
+   matter how specific the layered selector is. That means `.nvx * {
+   margin: 0; padding: 0 }` would quietly strip all 149 margin/padding
+   declarations out of the devices the moment one renders inside .nvx,
+   and the interfaces would collapse into their borders.
+
+   The rules below re-state exactly those declarations, generated from
+   the styles.css device block (lines 565–4446 at the time of writing)
+   and prefixed with .nvx so they land in the same unlayered tier and
+   win on specificity. If someone edits device spacing in styles.css,
+   the matching line here has to change with it — or better, the device
+   block moves out of @layer utilities and this whole section goes away.
+   Keyframes need no help (animations outrank normal declarations), and
+   the container queries only set heights and scale, which .nvx never
+   touches. Two more inheritances are pinned first: the canvas used to
+   inherit 16px/1.65 from body rather than .nvx's 17px/1.6, and the one
+   link inside a device used to be blue and underlined.
+   ========================================================================== */
+.nvx .svc-canvas {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+.nvx .svc-toast a {
+  color: #72aee6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.nvx .svc-chrome {
+  padding: 0 12px;
+}
+.nvx .svc-url {
+  margin: 0 auto;
+  padding: 4px 12px;
+}
+.nvx .svc-lid {
+  padding: 14px 10px 10px;
+}
+.nvx .svc-laptop-base {
+  margin-left: -20px;
+}
+.nvx .svc-site-nav {
+  padding: 0 16px;
+}
+.nvx .svc-site-nav .svc-nav-cta {
+  margin-left: auto;
+  padding: 6px 12px;
+}
+.nvx .svc-site-hero {
+  padding: 14px 24px;
+}
+.nvx .svc-eyebrow {
+  padding: 4px 9px;
+}
+.nvx .svc-site-h {
+  margin-top: 10px;
+}
+.nvx .svc-site-p {
+  margin-top: 8px;
+}
+.nvx .svc-btn-row {
+  margin-top: 14px;
+}
+.nvx .svc-btn-red,
+.nvx .svc-btn-line {
+  padding: 9px 13px;
+}
+.nvx .svc-shopfront .sign {
+  padding: 3px 12px;
+}
+.nvx .svc-shopfront .open {
+  padding: 5px 9px;
+}
+.nvx .svc-site-services {
+  padding: 15px 24px;
+}
+.nvx .svc-site-h2 {
+  margin-top: 5px;
+}
+.nvx .svc-service-grid {
+  margin-top: 10px;
+}
+.nvx .svc-service-card {
+  padding: 10px 12px;
+}
+.nvx .svc-service-card .svc-h4 {
+  margin-top: 8px;
+}
+.nvx .svc-service-card p {
+  margin-top: 3px;
+}
+.nvx .svc-site-form {
+  padding: 10px 24px;
+}
+.nvx .svc-form-copy p {
+  margin-top: 7px;
+}
+.nvx .svc-contact-row {
+  margin-top: 10px;
+}
+.nvx .svc-form-card {
+  padding: 12px 14px;
+}
+.nvx .svc-field {
+  margin-bottom: 7px;
+}
+.nvx .svc-field-label {
+  margin-bottom: 4px;
+}
+.nvx .svc-input {
+  padding: 6px 10px;
+}
+.nvx .svc-input .typed {
+  padding-right: 6px;
+}
+.nvx .svc-send {
+  margin-top: 9px;
+}
+.nvx .svc-side {
+  padding: 14px 10px 12px;
+}
+.nvx .svc-side-brand {
+  padding: 0 6px;
+}
+.nvx .svc-side-nav {
+  margin-top: 20px;
+}
+.nvx .svc-side-nav span {
+  padding: 7px 9px;
+}
+.nvx .svc-side-nav span i {
+  margin-left: auto;
+  padding: 1px 4px;
+}
+.nvx .svc-side-user {
+  margin-top: auto;
+  padding: 9px 6px 0;
+}
+.nvx .svc-topbar {
+  padding: 0 14px;
+}
+.nvx .svc-search {
+  margin-left: auto;
+  padding: 6px 10px;
+}
+.nvx .svc-content {
+  padding: 12px 14px 14px;
+}
+.nvx .svc-panel-h {
+  padding: 10px 12px 0;
+}
+.nvx .svc-bars {
+  margin: 10px 14px 0;
+}
+.nvx .svc-days {
+  margin: 5px 14px 0;
+}
+.nvx .svc-feed ul {
+  padding: 8px 10px 10px;
+}
+.nvx .svc-feed li {
+  padding: 0 6px;
+}
+.nvx .svc-feed li small {
+  margin-left: auto;
+}
+.nvx .svc-board {
+  margin-top: 10px;
+}
+.nvx .svc-col {
+  padding: 8px 6px 6px;
+}
+.nvx .svc-col .svc-h4 {
+  padding: 0 4px 7px;
+}
+.nvx .svc-col .svc-h4 small {
+  margin-left: auto;
+}
+.nvx .svc-task {
+  margin-bottom: 6px;
+  padding: 7px 8px;
+}
+.nvx .svc-task .tag {
+  margin-bottom: 4px;
+  padding: 2px 6px;
+}
+.nvx .svc-task p {
+  padding-right: 14px;
+}
+.nvx .svc-task.moving {
+  margin: 0;
+}
+.nvx .svc-wp-bar {
+  padding: 0 12px;
+}
+.nvx .svc-wp-logo {
+  margin-left: -4px;
+}
+.nvx .svc-wp-page-name {
+  margin-left: 6px;
+}
+.nvx .svc-wp-preview {
+  margin-left: auto;
+  padding: 6px 11px;
+}
+.nvx .svc-wp-canvas {
+  padding: 11px 24px 8px;
+}
+.nvx .svc-wp-h {
+  margin-top: 7px;
+}
+.nvx .svc-wp-p {
+  margin-top: 6px;
+}
+.nvx .svc-wp-img {
+  margin-top: 8px;
+}
+.nvx .svc-wp-img small {
+  margin-top: 2px;
+}
+.nvx .svc-wp-new {
+  margin-top: 11px;
+}
+.nvx .svc-wp-block {
+  padding: 10px 12px 11px;
+}
+.nvx .svc-wp-cols {
+  margin-top: 8px;
+}
+.nvx .svc-wp-cols div {
+  padding: 8px 9px;
+}
+.nvx .svc-wp-cols .tile {
+  margin-bottom: 5px;
+}
+.nvx .svc-wp-toolbar {
+  padding: 4px 6px;
+}
+.nvx .svc-inserter {
+  padding: 10px;
+}
+.nvx .svc-inserter .find {
+  padding: 6px 9px;
+}
+.nvx .svc-inserter-grid {
+  margin-top: 8px;
+}
+.nvx .svc-inserter-grid span {
+  padding: 9px 2px 7px;
+}
+.nvx .svc-wp-tabs span {
+  padding: 9px 0;
+}
+.nvx .svc-wp-sec {
+  padding: 10px 12px;
+}
+.nvx .svc-wp-row {
+  margin-top: 8px;
+}
+.nvx .svc-wp-status span {
+  padding: 3px 8px;
+}
+.nvx .svc-wp-thumb {
+  margin-top: 8px;
+}
+.nvx .svc-wp-toggle::after {
+  margin: 2px 2px 2px auto;
+}
+.nvx .svc-toast {
+  padding: 10px 13px;
+}
+.nvx .svc-phone {
+  margin-left: -115px;
+  padding: 8px;
+}
+.nvx .svc-statusbar {
+  padding: 3px 18px 0;
+}
+.nvx .svc-shop-head {
+  padding: 0 14px;
+}
+.nvx .svc-product {
+  padding: 10px 14px 0;
+}
+.nvx .svc-vase-scene {
+  margin-top: 7px;
+}
+.nvx .svc-dots-row {
+  margin-top: 8px;
+}
+.nvx .svc-product .svc-h3 {
+  margin-top: 8px;
+}
+.nvx .svc-product .sub {
+  margin-top: 2px;
+}
+.nvx .svc-option {
+  margin-top: 10px;
+}
+.nvx .svc-option span {
+  padding: 6px 10px;
+}
+.nvx .svc-ship-note {
+  margin-top: 9px;
+}
+.nvx .svc-add {
+  margin: 10px 14px 0;
+}
+.nvx .svc-drawer {
+  padding: 10px 16px 20px;
+}
+.nvx .svc-drawer .grab {
+  margin: 0 auto 10px;
+}
+.nvx .svc-drawer .svc-h4 small {
+  margin-left: auto;
+}
+.nvx .svc-cart-item {
+  margin-top: 12px;
+}
+.nvx .svc-qty {
+  margin-left: auto;
+  padding: 3px;
+}
+.nvx .svc-cart-note {
+  margin-top: 12px;
+  padding: 8px 10px;
+}
+.nvx .svc-checkout {
+  margin-top: 10px;
+}
+.nvx .svc-pay-row {
+  margin-top: 8px;
+}
+.nvx .svc-confirmed {
+  padding: 0 26px;
+}
+.nvx .svc-confirmed .svc-h3 {
+  margin-top: 16px;
+}
+.nvx .svc-confirmed p {
+  margin-top: 7px;
+}
+.nvx .svc-confirmed .svc-cart-item {
+  margin-top: 18px;
+  padding: 10px;
+}
+.nvx .svc-flow-bar {
+  padding: 0 14px;
+}
+.nvx .svc-run {
+  margin-left: auto;
+  padding: 6px 12px;
+}
+.nvx .svc-flow-head {
+  padding: 0 18px;
+}
+.nvx .svc-flow-head small {
+  margin-top: 1px;
+}
+.nvx .svc-auto {
+  margin-left: auto;
+  padding: 5px 10px;
+}
+.nvx .svc-pulse {
+  margin: -6.5px 0 0 -6.5px;
+}
+.nvx .svc-node {
+  padding: 10px 11px;
+}
+.nvx .svc-node b {
+  margin-top: 6px;
+}
+.nvx .svc-flow-foot {
+  padding: 0 18px;
+}
+.nvx .svc-flow-foot b {
+  margin-left: auto;
+}
+.nvx .svc-stock-head {
+  padding: 0 16px;
+}
+.nvx .svc-warehouse {
+  margin-left: auto;
+  padding: 6px 10px;
+}
+.nvx .svc-stock-cols {
+  padding: 11px 16px 7px;
+}
+.nvx .svc-stock-row {
+  padding: 0 16px;
+}
+.nvx .svc-state {
+  padding: 4px 8px;
+}
+.nvx .svc-alert {
+  padding: 11px 13px;
+}
+.nvx .svc-alert .reorder {
+  margin-left: auto;
+  padding: 7px 11px;
+}
+.nvx .svc-scanner {
+  padding: 10px 9px 12px;
+}
+.nvx .svc-scanner .speaker {
+  margin: 0 auto 8px;
+}
+.nvx .svc-scanner-head {
+  padding: 9px 11px 8px;
+}
+.nvx .svc-viewfinder {
+  margin: 10px;
+}
+.nvx .svc-label {
+  padding: 7px 9px 6px;
+}
+.nvx .svc-barcode {
+  margin-top: 5px;
+}
+.nvx .svc-label small {
+  margin-top: 4px;
+}
+.nvx .svc-scanner-info {
+  padding: 0 11px 11px;
+}
+.nvx .svc-scanner-info .qty-line {
+  margin-top: 7px;
+  padding: 6px 9px;
+}
+.nvx .svc-scan-recent {
+  margin: 0 11px 11px;
+  padding-top: 9px;
+}
+.nvx .svc-scan-recent b {
+  margin-top: 4px;
+}
+.nvx .svc-trigger {
+  margin-top: 10px;
+}

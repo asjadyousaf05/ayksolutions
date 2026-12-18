@@ -1,8 +1,24 @@
+/**
+ * Insights listing, in the approved homepage theme.
+ *
+ * Editorial rather than a card wall: the newest guide runs large with its
+ * cover, the rest follow in the homepage's .post cards, and the titles
+ * still being written sit in a quiet list at the bottom instead of
+ * pretending to be articles. Covers are matched by slug exactly as the
+ * homepage Insights section matches them, so a post looks the same
+ * wherever a visitor meets it. Everything reads from src/data/posts.ts,
+ * so publishing a guide is still just adding one object there.
+ */
+
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
-import { posts } from "@/data/posts";
+import type { CSSProperties } from "react";
+import { ContactCta } from "@/components/home/Sections";
+import { ArrowUpRightIcon, Chip, MotionSection } from "@/components/home/motion-lower";
+import { posts, type Post } from "@/data/posts";
+import "../inner.css";
+import "./insights.css";
 
 export const metadata: Metadata = {
   title: "Web Design Insights for Small Businesses | Novalix",
@@ -58,155 +74,238 @@ const topics = [
   "Business Automation",
 ];
 
-export default function InsightsPage() {
+/**
+ * The same slug-to-cover map the homepage uses (Sections.tsx), plus the
+ * same office-photo fallback. Kept in sync by hand, because the homepage
+ * doesn't export it and a wrong-subject cover is worse than a neutral one.
+ */
+const COVERS: Record<string, { src: string; alt: string }> = {
+  "how-much-does-a-small-business-website-cost-in-belgium": {
+    src: "/home/insight-cost.jpg",
+    alt: "A small business owner planning a website in a cafe",
+  },
+  "how-to-get-your-belgian-business-found-on-google": {
+    src: "/home/insight-google.jpg",
+    alt: "A customer finding a local business on their phone at dusk",
+  },
+  "five-signs-your-website-is-costing-you-customers": {
+    src: "/home/insight-customers.jpg",
+    alt: "A customer waiting on a slow website",
+  },
+};
+const FALLBACK_COVER = { src: "/home/office-interior.jpg", alt: "A modern software office" };
+
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+/** "2026-12-18" → "18 DEC 2026", parsed by hand so a timezone can't shift the day. */
+function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day || month < 1 || month > 12) return iso;
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
+
+const delay = (ms: number): CSSProperties | undefined =>
+  ms ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined;
+
+function PostMeta({ post }: { post: Post }) {
   return (
-    <>
-      {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="professional-shell" aria-labelledby="insights-h1">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-14 md:pt-32 md:pb-20">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em] text-primary mb-4">
-              <Sparkles size={12} aria-hidden="true" />
-              Novalix Insights
-            </div>
-            <h1
-              id="insights-h1"
-              className="mt-2 max-w-4xl font-display text-3xl font-semibold leading-tight text-foreground md:text-5xl"
-            >
-              Web Design Insights for Small Businesses
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Practical guides on web design, SEO and ecommerce for small business owners. No
-              jargon, no filler.
+    <p className="ix-meta">
+      <span className="ix-cat">{post.category}</span>
+      <i aria-hidden="true" />
+      <time dateTime={post.date}>{formatDate(post.date)}</time>
+      <i aria-hidden="true" />
+      <span>{post.readTime}</span>
+    </p>
+  );
+}
+
+export default function InsightsPage() {
+  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const [featured, ...rest] = sorted;
+  const featuredCover = featured ? (COVERS[featured.slug] ?? FALLBACK_COVER) : FALLBACK_COVER;
+
+  return (
+    <div className="nvx inner">
+      <MotionSection className="in-hero on-dark">
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap">
+          <p className="eyebrow" data-rv>
+            Novalix Insights
+          </p>
+          <h1 id="insights-h1" data-rv>
+            Web design insights <span className="dim">for small businesses.</span>
+          </h1>
+          <div className="rule" aria-hidden="true" />
+          <div className="row">
+            <p data-rv>
+              Practical guides on web design, SEO and ecommerce for small business owners.{" "}
+              <b>What we tell our own clients, written down</b> — no jargon, no filler, and no
+              numbers we can&apos;t stand behind.
             </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── TOPICS ────────────────────────────────────────────────────────── */}
-      <section
-        aria-label="Content topics"
-        className="border-t border-border/60 bg-secondary/30 py-8"
-      >
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap gap-2">
-            {topics.map((topic) => (
-              <span
-                key={topic}
-                className="rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold text-foreground shadow-soft"
-              >
-                {topic}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── ARTICLES ──────────────────────────────────────────────────────── */}
-      <section
-        aria-labelledby="articles-heading"
-        className="border-t border-border/60 bg-background py-20"
-      >
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal>
-            <h2
-              id="articles-heading"
-              className="font-display text-2xl font-semibold text-foreground"
-            >
-              Latest Articles
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              New practical guides for small business owners, published regularly.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post, i) => (
-              <Reveal key={post.slug} delay={i * 0.06}>
-                <Link
-                  href={`/insights/${post.slug}/`}
-                  className="group relative flex flex-col h-full rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30"
-                >
-                  <div className="mb-3">
-                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
-                      {post.category}
-                    </span>
-                  </div>
-                  <h3 className="font-display font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground flex-1">
-                    {post.description}
-                  </p>
-                  <div className="mt-4 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="inline-flex items-center gap-2">
-                      <Clock size={12} aria-hidden="true" />
-                      {post.readTime}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-primary">
-                      Read article <ArrowRight size={13} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-            {upcomingArticles.map((article, i) => (
-              <Reveal key={article.title} delay={i * 0.06}>
-                <article className="group relative flex flex-col h-full rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30">
-                  {article.comingSoon && (
-                    <span className="absolute top-4 right-4 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-700">
-                      Coming Soon
-                    </span>
-                  )}
-                  <div className="mb-3">
-                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
-                      {article.category}
-                    </span>
-                  </div>
-                  <h3 className="font-display font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground flex-1">
-                    {article.description}
-                  </p>
-                  <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                    <Clock size={12} aria-hidden="true" />
-                    {article.readTime}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── NEWSLETTER SIGN-UP ────────────────────────────────────────────── */}
-      <section
-        aria-labelledby="notify-heading"
-        className="border-t border-border/60 bg-secondary/30 py-20"
-      >
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <Reveal>
-            <BookOpen size={32} className="mx-auto text-primary mb-4" aria-hidden="true" />
-            <h2 id="notify-heading" className="font-display text-2xl font-semibold text-foreground">
-              Want Guides Like These for Your Business?
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              Tell us about your business and we will point you to the articles and services that
-              fit your next step.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-[#b8040b]"
-              >
-                Contact Us <ArrowRight size={15} />
+            <div className="in-ctas" data-rv>
+              <Link className="btn btn-red" href="/contact/">
+                Ask us a question <Chip />
               </Link>
             </div>
-          </Reveal>
+          </div>
+          <div className="ix-topics" data-rv>
+            <div className="in-tags" aria-label="Content topics">
+              {topics.map((topic) => (
+                <span key={topic}>{topic}</span>
+              ))}
+            </div>
+          </div>
         </div>
-      </section>
-    </>
+      </MotionSection>
+
+      {featured && (
+        <MotionSection id="latest">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  Latest article
+                </p>
+                <h2 className="fill">Start with the newest guide.</h2>
+              </div>
+              <p data-rv>
+                New practical guides for small business owners, published regularly and written
+                around the questions clients actually ask us.
+              </p>
+            </div>
+            <Link className="ix-featured" data-rv="scale" href={`/insights/${featured.slug}/`}>
+              <div className="ix-cover">
+                <Image
+                  src={featuredCover.src}
+                  alt={featuredCover.alt}
+                  width={1100}
+                  height={733}
+                  sizes="(max-width: 920px) 100vw, 760px"
+                  priority
+                />
+                <span className="ix-latest">Newest</span>
+              </div>
+              <div className="ix-bd">
+                <PostMeta post={featured} />
+                <h2>{featured.title}</h2>
+                <p className="ix-desc">{featured.description}</p>
+                <span className="ix-read">
+                  Read the article{" "}
+                  <span className="arr">
+                    <ArrowUpRightIcon />
+                  </span>
+                </span>
+              </div>
+            </Link>
+          </div>
+        </MotionSection>
+      )}
+
+      {rest.length > 0 && (
+        <MotionSection className="ix-tight-top" id="articles">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow" data-rv>
+                  All articles
+                </p>
+                <h2 className="fill" id="articles-heading">
+                  More guides worth your time.
+                </h2>
+              </div>
+              <p data-rv>
+                Each one answers a single question properly, so you can read the guide that matches
+                the decision in front of you and skip the rest.
+              </p>
+            </div>
+            <div className="ix-grid">
+              {rest.map((post, i) => {
+                const cover = COVERS[post.slug] ?? FALLBACK_COVER;
+                return (
+                  <Link
+                    className="post"
+                    data-rv
+                    style={delay((i % 3) * 80)}
+                    href={`/insights/${post.slug}/`}
+                    key={post.slug}
+                  >
+                    <div className="cover">
+                      <Image
+                        src={cover.src}
+                        alt={cover.alt}
+                        width={1100}
+                        height={733}
+                        sizes="(max-width: 920px) 100vw, 460px"
+                        loading="lazy"
+                      />
+                      <span className="cat">{post.category}</span>
+                    </div>
+                    <div className="bd">
+                      <h3>{post.title}</h3>
+                      <p>{post.description}</p>
+                      <div className="foot">
+                        <span>
+                          <time dateTime={post.date}>{formatDate(post.date)}</time> ·{" "}
+                          {post.readTime.toUpperCase()}
+                        </span>
+                        <span className="arr">
+                          <ArrowUpRightIcon size={14} />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+              <div className="ix-ask" data-rv style={delay(160)}>
+                <p className="eyebrow">Not covered yet?</p>
+                <h3>Ask us the question directly.</h3>
+                <p>
+                  Tell us about your business and we&apos;ll point you to the articles and services
+                  that fit your next step — or just answer you plainly.
+                </p>
+                <Link className="btn btn-red" href="/contact/">
+                  Contact us <Chip />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </MotionSection>
+      )}
+
+      <MotionSection className="in-mist" id="coming-next">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                Coming next
+              </p>
+              <h2 className="fill">Guides we&apos;re writing now.</h2>
+            </div>
+            <p data-rv>
+              These aren&apos;t published yet, so there&apos;s nothing to click. If one of them is
+              the decision you&apos;re facing today, ask us and we&apos;ll talk it through.
+            </p>
+          </div>
+          <div className="ix-upcoming">
+            {upcomingArticles.map((article) => (
+              <article className="r" data-rv key={article.title}>
+                <div>
+                  <p className="ix-meta">
+                    <span className="ix-cat">{article.category}</span>
+                    <i aria-hidden="true" />
+                    <span>{article.readTime}</span>
+                  </p>
+                  <h3>{article.title}</h3>
+                </div>
+                <p className="ix-desc">{article.description}</p>
+                {article.comingSoon && <span className="ix-soon">Coming soon</span>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </MotionSection>
+
+      <ContactCta />
+    </div>
   );
 }

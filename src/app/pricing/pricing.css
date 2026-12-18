@@ -1,0 +1,366 @@
+/* Pricing specifics on top of inner.css: currency pills, package cards
+   (one dark highlighted plan), care plans and trust rows. */
+
+.nvx .pr-currency {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.nvx .pr-pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  flex-wrap: wrap;
+}
+.nvx .pr-pills button {
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--muted-dark);
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.nvx .pr-pills button:hover {
+  color: #fff;
+}
+.nvx .pr-pills button[aria-pressed="true"] {
+  background: var(--red);
+  color: #fff;
+}
+.nvx .pr-currency small {
+  color: var(--muted-dark);
+  font-size: 14px;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.nvx .pr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.nvx .pr-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+.nvx .pr-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 52px -28px rgba(11, 13, 16, 0.25);
+}
+.nvx .pr-card .tag {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--red);
+  border-radius: 999px;
+  padding: 6px 13px;
+  margin-bottom: 20px;
+}
+.nvx .pr-card h3 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.nvx .pr-card .sub {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.62;
+  margin-top: 12px;
+}
+.nvx .pr-card .from {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 30px;
+}
+.nvx .pr-card .price {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 6px;
+  display: block;
+}
+.nvx .pr-card .in-checks {
+  margin: 28px 0 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  gap: 11px;
+}
+.nvx .pr-card .in-checks li {
+  font-size: 15.5px;
+  padding-left: 30px;
+  line-height: 1.55;
+}
+.nvx .pr-card .foot {
+  margin-top: auto;
+  display: grid;
+  gap: 16px;
+}
+.nvx .pr-card .foot .btn {
+  justify-content: space-between;
+  width: 100%;
+}
+.nvx .pr-card .best {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.nvx .pr-card .assure {
+  font-size: 13.5px;
+  color: var(--muted);
+  display: grid;
+  gap: 4px;
+}
+.nvx .pr-card .assure b {
+  color: var(--red-deep);
+  font-weight: 600;
+}
+
+/* the highlighted plan */
+.nvx .pr-card.hot {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.nvx .pr-card.hot::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 300px;
+  right: -160px;
+  top: -140px;
+  background: radial-gradient(closest-side, rgba(232, 51, 42, 0.32), transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.nvx .pr-card.hot > * {
+  position: relative;
+}
+.nvx .pr-card.hot .sub,
+.nvx .pr-card.hot .best,
+.nvx .pr-card.hot .assure,
+.nvx .pr-card.hot .from {
+  color: var(--muted-dark);
+}
+.nvx .pr-card.hot .in-checks {
+  border-top-color: var(--line-dark);
+}
+.nvx .pr-card.hot .in-checks li {
+  color: #d6dce5;
+}
+.nvx .pr-card.hot .assure b {
+  color: #fff;
+}
+.nvx .pr-card.hot .trust {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.nvx .pr-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+.nvx .pr-badges span {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 17px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.nvx .pr-split-cards {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+}
+.nvx .pr-panel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 42px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nvx .pr-panel.dark {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.nvx .pr-panel h3 {
+  font-size: clamp(26px, 2.2vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.nvx .pr-panel p {
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+.nvx .pr-panel.dark p {
+  color: var(--muted-dark);
+}
+.nvx .pr-panel .note {
+  font-size: 14.5px;
+}
+.nvx .pr-panel .in-checks {
+  margin-top: 8px;
+}
+.nvx .pr-panel.dark .in-checks li {
+  color: #d6dce5;
+}
+.nvx .pr-panel .actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.nvx .pr-panel .plain {
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(232, 51, 42, 0.4);
+}
+
+.nvx .pr-care {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.nvx .pr-care .in-card .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.nvx .pr-care .amount {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.nvx .pr-care .amount small {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.nvx .pr-care .in-checks {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+.nvx .pr-care .in-checks li {
+  font-size: 15.5px;
+  padding-left: 30px;
+}
+
+.nvx .pr-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+}
+.nvx .in-dark .pr-icon {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 1240px) {
+  .nvx .pr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .nvx .pr-split-cards,
+  .nvx .pr-care {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pr-panel {
+    padding: 32px 28px;
+  }
+}
+@media (max-width: 640px) {
+  .nvx .pr-grid {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pr-care .in-checks {
+    grid-template-columns: 1fr;
+  }
+  .nvx .pr-card .price {
+    font-size: 38px;
+  }
+}
+
+/* `.pr-panel p` outranked the eyebrow in both confidence panels. */
+.nvx .pr-panel .eyebrow,
+.nvx .pr-panel.dark .eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.6;
+}
+/* Reserve the "Most popular" tag row on every card so titles and prices
+   line up across the row instead of the highlighted plan sitting lower. */
+@media (min-width: 641px) {
+  .nvx .pr-card {
+    position: relative;
+    padding-top: 84px;
+  }
+  .nvx .pr-card .tag {
+    position: absolute;
+    top: 34px;
+    left: 30px;
+    margin: 0;
+  }
+}
+/* Four currency pills wrapped GBP onto a second line inside the capsule. */
+@media (max-width: 640px) {
+  .nvx .pr-currency {
+    width: 100%;
+  }
+  .nvx .pr-pills {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .nvx .pr-pills button {
+    flex: 1;
+    padding: 10px 4px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+}

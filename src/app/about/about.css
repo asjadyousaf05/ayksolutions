@@ -1,0 +1,61 @@
+/* About-page specifics on top of inner.css. */
+.nvx .ab-markets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.nvx .ab-market {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 32px 42px;
+  background: #fff;
+}
+.nvx .ab-market .code {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+}
+.nvx .ab-market h3 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+  margin: 44px 0 12px;
+}
+.nvx .ab-market p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.nvx .ab-standards {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 72px;
+  align-items: start;
+}
+.nvx .ab-standards h3 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.nvx .ab-standards .lede {
+  margin-top: 18px;
+  font-size: 17px;
+}
+@media (max-width: 1080px) {
+  .nvx .ab-markets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .nvx .ab-standards {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+@media (max-width: 620px) {
+  .nvx .ab-markets {
+    grid-template-columns: 1fr;
+  }
+}

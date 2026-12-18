@@ -1,9 +1,25 @@
+/**
+ * Article template, in the approved homepage theme.
+ *
+ * A light editorial hero (crumbs, mono date/read-time/category, title,
+ * standfirst, cover), then the guide itself in .prose at a 760px measure
+ * and 18.5px, an author-and-CTA card, and the other guides in homepage
+ * .post cards. The body rendering is exactly what it was: the same block
+ * types, the same [label](/path/) inline-link parsing, only without the
+ * Tailwind classes, because .prose owns that styling now. Post content,
+ * metadata and the Article/BreadcrumbList JSON-LD are untouched.
+ */
+
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
+import type { CSSProperties } from "react";
+import { ContactCta } from "@/components/home/Sections";
+import { ArrowUpRightIcon, Chip, MotionSection } from "@/components/home/motion-lower";
 import { getPost, posts, type PostBlock } from "@/data/posts";
+import "../../inner.css";
+import "../insights.css";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -36,6 +52,39 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * The same slug-to-cover map the homepage and the Insights listing use,
+ * plus the same office-photo fallback, so an article opens with the
+ * picture its card promised.
+ */
+const COVERS: Record<string, { src: string; alt: string }> = {
+  "how-much-does-a-small-business-website-cost-in-belgium": {
+    src: "/home/insight-cost.jpg",
+    alt: "A small business owner planning a website in a cafe",
+  },
+  "how-to-get-your-belgian-business-found-on-google": {
+    src: "/home/insight-google.jpg",
+    alt: "A customer finding a local business on their phone at dusk",
+  },
+  "five-signs-your-website-is-costing-you-customers": {
+    src: "/home/insight-customers.jpg",
+    alt: "A customer waiting on a slow website",
+  },
+};
+const FALLBACK_COVER = { src: "/home/office-interior.jpg", alt: "A modern software office" };
+
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+/** "2026-12-18" → "18 DEC 2026", parsed by hand so a timezone can't shift the day. */
+function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  if (!year || !month || !day || month < 1 || month > 12) return iso;
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
+
+const delay = (ms: number): CSSProperties | undefined =>
+  ms ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined;
+
 /** Renders [label](/path/) links inside paragraph text. */
 function renderInline(text: string) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
@@ -43,11 +92,7 @@ function renderInline(text: string) {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) return part;
     return (
-      <Link
-        key={i}
-        href={match[2]}
-        className="font-semibold text-primary underline-offset-4 hover:underline"
-      >
+      <Link key={i} href={match[2]}>
         {match[1]}
       </Link>
     );
@@ -56,24 +101,18 @@ function renderInline(text: string) {
 
 function Block({ block }: { block: PostBlock }) {
   if (block.type === "heading") {
-    return (
-      <h2 className="mt-12 font-display text-2xl font-semibold leading-snug text-foreground">
-        {block.text}
-      </h2>
-    );
+    return <h2>{block.text}</h2>;
   }
   if (block.type === "list") {
     return (
-      <ul className="mt-5 list-disc space-y-2.5 pl-6 text-base leading-8 text-muted-foreground marker:text-primary">
+      <ul>
         {block.items.map((item) => (
           <li key={item}>{renderInline(item)}</li>
         ))}
       </ul>
     );
   }
-  return (
-    <p className="mt-5 text-base leading-8 text-muted-foreground">{renderInline(block.text)}</p>
-  );
+  return <p>{renderInline(block.text)}</p>;
 }
 
 export default async function InsightPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -84,6 +123,7 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
   }
 
   const url = `https://www.novalix.tech/insights/${post.slug}/`;
+  const cover = COVERS[post.slug] ?? FALLBACK_COVER;
   const otherPosts = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const structuredData = {
     "@context": "https://schema.org",
@@ -118,108 +158,159 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
   };
 
   return (
-    <>
+    <div className="nvx inner">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <section className="professional-shell" aria-labelledby="post-h1">
-        <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto max-w-3xl px-6 pt-24 pb-10 md:pt-32">
-          <Reveal>
-            <Link
-              href="/insights/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4"
-            >
-              <ArrowLeft size={15} aria-hidden="true" /> All Insights
-            </Link>
-            <div className="mt-6">
-              <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
-                {post.category}
+      <MotionSection className="in-hero light ix-article-hero">
+        <div className="wrap">
+          <div className="ix-col">
+            <nav className="crumbs" aria-label="Breadcrumb" data-rv>
+              <Link href="/">Home</Link>
+              <span className="sep" aria-hidden="true">
+                /
               </span>
-            </div>
-            <h1
-              id="post-h1"
-              className="mt-4 font-display text-3xl font-semibold leading-tight text-foreground md:text-4xl"
-            >
+              <Link href="/insights/">Insights</Link>
+              <span className="sep" aria-hidden="true">
+                /
+              </span>
+              <span aria-current="page">{post.category}</span>
+            </nav>
+            <p className="ix-meta" data-rv>
+              <span className="ix-cat">{post.category}</span>
+              <i aria-hidden="true" />
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <i aria-hidden="true" />
+              <span>{post.readTime}</span>
+            </p>
+            <h1 id="post-h1" data-rv>
               {post.title}
             </h1>
-            <p className="mt-5 text-lg leading-8 text-muted-foreground">{post.description}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <time dateTime={post.date}>
-                {new Date(`${post.date}T00:00:00`).toLocaleDateString("en-GB", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </time>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock size={14} aria-hidden="true" /> {post.readTime}
-              </span>
+            <p className="ix-standfirst" data-rv>
+              {post.description}
+            </p>
+            <div className="ix-cover-wide" data-rv="scale">
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                width={1100}
+                height={733}
+                sizes="(max-width: 920px) 100vw, 1020px"
+                priority
+              />
             </div>
-          </Reveal>
+          </div>
         </div>
-      </section>
+      </MotionSection>
 
-      <article className="border-t border-border/60 bg-background py-14">
-        <div className="mx-auto max-w-3xl px-6">
-          {post.body.map((block, i) => (
-            <Block key={i} block={block} />
-          ))}
+      {/* No reveal animation on the body: a guide someone came to read
+          shouldn't fade in under them. */}
+      <section className="ix-body">
+        <div className="wrap">
+          <article className="prose">
+            {post.body.map((block, i) => (
+              <Block key={i} block={block} />
+            ))}
+          </article>
 
-          <div className="mt-14 rounded-[1.5rem] border border-border bg-card p-7 shadow-soft">
-            <h2 className="font-display text-xl font-semibold text-foreground">
-              Want a website that brings enquiries, not just visits?
-            </h2>
-            <p className="mt-3 text-base leading-8 text-muted-foreground">
+          <aside className="ix-end">
+            <div className="ix-byline">
+              <span className="ix-mark" aria-hidden="true">
+                N
+              </span>
+              <div>
+                <b>Written by Novalix</b>
+                <span>
+                  The team behind Dine3D and the client websites in our{" "}
+                  <Link
+                    href="/projects/"
+                    style={{ textDecoration: "underline", textUnderlineOffset: 3 }}
+                  >
+                    projects
+                  </Link>
+                  . We publish what we tell our own clients.
+                </span>
+              </div>
+            </div>
+            <h2>Want a website that brings enquiries, not just visits?</h2>
+            <p className="ix-end-p">
               Novalix builds clear, fast websites for small businesses, with the next step obvious
               on every page. Tell us about your business and we will reply with honest next steps.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/contact/"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:bg-[#b8040b]"
-              >
-                Talk to Novalix <ArrowRight size={15} />
+            <div className="in-ctas">
+              <Link className="btn btn-red" href="/contact/">
+                Talk to Novalix <Chip />
               </Link>
-              <Link
-                href="/services/"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-6 py-3 text-sm font-bold text-foreground transition hover:border-primary/40"
-              >
-                See our services
+              <Link className="btn btn-ghost" href="/services/">
+                See our services <Chip />
               </Link>
             </div>
-          </div>
+          </aside>
+        </div>
+      </section>
 
-          {otherPosts.length > 0 && (
-            <div className="mt-14">
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                More from Insights
-              </h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                {otherPosts.map((other) => (
-                  <Link
-                    key={other.slug}
-                    href={`/insights/${other.slug}/`}
-                    className="group rounded-[1.5rem] border border-border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:border-primary/30"
-                  >
-                    <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
-                      {other.category}
-                    </span>
-                    <h3 className="mt-3 font-display text-base font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
-                      {other.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {other.description}
-                    </p>
-                  </Link>
-                ))}
+      {otherPosts.length > 0 && (
+        <MotionSection className="in-mist" id="more">
+          <div className="wrap">
+            <div className="ix-col">
+              <div className="sec-head">
+                <div>
+                  <p className="eyebrow" data-rv>
+                    Keep reading
+                  </p>
+                  <h2 className="fill">More from Insights.</h2>
+                </div>
+                <Link className="btn btn-line" data-rv href="/insights/">
+                  All articles <Chip />
+                </Link>
+              </div>
+              <div className="ix-related-grid">
+                {otherPosts.map((other, i) => {
+                  const otherCover = COVERS[other.slug] ?? FALLBACK_COVER;
+                  return (
+                    <Link
+                      className="post"
+                      data-rv
+                      style={delay(i * 80)}
+                      href={`/insights/${other.slug}/`}
+                      key={other.slug}
+                    >
+                      <div className="cover">
+                        <Image
+                          src={otherCover.src}
+                          alt={otherCover.alt}
+                          width={1100}
+                          height={733}
+                          sizes="(max-width: 920px) 100vw, 500px"
+                          loading="lazy"
+                        />
+                        <span className="cat">{other.category}</span>
+                      </div>
+                      <div className="bd">
+                        <h3>{other.title}</h3>
+                        <p>{other.description}</p>
+                        <div className="foot">
+                          <span>
+                            <time dateTime={other.date}>{formatDate(other.date)}</time> ·{" "}
+                            {other.readTime.toUpperCase()}
+                          </span>
+                          <span className="arr">
+                            <ArrowUpRightIcon size={14} />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
-          )}
-        </div>
-      </article>
-    </>
+          </div>
+        </MotionSection>
+      )}
+
+      <ContactCta />
+    </div>
   );
 }

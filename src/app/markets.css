@@ -1,0 +1,485 @@
+/* Market pages (AU / BE en-fr-nl / SA en-ar) and legal pages, in the
+   approved homepage theme. Shared pieces live in inner.css; this file only
+   adds what these pages need: language pills, included checklists, city
+   coverage, the details-based FAQ, the Arabic notice and the legal layout.
+
+   Specificity note: inner.css sets `.nvx.inner section { padding: 104px 0 }`,
+   which beats `.nvx .in-hero` and `.nvx .cta-sec`. Heroes here render as
+   <header>, and the two section exceptions are restated below. */
+
+.nvx.inner section.cta-sec {
+  padding: 0 0 120px;
+}
+.nvx.inner section.legal-sec {
+  padding: 0;
+}
+
+/* ---------- market hero ---------- */
+.nvx .mkt-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.nvx .mkt-langs a,
+.nvx .mkt-langs span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: var(--muted-dark);
+  transition:
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.nvx .mkt-langs a:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.nvx .mkt-langs span[aria-current] {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+  font-weight: 600;
+}
+.nvx .mkt-hero .in-ctas {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 320px;
+}
+.nvx .mkt-hero .in-ctas .btn {
+  justify-content: space-between;
+}
+.nvx .mkt-hero .crumbs {
+  margin-bottom: 26px;
+}
+.nvx .mkt-hero .in-hero-media figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 56px 28px 20px;
+  background: linear-gradient(transparent, rgba(11, 13, 16, 0.78));
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+.nvx .mkt-hero .in-hero-media figcaption b {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ---------- included checklist ---------- */
+.nvx .mkt-included {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 72px;
+  border-top: 1px solid var(--line);
+}
+.nvx .mkt-included li {
+  padding: 24px 0 24px 40px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.nvx .mkt-included li::before {
+  top: 27px;
+}
+.nvx .in-dark .mkt-included {
+  border-top-color: var(--line-dark);
+}
+.nvx .in-dark .mkt-included li {
+  border-bottom-color: var(--line-dark);
+  color: #fff;
+}
+
+/* ---------- cities / service links ---------- */
+.nvx .mkt-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.nvx .mkt-cities li,
+.nvx .mkt-cities a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  padding: 13px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.nvx .mkt-cities li svg {
+  color: var(--red);
+  flex: none;
+}
+.nvx .mkt-cities li small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+}
+.nvx .mkt-cities a:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+.nvx .mkt-cities a svg {
+  color: var(--red);
+}
+.nvx .mkt-note {
+  margin-top: 34px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ---------- problem panel (Belgium EN) ---------- */
+.nvx .mkt-panel {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 28px;
+  padding: 64px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 64px;
+}
+.nvx .mkt-panel .glow {
+  position: absolute;
+  width: 640px;
+  height: 440px;
+  right: -180px;
+  top: -200px;
+  background: radial-gradient(closest-side, rgba(232, 51, 42, 0.3), transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.nvx .mkt-panel > * {
+  position: relative;
+  z-index: 1;
+}
+.nvx .mkt-panel h3 {
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.12;
+  max-width: 640px;
+}
+.nvx .mkt-panel p {
+  color: var(--muted-dark);
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 22px 0 36px;
+}
+
+/* ---------- bilingual split (Saudi EN) ---------- */
+.nvx .mkt-bi {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 80px;
+  align-items: start;
+}
+.nvx .mkt-bi .eyebrow {
+  margin-bottom: 22px;
+}
+.nvx .mkt-bi h2 {
+  margin-bottom: 24px;
+}
+.nvx .mkt-sample {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 40px 0 36px;
+  background: #fff;
+}
+.nvx .mkt-sample > div {
+  padding: 28px 32px;
+}
+.nvx .mkt-sample > div + div {
+  border-top: 1px solid var(--line);
+}
+.nvx .mkt-sample small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.nvx .mkt-sample [dir="rtl"] small {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.nvx .mkt-sample p {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+/* ---------- FAQ (native details, homepage look) ---------- */
+.nvx .mkt-faq {
+  border-top: 1px solid var(--line);
+}
+.nvx .mkt-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.nvx .mkt-faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 30px 4px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nvx .mkt-faq summary::-webkit-details-marker {
+  display: none;
+}
+.nvx .mkt-faq .plus {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 400;
+  transition: all 0.45s var(--ease);
+}
+.nvx .mkt-faq details[open] .plus {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  transform: rotate(45deg);
+}
+.nvx .mkt-faq details > p {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 760px;
+  padding: 0 4px 34px;
+  font-size: 16.5px;
+}
+
+/* ---------- CTA contact lines ---------- */
+.nvx .cta .mkt-contact {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-dark);
+  display: grid;
+  gap: 6px;
+  font-size: 15.5px;
+  color: var(--muted-dark);
+  max-width: 520px;
+}
+.nvx .cta .mkt-contact b {
+  color: #fff;
+  font-weight: 600;
+}
+.nvx .cta .mkt-contact a:hover {
+  color: #fff;
+}
+.nvx.inner[dir="rtl"] .cta-actions .btn {
+  padding: 6px 30px 6px 8px;
+}
+.nvx .cta-actions .btn {
+  gap: 18px;
+}
+
+/* ---------- Arabic translation notice ---------- */
+.nvx .mkt-notice {
+  border: 1px dashed rgba(232, 51, 42, 0.55);
+  background: rgba(232, 51, 42, 0.08);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  max-width: 820px;
+}
+.nvx .mkt-notice .t {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+.nvx .mkt-notice p {
+  color: var(--muted-dark);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.nvx .mkt-ar-contact {
+  display: grid;
+  gap: 10px;
+  font-size: 17px;
+}
+.nvx .mkt-ar-contact a {
+  color: var(--muted-dark);
+}
+.nvx .mkt-ar-contact a:hover {
+  color: #fff;
+}
+
+/* ---------- legal ---------- */
+.nvx .legal-hero .updated {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 30px;
+}
+.nvx .legal-hero .updated b {
+  color: var(--red);
+  font-weight: 600;
+}
+.nvx .legal-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 96px;
+  align-items: start;
+}
+.nvx .legal-toc {
+  position: sticky;
+  top: 140px;
+}
+.nvx .legal-toc .eyebrow {
+  margin-bottom: 24px;
+}
+.nvx .legal-toc ol {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.nvx .legal-toc a {
+  display: flex;
+  gap: 14px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.nvx .legal-toc a:hover {
+  color: var(--ink);
+}
+.nvx .legal-toc a i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--red);
+  padding-top: 3px;
+}
+.nvx .legal .prose {
+  max-width: 780px;
+}
+.nvx .legal .prose section + section {
+  margin-top: 8px;
+}
+.nvx .legal .prose section {
+  scroll-margin-top: 120px;
+}
+.nvx .legal .prose section > * + * {
+  margin-top: 18px;
+}
+.nvx .legal .prose section:first-child h2 {
+  margin-top: 0;
+}
+.nvx .legal .prose h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.nvx .legal-back {
+  border-top: 1px solid var(--line);
+  margin-top: 72px;
+  padding-top: 32px;
+}
+.nvx .legal-back a {
+  font-weight: 600;
+  font-size: 16px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.nvx .legal-back a:hover {
+  color: var(--red-deep);
+}
+
+@media (max-width: 1080px) {
+  .nvx .mkt-bi {
+    gap: 56px;
+  }
+  .nvx .legal-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+@media (max-width: 860px) {
+  .nvx .mkt-included,
+  .nvx .mkt-bi,
+  .nvx .legal-grid {
+    grid-template-columns: 1fr;
+  }
+  .nvx .legal-toc {
+    position: static;
+  }
+  .nvx .mkt-panel {
+    padding: 40px 28px;
+  }
+  .nvx .mkt-hero .in-ctas {
+    min-width: 0;
+    width: 100%;
+  }
+  .nvx.inner section.cta-sec {
+    padding: 0 0 72px;
+  }
+}
+.nvx .legal .prose section div > div + div {
+  margin-top: 8px;
+}
+.nvx .legal .prose h3 {
+  font-size: 20px;
+  margin-top: 28px;
+}
+
+/* styles.css `.sec-head p` outranks `.eyebrow` on font-size; keep the
+   eyebrow small on these pages. */
+.nvx.inner .sec-head .eyebrow {
+  font-size: 12px;
+  padding-bottom: 0;
+  max-width: none;
+}
+@media (max-width: 860px) {
+  .nvx.inner .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+}
+
+/* Belgium/Saudi put two white sections back to back (coverage, then FAQ),
+   which stacked 104 + 104px of dead white. The FAQ sections that follow a
+   mist section keep their top padding. */
+.nvx.inner > section:not(.in-mist):not(.cta-sec) + section:has(.mkt-faq) {
+  padding-top: 0;
+}
+/* The Arabic CTA's phone/email are dir=ltr links, so the grid parked them
+   at the column's left edge, away from the right-aligned heading. */
+.nvx .mkt-ar-contact {
+  justify-items: start;
+}

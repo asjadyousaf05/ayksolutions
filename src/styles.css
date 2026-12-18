@@ -6629,6 +6629,13 @@ html.dark {
   font-size: 15.5px;
   line-height: 1.75;
 }
+/* The rule above outranks .foot-h, so "Talk to us" rendered larger and
+   paler than the Services/Company headings beside it. */
+.nvx .foot-contact .foot-h {
+  color: #6e7887;
+  font-size: 11px;
+  line-height: 1.6;
+}
 .nvx .foot-contact a {
   color: #fff;
   font-weight: 500;
@@ -6666,15 +6673,22 @@ html.dark {
   letter-spacing: -0.055em;
   line-height: 0.82;
   text-align: center;
+  /* Asjad asked for the giant wordmark in red (2026-12-18). A gradient that
+     deepens toward the cropped baseline keeps it bold without going garish
+     against the black footer. The crop is shallower than the old outline's
+     16%, because solid red at that crop turned the white dot into a stub. */
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
-  transform: translateY(16%);
+  background: linear-gradient(180deg, #f2483c 0%, var(--red) 38%, #7d100a 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translateY(6%);
   user-select: none;
   pointer-events: none;
 }
 .nvx .giant i {
   font-style: normal;
-  -webkit-text-stroke: 1px rgba(232, 51, 42, 0.55);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 /* ---------- reveals ---------- */
 .nvx .rv {

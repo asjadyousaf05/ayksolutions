@@ -50,9 +50,9 @@ import type { ComponentType } from "react";
  * Service hero visuals — one code-built device per service, in the
  * same spirit as the homepage phone in HeroDeviceVisual.
  *
- * Each device floats gently on the light hero background with one
- * faint red glow behind it, and a real interface lives inside it,
- * playing a short, calm story on a 12–16s loop:
+ * Each device floats gently with one faint red glow behind it, and a
+ * real interface lives inside it, playing a short, calm story on a
+ * 12–16s loop:
  *
  * - custom-websites: a laptop whose site scrolls hero → services →
  *   enquiry form, fills the form in, sends it, scrolls home.
@@ -76,7 +76,51 @@ import type { ComponentType } from "react";
  * names, SKUs and quantities, with no invented revenue, ratings,
  * clients or prices. The whole canvas is aria-hidden; the aside
  * carries the description instead.
+ *
+ * On the restyled detail pages the device sits in a glass panel on the
+ * dark hero (src/app/services/services.css). That file also restates the
+ * devices' margin/padding under .nvx, because the .svc- block in
+ * styles.css lives in @layer utilities and the unlayered .nvx reset
+ * would otherwise strip the spacing out of every screen.
  */
+
+/**
+ * The professional photo for each service, shared by the listing rows and
+ * the detail-page intro so the two can't drift apart. Same pictures,
+ * alt text and captions as the homepage accordion.
+ */
+export const servicePhotos: Record<string, { src: string; alt: string; caption: string }> = {
+  "custom-websites": {
+    src: "/home/svc-websites.jpg",
+    alt: "A designer reviewing a business website on a large monitor and phone",
+    caption: "Custom websites · Enquiry-first",
+  },
+  "web-apps": {
+    src: "/home/svc-webapps.jpg",
+    alt: "A team using a business dashboard on laptops",
+    caption: "Web applications · Portals & dashboards",
+  },
+  wordpress: {
+    src: "/home/svc-wordpress.jpg",
+    alt: "An editor publishing a blog article",
+    caption: "WordPress · Yours to edit",
+  },
+  "shopify-ecommerce": {
+    src: "/home/svc-ecommerce.jpg",
+    alt: "A premium online store packing an order",
+    caption: "Shopify & e-commerce · Selling online",
+  },
+  "custom-software": {
+    src: "/home/svc-software.jpg",
+    alt: "An operations team reviewing workflow software on a large display",
+    caption: "Custom software · Built around you",
+  },
+  inventory: {
+    src: "/home/svc-inventory.jpg",
+    alt: "A worker scanning stock in a modern warehouse",
+    caption: "Inventory & POS · Stock that agrees",
+  },
+};
 
 function CustomWebsitesVisual() {
   return (
