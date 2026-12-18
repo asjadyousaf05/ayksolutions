@@ -9,27 +9,21 @@ import { currencies, type CurrencyCode, formatPrice } from "@/components/section
 
 const teaserPackages = [
   {
-    title: "Starter Website",
-    priceUSD: 199,
-    desc: "Up to 5 custom pages, responsive design, WhatsApp & enquiry forms.",
-    tag: "Small Business",
-  },
-  {
     title: "Business Growth",
-    priceUSD: 399,
+    priceUSD: 699,
     desc: "10 custom pages, lead-generation sections, CMS & speed optimization.",
     popular: true,
     tag: "Most Popular",
   },
   {
     title: "Ecommerce Store",
-    priceUSD: 499,
+    priceUSD: 899,
     desc: "Shopify or custom storefront, product catalog, cart & checkout setup.",
     tag: "Online Stores",
   },
   {
     title: "AI Lead Automation",
-    priceUSD: 299,
+    priceUSD: 499,
     desc: "Website AI assistant, FAQ automation & lead collection workflows.",
     tag: "Lead Systems",
   },
@@ -115,7 +109,7 @@ export function PricingTeaser() {
         </Reveal>
 
         {/* MOBILE VIEW ONLY: Teaser Package Cards Slider */}
-        <div className="mt-10 block sm:hidden">
+        <div className="mt-10 block lg:hidden">
           {/* Mobile Swipe Hint Badge & Slide Counter */}
           <div className="mb-3.5 flex items-center justify-between px-1">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-primary">
@@ -229,8 +223,8 @@ export function PricingTeaser() {
           </div>
         </div>
 
-        {/* DESKTOP VIEW ONLY: 4 Compact Teaser Package Cards Grid */}
-        <div className="mt-12 hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* DESKTOP VIEW ONLY: 3 Compact Teaser Package Cards Grid */}
+        <div className="mt-12 hidden lg:grid lg:grid-cols-3 gap-6">
           {teaserPackages.map((pkg, idx) => (
             <Reveal key={pkg.title} delay={idx * 0.06}>
               <Link

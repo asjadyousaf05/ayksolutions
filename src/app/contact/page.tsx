@@ -340,10 +340,10 @@ function ContactPageContent() {
                     label="Estimated budget"
                     name="budget"
                     options={[
-                      "Under $500",
                       "$500–$1,000",
-                      "$1,000–$3,000",
-                      "$3,000+",
+                      "$1,000–$2,500",
+                      "$2,500–$5,000",
+                      "$5,000+",
                       "Not sure yet",
                     ]}
                   />

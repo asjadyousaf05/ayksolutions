@@ -4,7 +4,7 @@
  * Pricing page body, rethemed to the approved homepage look.
  *
  * The currency table, formatPrice, every package amount and feature list
- * below are the original data. Project packages are presented as
+ * below are the approved public prices. Project packages are presented as
  * starting-from prices because the final scope can vary; standard monthly
  * care stays exact. The old mobile swipe slider is gone in favour of one
  * responsive grid — same cards at every width, no second copy of the markup
@@ -80,32 +80,11 @@ interface PricingPlan {
 
 const mainPlans: PricingPlan[] = [
   {
-    id: "starter",
-    title: "Starter Website",
-    subtitle:
-      "For individuals, startups and small businesses that need a professional online presence.",
-    priceUSD: 199,
-    features: [
-      "Up to 5 professional pages",
-      "Responsive mobile design",
-      "Contact and enquiry forms",
-      "WhatsApp integration",
-      "Social media links",
-      "Basic on-page SEO",
-      "Google Maps integration",
-      "Basic performance optimization",
-      "Domain and hosting connection",
-      "14 days post-launch support",
-    ],
-    buttonText: "Start Your Website",
-    footerText: "Best for portfolios, local businesses and service providers.",
-  },
-  {
     id: "business",
     title: "Business Growth",
     subtitle:
-      "For growing businesses that need a stronger website, better lead generation and custom functionality.",
-    priceUSD: 399,
+      "For small and growing businesses that need a stronger website, better lead generation and custom functionality.",
+    priceUSD: 699,
     popular: true,
     trustTag: "Most selected by growing businesses",
     features: [
@@ -130,7 +109,7 @@ const mainPlans: PricingPlan[] = [
     title: "Ecommerce Store",
     subtitle:
       "For brands that want to sell products through a modern and professional online store.",
-    priceUSD: 499,
+    priceUSD: 899,
     features: [
       "Shopify or custom ecommerce setup",
       "Professional homepage design",
@@ -153,7 +132,7 @@ const mainPlans: PricingPlan[] = [
     title: "AI Lead Automation",
     subtitle:
       "For businesses that want to automate enquiries, customer questions and lead collection.",
-    priceUSD: 299,
+    priceUSD: 499,
     features: [
       "Website AI assistant",
       "Business FAQ setup",
@@ -174,7 +153,7 @@ const mainPlans: PricingPlan[] = [
 const carePlans = [
   {
     title: "Website Care",
-    priceUSD: 39,
+    priceUSD: 59,
     features: [
       "Regular backups",
       "Security checks",
@@ -186,7 +165,7 @@ const carePlans = [
   },
   {
     title: "Ecommerce Care",
-    priceUSD: 79,
+    priceUSD: 99,
     features: [
       "Product updates",
       "Banner and collection changes",
