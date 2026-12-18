@@ -380,7 +380,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         q: "What ongoing costs should I expect with Shopify?",
-        a: "Shopify charges its own subscription and payment processing fees, and some apps carry monthly costs. We keep the app list short on purpose, tell you what each one is for before launch, and our own build price and optional Ecommerce Care plan are listed plainly on the pricing page.",
+        a: "Shopify charges its own subscription and payment processing fees, and some apps carry monthly costs. We keep the app list short on purpose, tell you what each one is for before launch, and our own starting-from build price and optional Ecommerce Care plan are listed plainly on the pricing page, with your exact total confirmed in writing before work starts.",
       },
       {
         q: "Can the store connect to my physical stock?",

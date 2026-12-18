@@ -3,12 +3,12 @@
 /**
  * Pricing page body, rethemed to the approved homepage look.
  *
- * Only the presentation changed. The currency table, formatPrice, every
- * package, price, feature list and FAQ below are the original data, kept
- * verbatim, so the numbers a visitor sees in USD, SAR, EUR or GBP are
- * exactly the numbers they saw before. The old mobile swipe slider is gone
- * in favour of one responsive grid — same cards at every width, no second
- * copy of the markup to drift out of step.
+ * The currency table, formatPrice, every package amount and feature list
+ * below are the original data. Project packages are presented as
+ * starting-from prices because the final scope can vary; standard monthly
+ * care stays exact. The old mobile swipe slider is gone in favour of one
+ * responsive grid — same cards at every width, no second copy of the markup
+ * to drift out of step.
  */
 
 import { useState, type CSSProperties } from "react";
@@ -278,7 +278,7 @@ const guaranteeCards = [
 const faqs = [
   {
     q: "Can I request custom features?",
-    a: "Yes. Every package can be customized depending on your business requirements.",
+    a: "Yes. The starting-from price covers the scope listed in each package. If you need extra pages, features or languages, we include them in your written quote before work starts, so there are no surprises later.",
   },
   {
     q: "Are domain and hosting charges included?",
@@ -297,8 +297,8 @@ const faqs = [
     a: "Yes. We can improve its design, mobile responsiveness, performance, structure and conversion flow.",
   },
   {
-    q: "Can you build a custom platform or SaaS product?",
-    a: "Yes. Custom applications, dashboards, ecommerce systems, marketplaces and AI products are quoted separately.",
+    q: "Can you build a custom platform, POS or SaaS product?",
+    a: "Yes. Custom software, POS and inventory systems, dashboards, marketplaces and AI products do not carry a package price because the scope varies too much. We quote them after a free scoping call, in writing, before any work starts.",
   },
 ];
 
@@ -327,8 +327,9 @@ export function PricingSection() {
           <div className="rule" />
           <div className="row">
             <p>
-              Transparent, fixed-scope packages. <b>Choose your currency below</b> — the scope, the
-              deliverables and the payment milestones stay exactly the same.
+              Honest starting-from packages for clearly listed scopes.{" "}
+              <b>Choose your currency below</b> — the deliverables and payment milestones stay
+              exactly the same.
             </p>
             <div className="pr-currency">
               <div className="pr-pills" role="group" aria-label="Currency">
@@ -403,6 +404,13 @@ export function PricingSection() {
             ))}
           </div>
 
+          <p className="pr-quote-note" data-rv>
+            <b>How the final quote works:</b> each project price starts from the amount shown and
+            depends on the pages, features and languages you actually need. We confirm the exact
+            total in writing before work starts. Custom software and POS systems carry no package
+            price — we quote those after a free scoping call.
+          </p>
+
           <div className="pr-badges" data-rv>
             {trustBadges.map((badge) => (
               <span key={badge}>{badge}</span>
@@ -437,11 +445,13 @@ export function PricingSection() {
               <p className="eyebrow">Enterprise &amp; custom</p>
               <h3>Need something more advanced?</h3>
               <p>
-                Planning a SaaS platform, marketplace, restaurant system, custom dashboard, mobile
-                application or AI-powered business product? We can prepare a tailored solution based
-                on your requirements.
+                Planning a SaaS platform, marketplace, POS or inventory system, custom dashboard,
+                mobile application or AI-powered business product? We do not put a package price on
+                work like this, because the scope decides the number.
               </p>
-              <p className="note">✓ Detailed quotation provided before development</p>
+              <p className="note">
+                ✓ Free scoping call first, then a detailed written quotation before development
+              </p>
               <div className="actions">
                 <Link href="/contact?plan=Custom%20Solution" className="btn btn-red">
                   Request a custom quote <Chip />
@@ -460,7 +470,7 @@ export function PricingSection() {
           <div className="sec-head">
             <div>
               <p className="eyebrow" data-rv>
-                Why the price holds
+                Why the quoted price holds
               </p>
               <h2 className="fill">No confusing process. No unexpected charges.</h2>
             </div>

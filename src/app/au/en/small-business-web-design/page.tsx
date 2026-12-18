@@ -69,7 +69,7 @@ const australianIndustries = [
 const faqs = [
   {
     q: "How much does a small business website cost in Australia?",
-    a: "Our pricing is transparent and based on project scope — the number of pages, features and integrations required. After a free introductory conversation, we provide a clear written proposal. Contact us for a tailored recommendation.",
+    a: "Our website packages start from the prices listed on our pricing page. The final total depends on the pages, features, languages and integrations you need, and we confirm it in a clear written proposal before work starts.",
   },
   {
     q: "Do you work with Australian businesses remotely?",

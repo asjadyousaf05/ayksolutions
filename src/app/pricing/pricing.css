@@ -182,11 +182,27 @@
   font-weight: 600;
 }
 
+.nvx .pr-quote-note {
+  max-width: 920px;
+  margin-top: 34px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.nvx .pr-quote-note b {
+  color: var(--ink);
+}
+
 .nvx .pr-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 40px;
+  margin-top: 24px;
 }
 .nvx .pr-badges span {
   font-size: 14px;

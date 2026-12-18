@@ -61,7 +61,7 @@ const steden = [
 const faqs = [
   {
     q: "Hoeveel kost een website laten maken in België?",
-    a: "De prijs hangt af van de omvang van het project, het aantal pagina's en de gewenste functies. Na een gratis kennismakingsgesprek ontvangt u een duidelijk voorstel zonder verborgen kosten.",
+    a: "Onze websitepakketten starten vanaf de prijzen op onze prijzenpagina. Het eindtotaal hangt af van de pagina's, functies, talen en integraties die u nodig hebt, en we bevestigen het schriftelijk voordat het werk begint, zonder verborgen kosten.",
   },
   {
     q: "Hoe snel kan mijn website online zijn?",

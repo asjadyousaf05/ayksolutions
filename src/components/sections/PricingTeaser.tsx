@@ -77,10 +77,11 @@ export function PricingTeaser() {
               TRANSPARENT & ACCESSIBLE PRICING
             </div>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl text-foreground">
-              Clear, fixed-scope pricing.
+              Clear starting-from pricing.
             </h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              No hidden fees. Every project starts with a clear scope and post-launch support.
+              Each package starts from the price shown. We confirm your exact total in writing
+              before work starts, with no hidden fees.
             </p>
 
             {/* Interactive Currency Switcher Bar */}

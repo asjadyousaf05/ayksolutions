@@ -60,7 +60,7 @@ const villes = [
 const faqs = [
   {
     q: "Combien coûte la création d'un site web pour une petite entreprise en Belgique ?",
-    a: "Le tarif dépend de la portée du projet, du nombre de pages et des fonctionnalités souhaitées. Après un entretien de découverte gratuit, nous vous remettons une proposition claire et détaillée, sans frais cachés.",
+    a: "Nos formules de site web commencent aux tarifs indiqués sur notre page de tarifs. Le total final dépend des pages, des fonctionnalités, des langues et des intégrations dont vous avez besoin, et nous le confirmons par écrit avant le début des travaux, sans frais cachés.",
   },
   {
     q: "En combien de temps peut-on lancer mon site web en Belgique ?",
