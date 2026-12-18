@@ -96,29 +96,34 @@ export function Footer() {
             <p className="foot-h">Talk to us</p>
             <p>
               <a href={`mailto:${businessIdentity.email}`}>{businessIdentity.email}</a>
-              <br />
-              <a
-                href={whatsappLink(
-                  businessIdentity.whatsapp.pakistan.digits,
-                  "Hi Novalix, I'd like to discuss a project.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp Pakistan · {businessIdentity.whatsapp.pakistan.phone}
-              </a>
-              <br />
-              <a
-                href={whatsappLink(
-                  businessIdentity.whatsapp.belgium.digits,
-                  "Hi Novalix, I'd like to discuss a project.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp Belgium · {businessIdentity.whatsapp.belgium.phone}
-              </a>
-              <br />
+            </p>
+            {/* Label above number, never beside it: on one line the column
+                was too narrow and both numbers broke mid-number. */}
+            <a
+              className="foot-wa"
+              href={whatsappLink(
+                businessIdentity.whatsapp.pakistan.digits,
+                "Hi Novalix, I'd like to discuss a project.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <small>WhatsApp · Pakistan</small>
+              <span>{businessIdentity.whatsapp.pakistan.phone}</span>
+            </a>
+            <a
+              className="foot-wa"
+              href={whatsappLink(
+                businessIdentity.whatsapp.belgium.digits,
+                "Hi Novalix, I'd like to discuss a project.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <small>WhatsApp · Belgium</small>
+              <span>{businessIdentity.whatsapp.belgium.phone}</span>
+            </a>
+            <p className="foot-addr">
               {businessIdentity.addressLabel}
               <br />
               {businessIdentity.streetAddress}, {businessIdentity.postalCode}{" "}

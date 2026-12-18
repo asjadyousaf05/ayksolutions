@@ -30,9 +30,17 @@ export function useLowerMotion(ref: RefObject<HTMLElement | null>): void {
 
     /* ---- reveals, once ---- */
     if (!reduced && "IntersectionObserver" in window) {
-      const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-rv]"));
+      // Anything already on screen stays exactly as painted, same rule as
+      // Reveal in motion.tsx. This effect runs after hydration, so hiding
+      // hero text here meant visitors watched it vanish, then fade back in
+      // over most of a second (seen live on Projects and Insights).
+      const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-rv]")).filter(
+        (el) =>
+          !el.classList.contains("rv") &&
+          !el.classList.contains("rv-scale") &&
+          el.getBoundingClientRect().top >= window.innerHeight * 0.94,
+      );
       for (const el of targets) {
-        if (el.classList.contains("rv") || el.classList.contains("rv-scale")) continue;
         // Hide without animating: the transition on .rv would otherwise
         // fade already-painted content out before the observer fires.
         el.style.transition = "none";

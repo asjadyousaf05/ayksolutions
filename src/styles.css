@@ -6640,6 +6640,31 @@ html.dark {
   color: #fff;
   font-weight: 500;
 }
+/* One WhatsApp line per country: quiet label, then the number on its own
+   line so it can never break mid-number, whatever the column width. */
+.nvx .foot-wa {
+  display: block;
+  margin-top: 16px;
+}
+.nvx .foot-wa small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #9aa4b2;
+}
+.nvx .foot-wa span {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.nvx .foot-wa:hover span {
+  color: var(--red);
+}
+.nvx .foot-contact .foot-addr {
+  margin-top: 18px;
+}
 .nvx .foot-markets {
   display: flex;
   gap: 8px;
@@ -6675,13 +6700,14 @@ html.dark {
   text-align: center;
   /* Asjad asked for the giant wordmark in red (2026-12-18). A gradient that
      deepens toward the cropped baseline keeps it bold without going garish
-     against the black footer. The crop is shallower than the old outline's
-     16%, because solid red at that crop turned the white dot into a stub. */
+     against the black footer. With line-height 0.82 the baseline falls just below
+     the box, so a -7% lift lands it on the footer's edge; the old 6% push
+     clipped the bottom off the white dot so it read as a stub, not a dot. */
   color: transparent;
   background: linear-gradient(180deg, #f2483c 0%, var(--red) 38%, #7d100a 96%);
   -webkit-background-clip: text;
   background-clip: text;
-  transform: translateY(6%);
+  transform: translateY(-7%);
   user-select: none;
   pointer-events: none;
 }
