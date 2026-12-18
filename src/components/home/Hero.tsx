@@ -32,7 +32,13 @@ interface NetworkInformationLike {
   saveData?: boolean;
 }
 
-const RECENT_WORK = ["Tamkeen Zone", "Dine3D", "Royal Essence", "EBN AL ARAB"] as const;
+const RECENT_WORK = [
+  "Tamkeen Zone",
+  "Dine3D",
+  "Tool Mixo",
+  "Royal Essence",
+  "EBN AL ARAB",
+] as const;
 
 /** Name plus the preview's typographic treatment for it (`light` / `mono`). */
 const TECHNOLOGIES: { name: string; className?: string }[] = [

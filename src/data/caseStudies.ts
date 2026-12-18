@@ -74,6 +74,40 @@ export const projectsData: Project[] = [
     featured: true,
   },
   {
+    slug: "toolmixo",
+    title: "Tool Mixo",
+    category: "Our own product · Online tools platform",
+    filterCategories: ["SaaS Products", "Web Platforms"],
+    shortDescription:
+      "Our own free tools platform: 109 PDF, image and everyday tools in eight languages, with no account needed.",
+    longDescription:
+      "Tool Mixo is a product we build and run ourselves, so it shows how we work when the site is ours to grow. It offers 109 free tools — background removal, image compression, PDF merging and splitting, QR codes, converters, calculators and more — in eight languages, with no signup. Behind that simple promise sits real scale: the sitemap carries over a thousand URLs, every tool has its own page in every language with proper hreflang, and a guides section answers the searches people actually make. Heavy jobs like background removal run through optimised server processing, while lighter tools work in the browser, because a tools site only earns a second visit if the first job finishes fast.",
+    challenge:
+      "A tools platform lives or dies on search and speed. People arrive from Google with one job, often on a phone, and they leave the moment a page is slow, confusing or in the wrong language.",
+    approach:
+      "We built one Next.js system where every tool is a fast, focused page with clear instructions, then multiplied it properly: eight languages with localised routes and hreflang, a sitemap of over a thousand URLs, and guides that target real questions instead of keywords nobody searches.",
+    whatWeDelivered:
+      "A live platform of 109 tools in eight languages — image processing with background removal, PDF tools, converters and calculators — plus the multilingual SEO structure and guides system that keep new pages discoverable.",
+    valueStatement:
+      "It's the same discipline we sell to clients, running on our own product: fast pages, a page for every job, and content that gives Google a reason to send people.",
+    thumbnail: "/home/toolmixo.jpg",
+    coverGradient: "from-sky-950 via-[#07304f] to-teal-950",
+    features: [
+      "109 free tools, no account needed",
+      "Eight languages with localised routes",
+      "Background removal and image processing",
+      "PDF merge, split and JPG to PDF",
+      "Over 1,000 URLs in the sitemap",
+      "Guides written around real searches",
+      "Browser and server processing, chosen per tool",
+    ],
+    tags: ["Next.js", "Multilingual SEO", "Image processing", "PDF tools"],
+    liveUrl: "https://toolmixo.online",
+    status: "Live",
+    altText: "Tool Mixo free online tools platform with 109 tools in eight languages",
+    featured: true,
+  },
+  {
     slug: "tamkeen-zone",
     title: "Tamkeen Zone",
     category: "Corporate Website · Business Services · Saudi Arabia",

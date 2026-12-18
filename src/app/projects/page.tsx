@@ -1,15 +1,15 @@
 /**
  * Projects listing, in the approved homepage theme.
  *
- * Four projects carry the page — Tamkeen Zone, Dine3D, Royal Essence and
- * EBN AL ARAB, the same selection the homepage shows — in the homepage's
+ * Five projects carry the page — Tamkeen Zone, Dine3D, Tool Mixo, Royal
+ * Essence and EBN AL ARAB, the same selection the homepage shows — in the homepage's
  * glass cards, resized for a static two-column grid and filled with the
  * real screenshots from src/data/caseStudies.ts instead of the homepage's
  * code-built screens. The rest of the archive follows in quieter cards, so
  * no case-study route loses its only internal link.
  *
  * The old client-side filter bar and details modal are gone on purpose:
- * with nine projects the filters hid more than they helped, and every
+ * with ten projects the filters hid more than they helped, and every
  * project already has a real /projects/<slug>/ page that search engines
  * and visitors can actually land on. The page is a server component now;
  * only the reveal wrapper ships JavaScript.
@@ -26,7 +26,7 @@ const delay = (ms: number): CSSProperties | undefined =>
   ms ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined;
 
 /**
- * Presentation for the four featured cards, keyed to real data by slug.
+ * Presentation for the five featured cards, keyed to real data by slug.
  * Colours and outcome lines follow the approved homepage cards; the facts
  * (title, screenshot, live URL, status) always come from caseStudies.ts.
  * No metrics appear here, because we don't invent them.
@@ -64,6 +64,17 @@ const FEATURED: FeaturedPresentation[] = [
     glow: "rgba(232,51,42,.50)",
     accent: "#FF8A82",
     visual: "linear-gradient(155deg,#5A211B,#1A0A08 74%)",
+  },
+  {
+    slug: "toolmixo",
+    pill: "Our own product",
+    category: "Tools platform · Eight languages",
+    outcome:
+      "109 free PDF and image tools in eight languages — proof we can build fast pages at a thousand-URL scale.",
+    tags: ["Next.js", "Multilingual SEO", "Image processing", "PDF tools"],
+    glow: "rgba(11,138,110,.48)",
+    accent: "#6FD3BE",
+    visual: "linear-gradient(155deg,#0B5C7A,#06202E 74%)",
   },
   {
     slug: "royal-essence",
@@ -211,8 +222,8 @@ export default function ProjectsPage() {
           <div className="rule" aria-hidden="true" />
           <div className="row">
             <p data-rv>
-              Explore Dine3D, our own restaurant platform, and the websites and stores we&apos;ve
-              built for clients in Saudi Arabia and Pakistan.{" "}
+              Explore Dine3D and Tool Mixo, the products we run ourselves, and the websites and
+              stores we&apos;ve built for clients in Saudi Arabia and Pakistan.{" "}
               <b>No stock screenshots and no invented numbers</b> — where a site is live, its case
               study links straight to it.
             </p>
@@ -238,9 +249,8 @@ export default function ProjectsPage() {
               <h2 className="fill">The work we&apos;d show you first.</h2>
             </div>
             <p data-rv>
-              A Saudi corporate platform, a restaurant operating system we run ourselves, a luxury
-              storefront and an industrial quotation site. Different markets, same job: turn
-              visitors into enquiries.
+              A Saudi corporate platform, two products we run ourselves, a luxury storefront and an
+              industrial quotation site. Different markets, same job: turn visitors into enquiries.
             </p>
           </div>
           <div className="pj-grid">
