@@ -121,7 +121,7 @@ export default function Hero() {
       <div className="hero-media" aria-hidden="true">
         {/*
           A <picture> rather than next/image, deliberately. The mobile poster
-          is a different crop (720×720 against 1280×720), and a media query
+          is a different crop (540×720 following the team, against 1280×720), and a media query
           lets the browser pick one before it requests anything — the preview
           swapped `src` in JS, which downloads the desktop poster first.
           next/image can't switch source by viewport, and it would also run a
