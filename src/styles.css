@@ -8333,3 +8333,31 @@ html.dark {
   overflow-x: auto;
   touch-action: pan-x pan-y;
 }
+/* Mobile hero video: the section runs well past one screen (headline, proof
+   strip and marquee), and media covering all of it zoomed the clip until
+   only dark glass was left. Keep the video to the first screen, where the
+   subject-following crop (developer, then the team on the right) can
+   actually be seen, and let the shade hand over to the page background. */
+@media (max-width: 920px) {
+  .nvx .hero-media {
+    height: 88svh;
+    bottom: auto;
+  }
+  .nvx .hero-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 9, 12, 0.58) 0%,
+        rgba(7, 9, 12, 0.14) 24%,
+        rgba(7, 9, 12, 0.12) 46%,
+        rgba(7, 9, 12, 0.82) 80%,
+        #07090c 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(7, 9, 12, 0.38) 0%,
+        rgba(7, 9, 12, 0.12) 55%,
+        rgba(7, 9, 12, 0.05) 100%
+      );
+  }
+}
