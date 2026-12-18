@@ -61,7 +61,7 @@ const belCities = [
 const faqs = [
   {
     q: "How much does a small business website cost in Belgium?",
-    a: "Pricing depends on the scope, number of pages, required features and integrations. After a free discovery conversation, we provide a clear written proposal with no hidden costs. Contact us to receive a tailored recommendation.",
+    a: "Our website packages start from the prices listed on our pricing page. The final total depends on the pages, features, languages and integrations you need, and we confirm it in a clear written proposal before work starts, with no hidden costs.",
   },
   {
     q: "How quickly can you build a website for my Belgian business?",

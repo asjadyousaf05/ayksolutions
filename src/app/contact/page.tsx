@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What does it cost?",
-    a: "Every project is estimated around scope, integrations, content, timeline, and launch needs. After discovery, we share a clear proposal.",
+    a: "Website, store and automation packages start from the prices listed on our pricing page. The final total depends on the pages, features and languages you need, and we confirm it in writing before work starts. Custom software and POS systems are quoted after a free scoping call.",
   },
   {
     q: "Can you improve an existing website or app?",
@@ -339,7 +339,13 @@ function ContactPageContent() {
                   <SelectField
                     label="Estimated budget"
                     name="budget"
-                    options={["Not sure yet", "$3k - $8k", "$8k - $20k", "$20k - $50k", "$50k+"]}
+                    options={[
+                      "Under $500",
+                      "$500–$1,000",
+                      "$1,000–$3,000",
+                      "$3,000+",
+                      "Not sure yet",
+                    ]}
                   />
                   <Field label="Timeline" name="timeline" placeholder="Launch in 8 weeks" />
                 </div>

@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: "How much does a business website cost in Saudi Arabia?",
-    a: "Pricing depends on the number of pages, required features, language versions and integrations. After a free discovery conversation, we provide a clear written proposal with no hidden charges.",
+    a: "Our website packages start from the prices listed on our pricing page. The final total depends on the pages, features, language versions and integrations you need, and we confirm it in a clear written proposal before work starts, with no hidden charges.",
   },
   {
     q: "How quickly can you deliver a website for a Saudi business?",
