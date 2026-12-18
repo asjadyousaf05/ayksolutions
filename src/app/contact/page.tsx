@@ -168,7 +168,7 @@ function ContactPageContent() {
     <>
       <section className="professional-shell">
         <div className="absolute inset-0 brand-grid animate-grid-drift opacity-45 [mask-image:linear-gradient(180deg,black,transparent_82%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-14 md:py-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.55fr)] lg:items-end">
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:grid-cols-[minmax(0,0.95fr)_minmax(300px,0.55fr)] lg:items-end">
           <Reveal>
             <p className="section-kicker">Contact</p>
             <h1 className="mt-4 max-w-4xl text-3xl font-display font-semibold leading-tight md:text-5xl">

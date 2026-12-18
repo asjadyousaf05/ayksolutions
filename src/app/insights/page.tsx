@@ -22,14 +22,6 @@ export const metadata: Metadata = {
 
 const upcomingArticles = [
   {
-    category: "Website Design",
-    title: "How Much Does a Small Business Website Cost in Belgium?",
-    description:
-      "A clear breakdown of what affects website pricing in Belgium — from a simple landing page to a full ecommerce store — with what to look out for.",
-    readTime: "7 min read",
-    comingSoon: true,
-  },
-  {
     category: "E-commerce",
     title: "Shopify vs. Custom Ecommerce: What's Right for Your Business?",
     description:

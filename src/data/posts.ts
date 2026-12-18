@@ -34,6 +34,56 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-much-does-a-small-business-website-cost-in-belgium",
+    title: "How Much Does a Small Business Website Cost in Belgium?",
+    description:
+      "What actually affects the price of a small business website in Belgium — pages, languages, ecommerce, content and ongoing care — and how to compare quotes fairly.",
+    category: "Website Design",
+    date: "2026-12-18",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "Ask three web designers in Belgium what a small business website costs and you may get three very different answers — and all three could be honest. That is because “a website” is not one product. A five-page site that brings in phone calls for a local tradesperson is a different job from a bilingual online shop that takes payments and manages stock. The useful question is not “what does a website cost?” but “what am I actually paying for, and will it bring my business more customers than it costs me?” This guide explains what drives the price, so you can compare quotes fairly and spend your budget where it earns enquiries.",
+      },
+      { type: "heading", text: "The biggest cost driver: what the website has to do" },
+      {
+        type: "paragraph",
+        text: "A brochure website — home, services, about, contact — is the simplest build, and for many local businesses it is exactly right: it tells visitors what you do, where you work, and how to reach you. The price rises as the website takes on more jobs. Online booking, customer accounts, a web shop with payments and delivery options, or tools that connect to your invoicing or stock system all add design, development and testing time. None of that is wasted money if it saves you hours every week or opens a new stream of orders — but it is wasted if you pay for features your customers never use. Start from the outcome you want: more calls, more bookings, online sales, or less manual admin. Then pay for the features that deliver that outcome, and no more. Our [custom websites service](/services/custom-websites/) is scoped the same way, around what the site must do for your business.",
+      },
+      { type: "heading", text: "Pages, languages and content" },
+      {
+        type: "paragraph",
+        text: "Belgium adds a cost factor many countries do not have: language. A business serving both Flanders and Wallonia may need Dutch and French versions, and some add English as well. Each language is not just translation — menus, forms, page titles and search descriptions all need to work properly in that language, and the layout must handle longer words gracefully. Content matters too. If you can supply your text and photos ready to use, the build is faster and cheaper. If the designer must write your pages, source photography and structure everything from scratch, that is real work and it is fair that it appears in the quote. Either way, agree upfront who provides what, because “we will sort the text later” is where many projects stall.",
+      },
+      {
+        type: "list",
+        items: [
+          "List the pages you truly need, and the one action each page should lead to — a call, a booking, an order.",
+          "Decide which languages your customers actually use; add more later only if enquiries justify it.",
+          "Agree who writes the text and supplies photos, and by when.",
+          "Ask what is included for being found on Google: page titles, descriptions, headings and local details.",
+          "Ask what happens after launch: hosting, updates, backups, small changes, and what each costs.",
+        ],
+      },
+      { type: "heading", text: "Template, WordPress or custom-built?" },
+      {
+        type: "paragraph",
+        text: "How the site is built affects both the starting price and the running costs. A template-based site is usually the cheapest to launch, but you adapt your business to the template, and heavy templates can be slow — and a slow site quietly loses the customers it was meant to win, as we covered in [five signs your website is costing you customers](/insights/five-signs-your-website-is-costing-you-customers/). WordPress sits in the middle: flexible and familiar, but it needs regular updates and care to stay secure and fast. A custom-built site costs more upfront because it is made for your business alone, but it can be leaner, faster and shaped exactly around how your customers buy. There is no single right answer; the right answer is the one whose total cost over a few years — build plus care — matches the value it brings back.",
+      },
+      { type: "heading", text: "The costs people forget to ask about" },
+      {
+        type: "paragraph",
+        text: "The build price is only part of the picture. Every website also needs a domain name, hosting, security updates, backups and occasional small changes as your services, prices or opening hours evolve. Some quotes bundle these in; others leave them out and the bill arrives later. Neither approach is dishonest, but you cannot compare two quotes until both cover the same things. Ask each designer the same questions: What exactly is included? What will I pay every month or year after launch? Who owns the domain and the website if we part ways? How quickly can small changes be made, and what do they cost? Clear answers are a good sign; vague ones are a warning, whatever the headline price.",
+      },
+      { type: "heading", text: "Judge the price by what it brings back" },
+      {
+        type: "paragraph",
+        text: "A website is not really a cost; it is a salesperson that works while you sleep. If a site brings you even a small number of extra enquiries each month — customers who found you on Google instead of a competitor — it can repay its price many times over, which is why being findable matters as much as being affordable. We explained the basics in [how to get your Belgian business found on Google](/insights/how-to-get-your-belgian-business-found-on-google/). The cheapest quote that brings no enquiries is expensive. A fair quote for a clear, fast, findable website that customers trust is usually the better buy. If you would like an honest view of what your business actually needs — and what it does not — look at our [pricing](/pricing/) or [talk to Novalix](/contact/). We will tell you plainly what we would build first, and what can wait until it earns its place.",
+      },
+    ],
+  },
+  {
     slug: "how-to-get-your-belgian-business-found-on-google",
     title: "How to Get Your Belgian Business Found on Google",
     description:
