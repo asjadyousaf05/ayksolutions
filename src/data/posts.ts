@@ -34,6 +34,56 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "shopify-vs-custom-ecommerce-whats-right-for-your-business",
+    title: "Shopify vs. Custom Ecommerce: What's Right for Your Business?",
+    description:
+      "A practical comparison of Shopify and custom-built online stores for small businesses — speed to launch, cost, flexibility, maintenance and long-term value.",
+    category: "E-commerce",
+    date: "2026-12-19",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "For a small business, an online store is not really a technology decision. It is a sales decision: how do we get our products in front of more customers, take orders while the shop is closed, and do it without creating a second full-time job in admin? Both Shopify and a custom-built store can do that, but they suit different businesses at different stages. Choosing well matters, because the wrong fit either slows you down at the start or boxes you in later. This guide compares the two honestly, so you can pick the route that earns orders soonest and still fits where your business is going.",
+      },
+      { type: "heading", text: "What Shopify does well: getting you selling fast" },
+      {
+        type: "paragraph",
+        text: "Shopify is a hosted platform, which means the essentials of running a store — product pages, a shopping cart, checkout, payments, order emails and basic stock tracking — are already built and maintained for you. You choose a theme, add your products and prices, connect a payment method, and you can be taking orders far sooner than with a store built from scratch. Security updates, server problems and checkout compliance are largely handled by the platform rather than by you. For a business testing online sales for the first time, or one whose catalogue is straightforward, that speed is worth a great deal: every week spent building is a week with no online orders coming in. Our [Shopify and e-commerce service](/services/shopify-ecommerce/) exists for exactly this kind of launch.",
+      },
+      { type: "heading", text: "Where Shopify can start to pinch" },
+      {
+        type: "paragraph",
+        text: "The trade-off for that convenience is that you work within Shopify's rules. The checkout can only be changed so far, unusual pricing or ordering flows may need paid apps, and each app adds its own monthly cost and its own way of doing things. Over time, a store held together by many apps can become expensive and awkward to change. You also pay an ongoing subscription whether sales are strong or quiet, and moving away later means rebuilding elsewhere. None of this makes Shopify a bad choice — for many businesses it remains the right choice for years — but it is worth knowing before you commit your whole catalogue to it.",
+      },
+      { type: "heading", text: "What a custom store does well: fitting how you actually sell" },
+      {
+        type: "paragraph",
+        text: "A custom-built store is shaped around your business instead of the other way round. If you sell by weight, offer made-to-order products, give trade customers different prices, take deposits for bookings, or need the store connected directly to your stock room, invoicing or point-of-sale system, custom development can make those flows simple for customers and automatic for you. There is no platform subscription and no app stack to rent; you own the store and decide exactly how it behaves. That freedom is most valuable when your way of selling is part of what makes your business different — the custom store protects that difference instead of flattening it into a standard template. It pairs naturally with an [inventory system](/services/inventory/) when stock accuracy across shop and website really matters.",
+      },
+      {
+        type: "list",
+        items: [
+          "Choose Shopify if you want to start selling quickly with a standard catalogue and minimal technical upkeep.",
+          "Choose custom if your pricing, ordering or stock process is unusual and central to how you compete.",
+          "Count the full cost either way: subscription and apps over years, versus build cost plus hosting and care.",
+          "Ask who handles updates, backups and security after launch, and what that costs each month.",
+          "Make sure you own your domain, your product data and your customer list, whichever route you take.",
+        ],
+      },
+      { type: "heading", text: "Compare total cost, not just the starting price" },
+      {
+        type: "paragraph",
+        text: "Shopify usually wins on starting cost and loses a little ground every month through subscriptions and apps. A custom store usually costs more to build and less to run, but it needs proper hosting, updates and someone responsible for keeping it secure and fast. The fair comparison is the total over the next few years, set against what the store brings back in orders. That is the same thinking we applied to websites generally in [how much a small business website costs in Belgium](/insights/how-much-does-a-small-business-website-cost-in-belgium/): judge the price by the enquiries and sales it produces, not by the headline figure alone. A cheap store that customers abandon at checkout is expensive; a well-fitted store that quietly takes orders every day is not.",
+      },
+      { type: "heading", text: "A sensible path for most small businesses" },
+      {
+        type: "paragraph",
+        text: "Many businesses do best by starting where selling is fastest and moving only when the limits genuinely cost them orders. If your products are standard and speed matters, launch on Shopify, learn what customers actually buy, and let real sales fund the next step. If you already know your process will not fit a standard store — or a platform store has started fighting you — build custom from the start rather than paying twice. Either way, the store is only half the job: customers still have to find it, which is why clear product pages and helpful content matter as much as the checkout. If you would like an honest view of which route fits your business, look at our [pricing](/pricing/) or [talk to Novalix](/contact/). We will tell you plainly which we would choose for your situation, and why.",
+      },
+    ],
+  },
+  {
     slug: "how-much-does-a-small-business-website-cost-in-belgium",
     title: "How Much Does a Small Business Website Cost in Belgium?",
     description:
