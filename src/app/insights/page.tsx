@@ -38,22 +38,6 @@ export const metadata: Metadata = {
 
 const upcomingArticles = [
   {
-    category: "E-commerce",
-    title: "Shopify vs. Custom Ecommerce: What's Right for Your Business?",
-    description:
-      "A practical comparison of Shopify and custom-built online stores — comparing cost, flexibility, maintenance and long-term value.",
-    readTime: "8 min read",
-    comingSoon: true,
-  },
-  {
-    category: "Web Apps",
-    title: "When Does a Small Business Need a Web Application?",
-    description:
-      "How to decide if your business needs a website, a web application, or both — with clear examples and realistic cost ranges.",
-    readTime: "8 min read",
-    comingSoon: true,
-  },
-  {
     category: "Saudi Arabia",
     title: "Building an Arabic and English Website for the Saudi Market",
     description:

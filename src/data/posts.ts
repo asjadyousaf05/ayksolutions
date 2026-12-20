@@ -34,6 +34,75 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "website-vs-web-application-small-business",
+    title: "Website vs. Web Application: Does Your Small Business Need One?",
+    description:
+      "The real difference between a website and a web application, the signs your business has outgrown a brochure site, and how to decide without overpaying.",
+    category: "Web Apps",
+    date: "2026-12-20",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "Most small businesses start with a website, and for a while that is exactly right: it tells customers what you do, where you are, and how to reach you, and it turns Google searches into phone calls and enquiries. Then one day the business starts asking for more. Customers want to book, check an order, or log in. Staff are copying details between spreadsheets, inboxes and notebooks. That is usually the moment the question appears: do we need a web application, or is a better website enough? The honest answer depends on what the tool has to do for your customers and your team — not on which option sounds more impressive. This guide explains the difference in plain terms and the signs that tell you which side of the line your business is on.",
+      },
+      {
+        type: "heading",
+        text: "The difference: reading versus doing",
+      },
+      {
+        type: "paragraph",
+        text: "A website is mainly for reading. Visitors look at pages — services, prices, photos, opening hours — and then contact you. Everyone sees roughly the same content, and nothing much changes when they leave. A web application is for doing. People log in, enter information, and get something back that is specific to them: a booking confirmed, an invoice paid, stock levels updated, a job assigned to a team member. Online banking, booking systems and customer portals are web applications. A useful test: if two customers using it at the same time would see different information and change records behind the scenes, you are talking about an application, not a website. Our [web apps service](/services/web-apps/) builds that second kind of tool; a [custom website](/services/custom-websites/) covers the first.",
+      },
+      {
+        type: "heading",
+        text: "Signs your business has outgrown a plain website",
+      },
+      {
+        type: "paragraph",
+        text: "You rarely need an application because of fashion; you need one because manual work is starting to cost you customers or hours. The clearest signs are practical ones. Enquiries arrive by email and phone, and someone retypes them into a spreadsheet before anything happens. Customers call just to ask where their order or appointment stands, because there is nowhere for them to check. Stock, bookings or job lists live in one person's notebook or inbox, so nobody else can answer a simple question. Quotes and invoices are rebuilt from scratch every time, with the same details typed again and again. Each of these is a small leak: slower replies, mistakes, and customers who quietly choose the competitor who answered first. A web application plugs those leaks by letting customers and staff work with the same live information.",
+      },
+      {
+        type: "list",
+        items: [
+          "Customers repeatedly ask for status updates you could let them check themselves.",
+          "Staff copy the same details between email, spreadsheets and paper more than once.",
+          "Bookings, stock or job information sits with one person, and work stalls when they are away.",
+          "You need different prices, documents or views for different customers or team members.",
+          "A process that worked at ten orders a week is breaking at fifty — growth, not technology, is the trigger.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "When a website is still the right answer",
+      },
+      {
+        type: "paragraph",
+        text: "Just as important: many businesses do not need an application yet, and building one too early wastes money that could win customers. If your goal is simply to be found on Google, explain your services clearly and make contacting you effortless, a fast, well-structured website does that job better and cheaper. A contact form, a booking request form, or a simple online shop may be all the interaction you need — we compared those store options in [Shopify vs. custom ecommerce](/insights/shopify-vs-custom-ecommerce-whats-right-for-your-business/). An application earns its cost when it removes repeated manual work or gives customers a self-service option they will actually use. If neither is true yet, invest in the website, your Google presence and your content first, and revisit the question when the manual work starts to hurt.",
+      },
+      {
+        type: "heading",
+        text: "Web application or mobile app?",
+      },
+      {
+        type: "paragraph",
+        text: "Businesses often ask whether they need a mobile app from an app store instead. For most small businesses, a web application is the smarter first step: customers and staff open it in a browser on any phone, tablet or computer, there is nothing to install, and one system serves everyone instead of separate iPhone and Android versions to build and maintain. Updates reach every user instantly, with no app-store approval in between. A native mobile app starts to make sense when you need deep phone features or heavy offline use — and even then, many businesses validate the idea as a web application first, because it is faster and cheaper to adjust once real customers are using it.",
+      },
+      {
+        type: "heading",
+        text: "What drives the cost, and how to start sensibly",
+      },
+      {
+        type: "paragraph",
+        text: "A web application costs more than a website because it does more: user accounts, a database, permissions, and testing of every flow a customer or staff member can take. The price grows with the number of user types, the systems it must connect to — payments, invoicing, stock, calendars — and how much of your process it automates. The sensible way to start is small: pick the one process that wastes the most time or loses the most enquiries, build that properly, and let real use show you what to add next. That is also how an [inventory system](/services/inventory/) or a customer portal usually begins — one painful workflow, fixed well, rather than a giant system nobody asked for. If you are weighing up the investment, our [pricing](/pricing/) explains how projects are scoped, and the same thinking applies as in [how much a small business website costs in Belgium](/insights/how-much-does-a-small-business-website-cost-in-belgium/): judge the cost against the hours saved and enquiries won.",
+      },
+      {
+        type: "paragraph",
+        text: "If your website still brings in enquiries and your team copes comfortably, you probably do not need an application yet — and anyone who tells you otherwise is selling, not advising. If the manual workarounds are slowing your replies and frustrating customers, an application is not a luxury; it is how you keep growing without hiring people just to move information around. Not sure which side you are on? [Talk to Novalix](/contact/) and describe the process that hurts most. We will tell you plainly whether a website, an application, or a small step between the two is the right move for your business.",
+      },
+    ],
+  },
+  {
     slug: "shopify-vs-custom-ecommerce-whats-right-for-your-business",
     title: "Shopify vs. Custom Ecommerce: What's Right for Your Business?",
     description:
