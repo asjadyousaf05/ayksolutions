@@ -38,11 +38,19 @@ export const metadata: Metadata = {
 
 const upcomingArticles = [
   {
-    category: "Saudi Arabia",
-    title: "Building an Arabic and English Website for the Saudi Market",
+    category: "Australia",
+    title: "How to Choose a Web Design Company for Your Australian Small Business",
     description:
-      "A practical guide to bilingual website design for businesses serving the Saudi Arabia market — covering RTL, Arabic SEO and user experience.",
-    readTime: "9 min read",
+      "What to check before you hire — portfolio, process, ownership, support and the questions that reveal whether a web design company fits your business.",
+    readTime: "6 min read",
+    comingSoon: true,
+  },
+  {
+    category: "Business Automation",
+    title: "Signs Your Shop Has Outgrown Spreadsheets: POS and Inventory Basics",
+    description:
+      "Stock errors, slow billing and end-of-day guesswork — the practical signs a point-of-sale and inventory system will pay for itself.",
+    readTime: "6 min read",
     comingSoon: true,
   },
 ];
