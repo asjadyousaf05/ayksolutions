@@ -34,6 +34,83 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "building-arabic-english-website-saudi-market",
+    title: "Building an Arabic and English Website for the Saudi Market",
+    description:
+      "How a bilingual Arabic and English website wins more enquiries in Saudi Arabia — RTL design, Arabic SEO, native copy and the details that build trust.",
+    category: "Saudi Arabia",
+    date: "2026-12-21",
+    readTime: "7 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "A customer in Riyadh searches in Arabic. A procurement manager or overseas partner checks the same business in English. If your website speaks only one language well, the other visitor rarely complains. They simply leave and enquire with a competitor who made it easy. That is the real case for a bilingual website in Saudi Arabia: removing the language barrier between a ready customer and your phone, WhatsApp or enquiry form. Done as an afterthought — a translation button bolted onto an English site — it can quietly damage trust in both languages. This guide explains what doing it properly involves.",
+      },
+      {
+        type: "heading",
+        text: "Why two languages win more enquiries",
+      },
+      {
+        type: "paragraph",
+        text: "People buy more confidently in the language they think in. A Saudi customer reading clear Arabic about your services, prices and process can decide quickly and contact you without effort. An English-speaking visitor — a partner, a supplier, a resident who prefers English — needs the same confidence from the English version. A bilingual site also widens how customers find you: Arabic pages can appear for Arabic searches and English pages for English ones, so one website covers two sets of searches instead of one. For businesses serving local and international clients, that is the difference between being considered and being skipped. Our [web design for Saudi Arabia](/sa/en/web-design-saudi-arabia/) page explains how we approach this market.",
+      },
+      {
+        type: "heading",
+        text: "Arabic is not just English flipped around",
+      },
+      {
+        type: "paragraph",
+        text: "Arabic reads right to left, and a good Arabic page is designed that way from the start — not mirrored as a final step. Navigation, headings, lists, forms and buttons should flow naturally for an Arabic reader, with a font that renders Arabic cleanly at every size. Details English-only thinking misses can make a page feel broken: phone numbers displaying in the wrong order, prices sitting awkwardly inside Arabic sentences, form labels on the wrong side. None is hard to get right when the site is built bilingual from day one; all are painful to retrofit. Language belongs in the first design conversation, not the last week before launch — the same reason a [custom website](/services/custom-websites/) planned around your customers beats a template translated at the end.",
+      },
+      {
+        type: "list",
+        items: [
+          "Full right-to-left layout for Arabic pages — menus, forms, buttons and reading flow, not just translated text.",
+          "An Arabic font chosen for readability on phones, tested at real sizes, not assumed.",
+          "Phone numbers, dates, prices and addresses checked inside Arabic sentences so nothing displays backwards.",
+          "A clear language switcher on every page that takes the visitor to the same page in the other language.",
+          "Contact options — call, WhatsApp, form — working identically in both versions, in the visitor's language.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Write each version for its reader",
+      },
+      {
+        type: "paragraph",
+        text: "Machine-translated copy is easy to spot, and it tells a Saudi customer something unflattering: this business did not think I was worth writing for. Arabic pages should be written or reviewed by someone who writes business Arabic naturally, using the terms your customers actually use for your services. The English version deserves the same care, because it often carries your credibility with partners and larger clients. The two versions need not be word-for-word identical; they must answer the same questions — what you offer, who it is for, why trust you, how to start — as each audience naturally asks them, especially in headlines and calls to action.",
+      },
+      {
+        type: "heading",
+        text: "Arabic SEO: make both versions findable",
+      },
+      {
+        type: "paragraph",
+        text: "A bilingual site only wins searches if Google can see both versions. Each language needs its own real, indexable pages with their own web addresses. An Arabic section and an English section work. A language toggle that swaps text on one page does not. Toggle-only translation is invisible to search engines: Google indexes one language and the other effectively does not exist. Each version needs its own page titles and descriptions, written for searches in that language. The versions should also be linked in the code (hreflang signals), so Google shows the right language to the right searcher. Add both versions to your sitemap and keep your Google Business Profile consistent, so the pages reinforce one business instead of competing as duplicates. If you sell online, the same applies to product pages — see [Shopify vs. custom ecommerce](/insights/shopify-vs-custom-ecommerce-whats-right-for-your-business/).",
+      },
+      {
+        type: "heading",
+        text: "The practical details that decide enquiries",
+      },
+      {
+        type: "paragraph",
+        text: "Once a visitor trusts the language, small practical things decide whether they enquire. Can they tap to call or message on WhatsApp without hunting? Does the enquiry form ask its questions in their language, and does the confirmation reply match? Is your location shown with a map and written address they can act on? On a phone, does the Arabic layout stay clean, and does the page load fast? A slow page loses the customer before language can help — the lesson of [five signs your website is costing you customers](/insights/five-signs-your-website-is-costing-you-customers/).",
+      },
+      {
+        type: "heading",
+        text: "Launch sensibly, without doubling the work",
+      },
+      {
+        type: "paragraph",
+        text: "Bilingual does not have to mean everything twice on day one. A sensible launch covers your core pages properly in both languages — home, services, about and contact — on one shared design, so both versions look and behave like the same business. Longer content can start in the language your customers read most and be adapted later. What you should not cut is the structure: separate addresses per language, right-to-left design and native-quality core copy are far cheaper to build in than to fix later. Our [pricing](/pricing/) explains how projects like this are scoped, so you can judge the cost against the enquiries a second language opens up.",
+      },
+      {
+        type: "paragraph",
+        text: "If your Saudi customers read Arabic and your partners or premium clients check you in English, a website that serves both properly is not a luxury — it is how you stop losing enquiries you never even see. [Talk to Novalix](/contact/) about who your customers are and which language they search in, and we will tell you plainly what it should include, and what can wait.",
+      },
+    ],
+  },
+  {
     slug: "website-vs-web-application-small-business",
     title: "Website vs. Web Application: Does Your Small Business Need One?",
     description:

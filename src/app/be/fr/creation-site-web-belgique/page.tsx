@@ -93,10 +93,9 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: domain },
-        { "@type": "ListItem", position: 2, name: "Belgique" },
         {
           "@type": "ListItem",
-          position: 3,
+          position: 2,
           name: "Création site web Belgique",
           item: canonicalUrl,
         },

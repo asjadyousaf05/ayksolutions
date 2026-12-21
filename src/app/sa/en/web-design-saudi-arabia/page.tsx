@@ -114,8 +114,7 @@ const jsonLd = {
       "@id": `${canonicalUrl}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: domain },
-        { "@type": "ListItem", position: 2, name: "Saudi Arabia" },
-        { "@type": "ListItem", position: 3, name: "Web Design Saudi Arabia", item: canonicalUrl },
+        { "@type": "ListItem", position: 2, name: "Web Design Saudi Arabia", item: canonicalUrl },
       ],
     },
     {
