@@ -505,3 +505,67 @@
 .nvx .mkt-proof-link a:hover {
   color: var(--red-deep, #c81e1e);
 }
+
+/* ---------- Arabic pages (full RTL, 2026-12-22) ---------- */
+/* Arabic needs its own font stack and zero letter-spacing everywhere:
+   Latin tracking breaks the script's joining. System Arabic fonts first
+   (SF Arabic / Segoe UI / Noto) so no webfont download slows the page. */
+.nvx.inner[dir="rtl"] {
+  font-family: "SF Arabic", "Segoe UI", "Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, var(--sans);
+}
+.nvx.inner[dir="rtl"] h1,
+.nvx.inner[dir="rtl"] h2,
+.nvx.inner[dir="rtl"] h3,
+.nvx.inner[dir="rtl"] p,
+.nvx.inner[dir="rtl"] li,
+.nvx.inner[dir="rtl"] summary,
+.nvx.inner[dir="rtl"] .crumbs,
+.nvx.inner[dir="rtl"] .mkt-langs a,
+.nvx.inner[dir="rtl"] .mkt-langs span,
+.nvx.inner[dir="rtl"] figcaption {
+  letter-spacing: 0;
+}
+.nvx.inner[dir="rtl"] h2 {
+  line-height: 1.4;
+}
+.nvx.inner[dir="rtl"] h3 {
+  line-height: 1.5;
+}
+.nvx.inner[dir="rtl"] .mkt-langs a,
+.nvx.inner[dir="rtl"] .mkt-langs span {
+  text-transform: none;
+  font-size: 14px;
+  font-family: inherit;
+}
+.nvx.inner[dir="rtl"] .crumbs {
+  text-transform: none;
+  font-size: 14px;
+}
+.nvx.inner[dir="rtl"] .mkt-hero .in-hero-media figcaption {
+  text-transform: none;
+  font-size: 14.5px;
+  text-align: right;
+}
+.nvx.inner[dir="rtl"] .mkt-included li {
+  padding: 24px 40px 24px 0;
+}
+.nvx.inner[dir="rtl"] .mkt-price b {
+  letter-spacing: 0;
+}
+.nvx.inner[dir="rtl"] .mkt-faq summary {
+  line-height: 1.6;
+}
+.nvx.inner[dir="rtl"] .in-card .no {
+  letter-spacing: 0.08em;
+}
+/* Eyebrow/crumbs inherit a mono Latin face + tracking from styles.css,
+   which loads after page CSS; Arabic must not be tracked or mono-spaced. */
+.nvx.inner[dir="rtl"] .eyebrow,
+.nvx.inner[dir="rtl"] .crumbs,
+.nvx.inner[dir="rtl"] .mkt-langs a,
+.nvx.inner[dir="rtl"] .mkt-langs span,
+.nvx.inner[dir="rtl"] .mkt-hero .in-hero-media figcaption {
+  font-family: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}

@@ -6,6 +6,18 @@ import { posts } from "@/data/posts";
 const domain = "https://www.novalix.tech";
 const entry = (path: string): MetadataRoute.Sitemap[number] => ({ url: `${domain}${path}` });
 
+const saudiLanguages = {
+  "en-SA": `${domain}/sa/en/web-design-saudi-arabia/`,
+  "ar-SA": `${domain}/sa/ar/`,
+  "x-default": `${domain}/sa/en/web-design-saudi-arabia/`,
+};
+
+const sharjahLanguages = {
+  "en-AE": `${domain}/ae/en/web-design-sharjah/`,
+  "ar-AE": `${domain}/ae/ar/web-design-sharjah/`,
+  "x-default": `${domain}/ae/en/web-design-sharjah/`,
+};
+
 const belgiumLanguages = {
   "en-BE": `${domain}/be/en/web-design-belgium/`,
   "fr-BE": `${domain}/be/fr/creation-site-web-belgique/`,
@@ -25,9 +37,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url,
       alternates: { languages: belgiumLanguages },
     })),
-    entry("/sa/en/web-design-saudi-arabia/"),
+    ...[...new Set(Object.values(saudiLanguages))].map((url) => ({
+      url,
+      alternates: { languages: saudiLanguages },
+    })),
     entry("/au/en/small-business-web-design/"),
-    entry("/ae/en/web-design-sharjah/"),
+    ...[...new Set(Object.values(sharjahLanguages))].map((url) => ({
+      url,
+      alternates: { languages: sharjahLanguages },
+    })),
     ...services.map((service) => entry(`/services/${service.slug}/`)),
     ...projectsData.map((project) => entry(`/projects/${project.slug}/`)),
     ...posts.map((post) => ({

@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   title: "Web Design Sharjah | Website Development for Sharjah & Ajman Businesses | Novalix",
   description:
     "Professional web design for Sharjah and Ajman small businesses: mobile-first websites, ecommerce stores, Arabic and English pages, blogs and SEO that bring free enquiries. Remote team, WhatsApp-first, transparent AED pricing.",
-  alternates: { canonical: canonicalUrl },
+  alternates: {
+    canonical: canonicalUrl,
+    languages: {
+      "en-AE": canonicalUrl,
+      "ar-AE": `${domain}/ae/ar/web-design-sharjah/`,
+      "x-default": canonicalUrl,
+    },
+  },
   openGraph: {
     images: ["/opengraph-image"],
     title: "Web Design Sharjah | Novalix",
@@ -220,6 +227,12 @@ export default function SharjahWebDesignPage() {
             <span>Web Design Sharjah</span>
           </nav>
 
+          <div className="mkt-langs">
+            <span aria-current="page">English</span>
+            <Link href="/ae/ar/web-design-sharjah/" lang="ar" dir="rtl">
+              العربية
+            </Link>
+          </div>
           <p className="eyebrow">Remote team serving Sharjah &amp; Ajman</p>
           <h1 id="ae-h1">
             Web design in Sharjah that brings you <span className="dim">free enquiries.</span>

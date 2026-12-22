@@ -97,6 +97,7 @@ function StructuredData() {
     areaServed: [
       { "@type": "Country", name: "Belgium" },
       { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "Country", name: "Australia" },
       { "@type": "Country", name: "Netherlands" },
       { "@type": "Country", name: "France" },

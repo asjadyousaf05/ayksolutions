@@ -29,34 +29,70 @@ const mobileLinks = [
 /**
  * Language switcher — SEO rules (Asjad asked for professional + SEO-friendly):
  * every option is a real crawlable <a href> to a real page, never JS-only
- * translation and never an IP redirect. The site genuinely publishes three
- * languages: English site-wide, plus French and Dutch Belgium pages.
- * Arabic is NOT offered: /sa/ar/ is a noindex translation placeholder, and
- * sending visitors (or crawlers) there would be fake. Mapping is predictable:
- * on a Belgium page each language goes to its exact equivalent (the same
- * URLs declared in hreflang); anywhere else French/Dutch land on their
- * Belgium page and English stays on the current page.
+ * translation and never an IP redirect. The site genuinely publishes four
+ * languages: English site-wide, French and Dutch Belgium pages, and full
+ * Arabic Saudi + Sharjah pages (real RTL content, indexable — added
+ * 2026-12-22 when the Arabic pages were built properly; before that Arabic
+ * was a noindex placeholder and deliberately not offered).
+ * Mapping is predictable: on a page with a translated equivalent each
+ * language goes to that exact equivalent (the same URLs declared in
+ * hreflang); anywhere else French/Dutch land on their Belgium page,
+ * Arabic lands on the Arabic Saudi page, and English stays put.
  */
 const BELGIUM = {
   en: "/be/en/web-design-belgium/",
   fr: "/be/fr/creation-site-web-belgique/",
   nl: "/be/nl/webdesign-belgie/",
 } as const;
-type Lang = keyof typeof BELGIUM;
+const SAUDI = {
+  en: "/sa/en/web-design-saudi-arabia/",
+  ar: "/sa/ar/",
+} as const;
+const SHARJAH = {
+  en: "/ae/en/web-design-sharjah/",
+  ar: "/ae/ar/web-design-sharjah/",
+} as const;
+type Lang = "en" | "fr" | "nl" | "ar";
 const LANGUAGES: { code: Lang; label: string; short: string }[] = [
   { code: "en", label: "English", short: "EN" },
+  { code: "ar", label: "العربية", short: "AR" },
   { code: "fr", label: "Français", short: "FR" },
   { code: "nl", label: "Nederlands", short: "NL" },
 ];
 function currentLang(pathname: string): Lang {
   if (pathname.startsWith("/be/fr/")) return "fr";
   if (pathname.startsWith("/be/nl/")) return "nl";
+  if (pathname.startsWith("/sa/ar") || pathname.startsWith("/ae/ar")) return "ar";
   return "en";
 }
 function langHref(pathname: string, lang: Lang): string {
   const onBelgium = Object.values(BELGIUM).some((href) => pathname.startsWith(href));
-  if (onBelgium) return BELGIUM[lang];
-  return lang === "en" ? pathname : BELGIUM[lang];
+  if (onBelgium) return lang === "ar" ? SAUDI.ar : BELGIUM[lang];
+  const onSaudi = Object.values(SAUDI).some((href) => pathname.startsWith(href));
+  if (onSaudi) {
+    if (lang === "ar") return SAUDI.ar;
+    if (lang === "en") return SAUDI.en;
+    return BELGIUM[lang];
+  }
+  const onSharjah = Object.values(SHARJAH).some((href) => pathname.startsWith(href));
+  if (onSharjah) {
+    if (lang === "ar") return SHARJAH.ar;
+    if (lang === "en") return SHARJAH.en;
+    return BELGIUM[lang];
+  }
+  if (lang === "en") return pathname;
+  if (lang === "ar") return SAUDI.ar;
+  return BELGIUM[lang];
+}
+function langHrefLang(pathname: string, lang: Lang): string {
+  const href = langHref(pathname, lang);
+  if (href === SAUDI.ar) return "ar-SA";
+  if (href === SHARJAH.ar) return "ar-AE";
+  if (href === SAUDI.en) return "en-SA";
+  if (href === SHARJAH.en) return "en-AE";
+  if (lang === "fr") return "fr-BE";
+  if (lang === "nl") return "nl-BE";
+  return "en-BE";
 }
 
 function ArrowChip() {
@@ -187,7 +223,7 @@ export function Header() {
                 <a
                   key={option.code}
                   href={langHref(pathname, option.code)}
-                  hrefLang={option.code === "en" ? "en-BE" : `${option.code}-BE`}
+                  hrefLang={langHrefLang(pathname, option.code)}
                   lang={option.code}
                   aria-current={option.code === lang ? "true" : undefined}
                   className={option.code === lang ? "on" : undefined}
@@ -273,7 +309,7 @@ export function Header() {
                 <a
                   key={option.code}
                   href={langHref(pathname, option.code)}
-                  hrefLang={option.code === "en" ? "en-BE" : `${option.code}-BE`}
+                  hrefLang={langHrefLang(pathname, option.code)}
                   lang={option.code}
                   aria-current={option.code === lang ? "true" : undefined}
                   className={option.code === lang ? "on" : undefined}
