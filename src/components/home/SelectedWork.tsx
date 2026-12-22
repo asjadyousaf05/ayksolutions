@@ -1,21 +1,16 @@
 "use client";
 
 /**
- * Selected work: a pinned, horizontally travelling row of glass cards.
- * Ported from preview/novalix-software-house-v7.html (section ~878-1040,
- * script ~1370-1454, including the v6 fix that brought the cards down to
- * 490px). The CSS owns every dimension; this file only drives transforms.
+ * Selected work: a native horizontally scrolling row of glass cards.
  *
- * How the pin works, in one paragraph: on desktop the effect stretches the
- * section to viewport height + horizontal overflow, and the sticky
- * `.work-pin` inside holds still while the visitor scrolls through that
- * extra height. Scroll position maps 1:1 onto the track's X, smoothed with
- * an eased lerp in a rAF loop that stops as soon as it settles. Nothing
- * intercepts the wheel, so there's no scroll trap to escape from — the page
- * simply carries on when the track runs out. At 1024px and below — phones and
- * tablets in either orientation, where a pinned track fights the
- * touchscreen — or with reduced motion, the section gets `.native` and
- * the viewport becomes an ordinary swipeable snap scroller.
+ * Round 2 scroll fix (2026-12-22): the desktop version used to pin the
+ * section and map vertical scroll onto the track through an eased lerp.
+ * On paper that was 60fps; in Asjad's hand it felt like lag — the page
+ * appeared to ignore the wheel, then catch up. He said so twice. So the
+ * pin, the lerp, the drag hijack and the per-card transforms are gone at
+ * every width: the viewport is an ordinary snap scroller, arrows scroll
+ * it, and the only JS left updates the counter/progress bar on its scroll.
+ * Smooth beats fancy.
  *
  * Projects come from src/data/caseStudies.ts by slug (title, live URL and
  * the /projects/<slug>/ route, which exists for every entry there). The
@@ -435,229 +430,64 @@ export function SelectedWork() {
     const prev = prevRef.current;
     const next = nextRef.current;
     if (!section || !viewport || !track || !bar || !currentEl || !prev || !next) return;
-
+    section.classList.add("js", "native");
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".gcard"));
-    const shots = cards.map((card) => card.querySelector<HTMLElement>(".gcard-shot"));
-    const orbs = Array.from(section.querySelectorAll<HTMLElement>(".work-orb"));
-    // Card centres at paint position 0, measured in measure(). paint() runs
-    // every animation frame while scrolling; reading getBoundingClientRect
-    // per card there, right after writing transforms, forced a synchronous
-    // layout per frame — a real cause of the scroll lag Asjad reported.
-    let cardCentres: number[] = [];
-    let sectionStart = 0;
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let native = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let centres: number[] = [];
     let max = 0;
-    let target = 0;
-    let current = 0;
     let active = 0;
-    let raf: number | null = null;
-    let resizeTimer: number | undefined;
-    let dragTimer: number | undefined;
-
-    const clamp = (value: number, low: number, high: number) =>
-      Math.max(low, Math.min(high, value));
-    // Cached in measure() (which reruns on load, fonts.ready and resize, so
-    // content above the section settling is still accounted for) instead of
-    // a layout read on every scroll frame.
-    const startY = () => sectionStart;
-
-    const readTarget = () => {
-      target = native ? viewport.scrollLeft : clamp(window.scrollY - startY(), 0, max);
+    const measure = () => {
+      max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      centres = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
+      paint();
     };
-
-    const paint = (x: number) => {
-      if (!native) track.style.transform = `translate3d(${-x}px,0,0)`;
-      const progress = max ? x / max : 0;
-      bar.style.transform = `scaleX(${clamp(progress, 0, 1)})`;
-      orbs.forEach((orb, i) => {
-        orb.style.transform =
-          `translate3d(${-x * (0.05 + i * 0.035)}px,` +
-          `${Math.sin(progress * Math.PI) * (i - 1) * 22}px,0)`;
-      });
-      // Desktop cards travel toward a point left of centre; a swiped card
-      // is "current" when it's nearest the middle of the screen.
-      const centre = window.innerWidth * (native ? 0.5 : 0.38);
+    const paint = () => {
+      const x = viewport.scrollLeft;
+      bar.style.transform = `scaleX(${max ? Math.min(1, x / max) : 0})`;
+      const centre = x + viewport.clientWidth * 0.28;
       let best = Number.POSITIVE_INFINITY;
-      cards.forEach((card, i) => {
-        const cardCentre = (cardCentres[i] ?? centre) - x;
-        const distance = (cardCentre - centre) / window.innerWidth;
-        if (Math.abs(cardCentre - centre) < best) {
-          best = Math.abs(cardCentre - centre);
+      centres.forEach((c, i) => {
+        if (Math.abs(c - centre) < best) {
+          best = Math.abs(c - centre);
           active = i;
         }
-        if (!native) {
-          const away = clamp(Math.abs(distance), 0, 1);
-          card.style.transform = `scale(${1 - away * 0.04}) translateY(${away * 10}px)`;
-          card.style.opacity = String(1 - away * 0.18);
-          const shot = shots[i];
-          if (shot) shot.style.transform = `translate3d(${clamp(distance, -1, 1) * -22}px,0,0)`;
-        }
       });
-      // The counter counts projects, so the closing CTA card keeps the last number.
-      currentEl.textContent = `0${clamp(active + 1, 1, CARDS.length)}`.slice(-2);
+      currentEl.textContent = `0${Math.min(active + 1, CARDS.length)}`.slice(-2);
       prev.disabled = x <= 4;
       next.disabled = x >= max - 4;
     };
-
-    const measure = () => {
-      native = reducedQuery.matches || window.innerWidth <= 1024;
-      sectionStart = section.getBoundingClientRect().top + window.scrollY;
-      section.classList.add("js");
-      section.classList.toggle("native", native);
-      if (native) {
-        section.style.height = "";
-        track.style.transform = "";
-        cards.forEach((card) => {
-          card.style.transform = "";
-          card.style.opacity = "";
-          const shot = card.querySelector<HTMLElement>(".gcard-shot");
-          if (shot) shot.style.transform = "";
-        });
-        max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-        cardCentres = cards.map((card) => {
-          const rect = card.getBoundingClientRect();
-          return rect.left + rect.width / 2 + viewport.scrollLeft;
-        });
-        paint(viewport.scrollLeft);
-        return;
-      }
-      max = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      section.style.height = `${window.innerHeight + max}px`;
-      // Measure centres with the track at rest, then paint() subtracts x.
-      track.style.transform = "";
-      cards.forEach((card) => {
-        card.style.transform = "";
-      });
-      cardCentres = cards.map((card) => {
-        const rect = card.getBoundingClientRect();
-        return rect.left + rect.width / 2;
-      });
-      readTarget();
-      current = target;
-      paint(current);
-    };
-
-    const loop = () => {
-      raf = null;
-      readTarget();
-      current += (target - current) * 0.085;
-      if (Math.abs(target - current) < 0.08) current = target;
-      paint(current);
-      if (current !== target) raf = window.requestAnimationFrame(loop);
-    };
-    const kick = () => {
-      if (raf !== null || native) return;
-      // Only animate while the section is anywhere near the viewport;
-      // scrolling the rest of the page shouldn't run this loop at all.
-      const y = window.scrollY;
-      if (y < sectionStart - window.innerHeight || y > sectionStart + max + window.innerHeight)
-        return;
-      raf = window.requestAnimationFrame(loop);
-    };
-
-    const cardX = (index: number) => {
-      const card = cards[clamp(index, 0, cards.length - 1)];
-      // The first card stays aligned to the page gutter; the rest move
-      // toward the centre of the screen.
-      if (index <= 0) return 0;
-      if (native) {
-        // Match the CSS snap position (snap-align: start + scroll padding),
-        // otherwise mandatory snapping would pull the arrows' target away.
-        const pad = Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0;
-        return clamp(card.offsetLeft - pad, 0, max);
-      }
-      return clamp(card.offsetLeft - (window.innerWidth - card.offsetWidth) / 2, 0, max);
-    };
-    const go = (index: number) => {
-      const x = cardX(index);
-      if (native) {
-        viewport.scrollTo({ left: x, behavior: reducedQuery.matches ? "auto" : "smooth" });
-      } else {
-        window.scrollTo({ top: startY() + x, behavior: "smooth" });
-      }
-    };
-    stepRef.current = (direction) => go(active + direction);
-
-    /* Dragging the glass track on desktop simply moves the page scroll, so
-       the pin, the progress bar and the scrollbar can never disagree. */
-    let dragging = false;
-    let dragX = 0;
-    let dragScroll = 0;
-    let moved = false;
-    const onPointerDown = (event: PointerEvent) => {
-      if (native || event.button !== 0) return;
-      dragging = true;
-      moved = false;
-      dragX = event.clientX;
-      dragScroll = window.scrollY;
-      viewport.setPointerCapture(event.pointerId);
-    };
-    const onPointerMove = (event: PointerEvent) => {
-      if (!dragging) return;
-      const dx = event.clientX - dragX;
-      if (Math.abs(dx) > 5) {
-        moved = true;
-        viewport.classList.add("dragging"); // CSS kills link clicks mid-drag
-      }
-      if (moved) {
-        const start = startY();
-        window.scrollTo(0, clamp(dragScroll - dx, start, start + max));
-      }
-    };
-    const endDrag = () => {
-      dragging = false;
-      // Keep .dragging a beat longer so the click after pointerup lands on
-      // nothing, rather than opening whichever card the drag ended over.
-      dragTimer = window.setTimeout(() => viewport.classList.remove("dragging"), 60);
-    };
-    let viewportFrame: number | null = null;
-    const onViewportScroll = () => {
-      if (!native || viewportFrame !== null) return;
-      viewportFrame = window.requestAnimationFrame(() => {
-        viewportFrame = null;
-        paint(viewport.scrollLeft);
+    let frame: number | null = null;
+    const onScroll = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        paint();
       });
     };
+    stepRef.current = (direction) => {
+      const card = cards[Math.max(0, Math.min(cards.length - 1, active + direction))];
+      if (!card) return;
+      const pad = Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0;
+      viewport.scrollTo({
+        left: card.offsetLeft - pad,
+        behavior: reduced.matches ? "auto" : "smooth",
+      });
+    };
+    let resizeTimer: number | undefined;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(measure, 120);
     };
-    const onReducedChange = () => measure();
-
-    viewport.addEventListener("pointerdown", onPointerDown);
-    viewport.addEventListener("pointermove", onPointerMove);
-    viewport.addEventListener("pointerup", endDrag);
-    viewport.addEventListener("pointercancel", endDrag);
-    viewport.addEventListener("scroll", onViewportScroll, { passive: true });
-    window.addEventListener("scroll", kick, { passive: true });
+    viewport.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("load", measure);
-    reducedQuery.addEventListener("change", onReducedChange);
-    let alive = true;
-    document.fonts?.ready.then(() => {
-      if (alive) measure();
-    });
     measure();
-
     return () => {
-      alive = false;
-      if (raf !== null) window.cancelAnimationFrame(raf);
-      if (viewportFrame !== null) window.cancelAnimationFrame(viewportFrame);
+      if (frame !== null) window.cancelAnimationFrame(frame);
       window.clearTimeout(resizeTimer);
-      window.clearTimeout(dragTimer);
-      viewport.removeEventListener("pointerdown", onPointerDown);
-      viewport.removeEventListener("pointermove", onPointerMove);
-      viewport.removeEventListener("pointerup", endDrag);
-      viewport.removeEventListener("pointercancel", endDrag);
-      viewport.removeEventListener("scroll", onViewportScroll);
-      window.removeEventListener("scroll", kick);
+      viewport.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", measure);
-      reducedQuery.removeEventListener("change", onReducedChange);
-      section.style.height = "";
-      section.classList.remove("native");
-      track.style.transform = "";
     };
   }, []);
 
@@ -687,7 +517,7 @@ export function SelectedWork() {
             </p>
             <p className="work-hint">
               <span className="work-hint-line" />
-              Scroll to explore
+              Swipe or use the arrows
             </p>
           </div>
         </div>

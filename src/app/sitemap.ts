@@ -10,6 +10,7 @@ const belgiumLanguages = {
   "en-BE": `${domain}/be/en/web-design-belgium/`,
   "fr-BE": `${domain}/be/fr/creation-site-web-belgique/`,
   "nl-BE": `${domain}/be/nl/webdesign-belgie/`,
+  "x-default": `${domain}/be/en/web-design-belgium/`,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${domain}/`, lastModified: latestPost },
     ...["/services/", "/projects/", "/about/", "/contact/", "/pricing/"].map(entry),
     { url: `${domain}/insights/`, lastModified: latestPost },
-    ...Object.values(belgiumLanguages).map((url) => ({
+    ...[...new Set(Object.values(belgiumLanguages))].map((url) => ({
       url,
       alternates: { languages: belgiumLanguages },
     })),

@@ -30,6 +30,7 @@ const MOBILE_QUERY = "(max-width: 920px)";
  */
 interface NetworkInformationLike {
   saveData?: boolean;
+  effectiveType?: string;
 }
 
 const RECENT_WORK = [
@@ -71,7 +72,16 @@ export default function Hero() {
     // are ever requested.
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike })
       .connection;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData) {
+    // Poster-only on reduced motion, Save-Data, or a slow connection: a
+    // decoding full-screen video is the heaviest thing on the page, and on
+    // a mid-range phone it competes directly with scroll compositing.
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      connection?.saveData ||
+      connection?.effectiveType === "2g" ||
+      connection?.effectiveType === "slow-2g" ||
+      connection?.effectiveType === "3g"
+    ) {
       return;
     }
 
@@ -106,7 +116,7 @@ export default function Hero() {
           onScreen = entries[0]?.isIntersecting ?? true;
           sync();
         },
-        { threshold: 0.05 },
+        { threshold: 0.35 },
       );
       io.observe(section);
     }

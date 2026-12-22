@@ -194,41 +194,25 @@ export function FillHeading({ text, as = "h2", className, id }: FillHeadingProps
     if (!el || !split) return;
     const spans = Array.from(el.querySelectorAll<HTMLElement>(".w"));
     if (spans.length === 0) return;
-
-    let frame = 0;
-    // Document offset cached once (refreshed on resize): paint runs on scroll
-    // frames, and a getBoundingClientRect there forces layout every frame
-    // for every heading on the page, on-screen or not.
-    let docTop = el.getBoundingClientRect().top + window.scrollY;
-    let lastLit = -1;
-    const paint = () => {
-      frame = 0;
-      const vh = window.innerHeight;
-      const top = docTop - window.scrollY;
-      if (top > vh || top < -vh) return; // nowhere near the viewport
-      const progress = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.42)));
-      const lit = Math.round(progress * spans.length);
-      if (lit === lastLit) return;
-      lastLit = lit;
-      spans.forEach((span, i) => span.classList.toggle("lit", i < lit));
-    };
-    const onResize = () => {
-      docTop = el.getBoundingClientRect().top + window.scrollY;
-      lastLit = -1;
-      queue();
-    };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    paint();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", onResize);
-    };
+    // Round 2 scroll fix: no scroll listener at all. The old version ran a
+    // rAF paint on every scroll frame for every heading; now one observer
+    // lights the words once, staggered by CSS transition-delay per word.
+    spans.forEach((span, i) => span.style.setProperty("--wd", `${i * 45}ms`));
+    if (typeof IntersectionObserver === "undefined") {
+      spans.forEach((span) => span.classList.add("lit"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          spans.forEach((span) => span.classList.add("lit"));
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35, rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [split, text]);
 
   const Tag = as;
