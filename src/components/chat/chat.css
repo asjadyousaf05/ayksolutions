@@ -1095,3 +1095,34 @@
   background: var(--nvc-red-deep);
   border-color: var(--nvc-red-deep);
 }
+
+/* ---------- RTL (Arabic / Urdu chrome) ---------- */
+/* Letter-spacing and uppercase break Arabic script; alignment follows
+   the writing direction, and the header actions mirror to the left. */
+.nvchat[dir="rtl"] .nvchat-head-eyebrow,
+.nvchat[dir="rtl"] .nvchat-launcher-text small,
+.nvchat[dir="rtl"] .nvchat-proactive-label,
+.nvchat[dir="rtl"] .nvchat-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nvchat[dir="rtl"] .nvchat-launcher-main,
+.nvchat[dir="rtl"] .nvchat-proactive-main {
+  text-align: right;
+}
+.nvchat[dir="rtl"] .nvchat-proactive-main {
+  padding: 16px 18px 16px 40px;
+}
+.nvchat[dir="rtl"] .nvchat-proactive-x {
+  right: auto;
+  left: 8px;
+}
+.nvchat[dir="rtl"] .nvchat-quick {
+  padding-left: 0;
+  padding-right: 38px;
+}
+@media (max-width: 640px) {
+  .nvchat[dir="rtl"] .nvchat-quick {
+    padding-right: 0;
+  }
+}
