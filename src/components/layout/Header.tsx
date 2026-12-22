@@ -66,10 +66,25 @@ export function Header() {
 
   // v7 flips the bar once the dark hero has passed underneath it.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 90);
-    onScroll();
+    let frame = 0;
+    let last: boolean | null = null;
+    const check = () => {
+      frame = 0;
+      const next = window.scrollY > window.innerHeight - 90;
+      if (next !== last) {
+        last = next;
+        setScrolled(next);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   // A menu left open across a navigation would cover the new page.

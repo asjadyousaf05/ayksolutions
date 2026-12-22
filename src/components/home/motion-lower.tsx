@@ -94,14 +94,22 @@ export function useLowerMotion(ref: RefObject<HTMLElement | null>): void {
     });
 
     if (fills.length) {
+      // Cached document offsets + last-lit counts: this paint runs on scroll
+      // frames, and per-heading getBoundingClientRect there forced layout
+      // every frame whether the heading was on screen or not.
+      const docTops = fills.map((fill) => fill.el.getBoundingClientRect().top + window.scrollY);
+      const lastLit = fills.map(() => -1);
       const paint = () => {
         const vh = window.innerHeight;
-        for (const fill of fills) {
-          const rect = fill.el.getBoundingClientRect();
-          const progress = Math.max(0, Math.min(1, (vh * 0.92 - rect.top) / (vh * 0.42)));
-          const lit = Math.round(progress * fill.words.length);
-          fill.words.forEach((word, i) => word.classList.toggle("lit", reduced || i < lit));
-        }
+        fills.forEach((fill, index) => {
+          const top = docTops[index] - window.scrollY;
+          if (!reduced && (top > vh || top < -vh)) return;
+          const progress = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.42)));
+          const lit = reduced ? fill.words.length : Math.round(progress * fill.words.length);
+          if (lit === lastLit[index]) return;
+          lastLit[index] = lit;
+          fill.words.forEach((word, i) => word.classList.toggle("lit", i < lit));
+        });
       };
       let frame: number | null = null;
       const onScroll = () => {
@@ -114,11 +122,18 @@ export function useLowerMotion(ref: RefObject<HTMLElement | null>): void {
       };
       paint();
       if (!reduced) {
+        const onResize = () => {
+          fills.forEach((fill, index) => {
+            docTops[index] = fill.el.getBoundingClientRect().top + window.scrollY;
+            lastLit[index] = -1;
+          });
+          onScroll();
+        };
         window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
+        window.addEventListener("resize", onResize);
         cleanups.push(() => {
           window.removeEventListener("scroll", onScroll);
-          window.removeEventListener("resize", onScroll);
+          window.removeEventListener("resize", onResize);
           if (frame !== null) window.cancelAnimationFrame(frame);
         });
       }
