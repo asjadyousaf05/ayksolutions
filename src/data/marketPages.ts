@@ -17,10 +17,16 @@ export const marketPages = [
     note: "Arabic + English sites with proper RTL for Saudi businesses.",
   },
   {
+    name: "Sharjah & Ajman, UAE (Arabic)",
+    href: "/ae/ar/web-design-sharjah/",
+    languages: "Arabic",
+    note: "Arabic version of the Sharjah page, full RTL. Same AED pricing: from AED 2,567 ($699). No Sharjah office — never claim one.",
+  },
+  {
     name: "Saudi Arabia (Arabic)",
     href: "/sa/ar/",
     languages: "Arabic",
-    note: "Arabic market page.",
+    note: "Full Arabic Saudi page, RTL, indexable. SAR presentation of published USD pricing: from SAR 2,619 ($699), ecommerce SAR 3,369 ($899). Remote team, no Saudi office — never claim one.",
   },
   {
     name: "Belgium (English)",

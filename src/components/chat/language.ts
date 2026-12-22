@@ -31,7 +31,7 @@ export const LANGUAGE_NAMES: Record<ChatLanguage, string> = {
 export const isRtl = (lang: ChatLanguage) => lang === "ar" || lang === "ur";
 
 export function languageFromPathname(pathname: string): ChatLanguage {
-  if (pathname.startsWith("/sa/ar")) return "ar";
+  if (pathname.startsWith("/sa/ar") || pathname.startsWith("/ae/ar")) return "ar";
   if (pathname.startsWith("/be/fr")) return "fr";
   if (pathname.startsWith("/be/nl")) return "nl";
   return "en";

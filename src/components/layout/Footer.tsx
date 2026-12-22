@@ -33,6 +33,8 @@ const companyLinks = [
 const markets = [
   { label: "Saudi Arabia", href: "/sa/en/web-design-saudi-arabia/", lang: undefined },
   { label: "UAE · Sharjah", href: "/ae/en/web-design-sharjah/", lang: undefined },
+  { label: "السعودية", href: "/sa/ar/", lang: "ar" },
+  { label: "الشارقة وعجمان", href: "/ae/ar/web-design-sharjah/", lang: "ar" },
   { label: "Belgium", href: "/be/en/web-design-belgium/", lang: undefined },
   { label: "Belgique", href: "/be/fr/creation-site-web-belgique/", lang: "fr" },
   { label: "België", href: "/be/nl/webdesign-belgie/", lang: "nl" },

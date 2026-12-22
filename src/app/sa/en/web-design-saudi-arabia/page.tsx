@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     "Launch a fast, modern and bilingual-ready business website in Saudi Arabia. Novalix creates websites that build trust and generate customer enquiries.",
   alternates: {
     canonical: canonicalUrl,
+    languages: {
+      "en-SA": canonicalUrl,
+      "ar-SA": `${domain}/sa/ar/`,
+      "x-default": canonicalUrl,
+    },
   },
   openGraph: {
     images: ["/opengraph-image"],
@@ -160,7 +165,9 @@ export default function WebDesignSaudiArabiaPage() {
           </nav>
           <div className="mkt-langs">
             <span aria-current="page">English</span>
-            <Link href="/sa/ar/">عربي</Link>
+            <Link href="/sa/ar/" lang="ar" dir="rtl">
+              العربية
+            </Link>
           </div>
           <p className="eyebrow">Web design Saudi Arabia</p>
           <h1 id="sa-en-h1">
