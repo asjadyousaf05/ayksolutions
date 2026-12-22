@@ -1,48 +1,58 @@
 /**
- * /api/chat — optional enhancement, not the assistant.
+ * /api/chat — Groq-powered enhancement, not the whole assistant.
  *
- * The widget answers from the local brain first, so this route only sees
- * free text the brain couldn't answer confidently. If LOVABLE_API_KEY is
- * set, the question streams from the AI gateway with the current facts
- * below; if it isn't (we don't know whether Vercel has it), the route
- * answers from that same local brain. Either way the numbers can't drift,
- * because both read src/components/chat/knowledge.ts.
+ * The widget answers core questions from the local brain first (exact
+ * prices, in the visitor's language), so this route only sees free text
+ * the brain couldn't answer confidently. The Groq key lives ONLY in the
+ * server environment (GROQ_API_KEY in Vercel) — never in client code,
+ * never committed. If the key is missing or Groq is down, the route
+ * answers from the same local brain and labels itself "fallback" via
+ * the x-novalix-chat header, so the widget hands the visitor to a human
+ * on WhatsApp instead of showing a generic paragraph.
  *
- * The x-novalix-chat header tells the widget which path answered. A
- * fallback is labelled honestly so the widget can hand the visitor to a
- * human on WhatsApp instead of showing them a generic paragraph.
- *
- * Contract kept from the original route: POST { messages } returns SSE
- * frames of { choices: [{ delta: { content } }] } ending in [DONE], with
- * 429 and 402 passed through from the gateway.
+ * Contract: POST { messages, language?, pathname? } returns SSE frames
+ * of { choices: [{ delta: { content } }] } ending in [DONE].
  */
 
 import { respondFreeText, turnToPlainText, unknownTurn } from "@/components/chat/brain";
-import { CHAT_CARE, CHAT_FACTS, CHAT_PRICES, CHAT_PROJECTS } from "@/components/chat/knowledge";
+import {
+  detectLanguage,
+  localizedAnswer,
+  localizedIntent,
+  localizedUnknown,
+  type ChatLanguage,
+} from "@/components/chat/language";
+import { buildSystemPrompt } from "@/components/chat/serverKnowledge";
 
-const SYSTEM_PROMPT = `You are the assistant on the website of Novalix, a remote software team that builds websites, online stores and operations software for small and growing businesses.
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-Facts you may state. Do not add to them, and never invent a price, client, statistic, employee name or commitment:
-- Services: custom websites, web applications, WordPress, Shopify and ecommerce, custom software, inventory and POS. Monthly blogs and SEO, plus care plans, after launch.
-- Starting-from prices in USD: ${CHAT_PRICES.map((p) => `${p.name} ${p.price}`).join("; ")}. Care: ${CHAT_CARE.map((p) => `${p.name} ${p.price}`).join("; ")}. Custom software, POS and inventory are quoted after a free scoping call because the scope varies. Monthly blogs and SEO have no fixed public rate — they are scoped and quoted to the client's market. There is no cheaper starter package to offer.
-- ${CHAT_FACTS.concept}
-- ${CHAT_FACTS.quote} Domain, hosting and paid third-party tools are quoted separately when needed.
-- Payment: ${CHAT_FACTS.payment}
-- Timeline: ${CHAT_FACTS.timeline}
-- Real work you can name: ${CHAT_PROJECTS.map((p) => `${p.name} (${p.kind})`).join("; ")}. Dine3D is Novalix's own restaurant POS.
-- Clients are in ${CHAT_FACTS.markets}. Arabic with right-to-left layout for Saudi Arabia and the UAE; English, French and Dutch for Belgium.
-- The team works remotely. The Belgium business contact address is ${CHAT_FACTS.belgiumContact} — that is a business contact address, not a walk-in office, and you must never present it as one.
-- WhatsApp: Pakistan ${CHAT_FACTS.whatsappPakistan.phone} is the primary line; Belgium ${CHAT_FACTS.whatsappBelgium.phone} is the business contact. Email ${CHAT_FACTS.email}. A human replies ${CHAT_FACTS.replyTime}.
+const GROQ_URL = process.env.GROQ_API_BASE_URL ?? "https://api.groq.com/openai/v1";
+const GROQ_MODEL = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
 
-How to answer:
-- Lead with what the client gains — enquiries, orders, bookings, less manual work — rather than listing services. Blogs and SEO matter because they bring enquiries from Google without paying for every click, and they compound.
-- Never guarantee a Google ranking, a position, traffic or sales. If asked, say plainly that nobody honest can, then explain the work that actually moves it.
-- Keep it short: two or three short paragraphs, bullets only when they help. This is a chat window, not a brochure.
-- End with one clear next step, usually the free homepage concept or WhatsApp. Do not pressure, and do not ask for payment details.
-- If you don't know, say so and offer WhatsApp or email. A confident wrong answer costs more than an honest handoff.
-- If the question has nothing to do with Novalix or the visitor's business, redirect politely in one line.
-- Reply in the visitor's language when you can.
-- Never claim a message, brief or booking has been sent or saved. The widget handles that, and it only says so when the server confirms it.`;
+/* ------------------------------------------------------------------ */
+/* Rate limiting (per instance; Vercel may run several, so this is a   */
+/* first line of defence, with Groq's own limits behind it).          */
+/* ------------------------------------------------------------------ */
+
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 12;
+const MAX_PER_HOUR = 60;
+const hits = new Map<string, number[]>();
+
+function rateLimited(request: Request): boolean {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 3_600_000);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  const inWindow = recent.filter((t) => now - t < WINDOW_MS).length;
+  return inWindow > MAX_PER_WINDOW || recent.length > MAX_PER_HOUR;
+}
 
 function sseHeaders(source: "ai" | "fallback") {
   return {
@@ -53,7 +63,7 @@ function sseHeaders(source: "ai" | "fallback") {
   };
 }
 
-function streamFallback(message: string) {
+function streamText(message: string, source: "ai" | "fallback") {
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     start(controller) {
@@ -66,21 +76,55 @@ function streamFallback(message: string) {
       controller.close();
     },
   });
-  return new Response(stream, { headers: sseHeaders("fallback") });
+  return new Response(stream, { headers: sseHeaders(source) });
 }
 
-/** The same brain the widget runs, flattened to text. */
-function fallbackAnswer(messages: Array<{ role: string; content: string }>) {
+/** The same brain the widget runs, flattened to text, in-language. */
+function fallbackAnswer(
+  messages: Array<{ role: string; content: string }>,
+  language: ChatLanguage,
+) {
   const latest = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
+  if (language !== "en") {
+    const intent = localizedIntent(latest);
+    const turn = intent ? localizedAnswer(intent, language) : localizedUnknown(language, latest);
+    if (turn) return turnToPlainText(turn);
+  }
   const local = respondFreeText(latest);
   return turnToPlainText(local ? local.turn : unknownTurn(latest));
 }
 
 export async function POST(request: Request) {
   try {
-    const { messages } = (await request.json()) as {
+    // Same-origin only: the widget is the only intended caller.
+    const origin = request.headers.get("origin");
+    const host = request.headers.get("host");
+    if (origin && host) {
+      try {
+        if (new URL(origin).host !== host) {
+          return new Response(JSON.stringify({ error: "Forbidden" }), {
+            status: 403,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+      } catch {
+        /* malformed origin — let the rate limiter handle abuse */
+      }
+    }
+
+    if (rateLimited(request)) {
+      return new Response(JSON.stringify({ error: "Rate limit" }), {
+        status: 429,
+        headers: { "Content-Type": "application/json", "Retry-After": "60" },
+      });
+    }
+
+    const body = (await request.json()) as {
       messages: Array<{ role: "user" | "assistant"; content: string }>;
+      language?: string;
+      pathname?: string;
     };
+    const { messages } = body;
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return new Response(JSON.stringify({ error: "messages array required" }), {
@@ -89,12 +133,12 @@ export async function POST(request: Request) {
       });
     }
 
-    // Basic guard: cap message count and length, and drop anything that
-    // isn't a user or assistant turn so a caller can't inject a system role.
+    // Cap count and length; drop anything that isn't a user/assistant
+    // turn so a caller can't inject a system role.
     const trimmed = messages
       .filter((m) => m?.role === "user" || m?.role === "assistant")
-      .slice(-20)
-      .map((m) => ({ role: m.role, content: String(m.content ?? "").slice(0, 2000) }));
+      .slice(-12)
+      .map((m) => ({ role: m.role, content: String(m.content ?? "").slice(0, 1500) }));
 
     if (trimmed.length === 0) {
       return new Response(JSON.stringify({ error: "messages array required" }), {
@@ -103,38 +147,52 @@ export async function POST(request: Request) {
       });
     }
 
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const latest = [...trimmed].reverse().find((m) => m.role === "user")?.content ?? "";
+    const hinted = (["en", "ar", "fr", "nl", "ur"] as const).includes(body.language as ChatLanguage)
+      ? (body.language as ChatLanguage)
+      : "en";
+    const language = detectLanguage(latest, hinted);
+    const pathname = typeof body.pathname === "string" ? body.pathname.slice(0, 200) : undefined;
+
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
-      return streamFallback(fallbackAnswer(trimmed));
+      return streamText(fallbackAnswer(trimmed, language), "fallback");
     }
 
-    const upstream = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        stream: true,
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed],
-      }),
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15_000);
+    let upstream: Response;
+    try {
+      upstream = await fetch(`${GROQ_URL}/chat/completions`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL,
+          stream: true,
+          temperature: 0.35,
+          max_completion_tokens: 450,
+          messages: [
+            { role: "system", content: buildSystemPrompt(language, pathname) },
+            ...trimmed,
+          ],
+        }),
+      });
+    } catch (error) {
+      console.error("Groq unreachable", error);
+      return streamText(fallbackAnswer(trimmed, language), "fallback");
+    } finally {
+      clearTimeout(timer);
+    }
 
-    if (!upstream.ok) {
-      if (upstream.status === 429)
-        return new Response(JSON.stringify({ error: "Rate limit" }), {
-          status: 429,
-          headers: { "Content-Type": "application/json" },
-        });
-      if (upstream.status === 402)
-        return new Response(JSON.stringify({ error: "Credits exhausted" }), {
-          status: 402,
-          headers: { "Content-Type": "application/json" },
-        });
-      const text = await upstream.text();
-      console.error("AI gateway error", upstream.status, text);
-      return streamFallback(fallbackAnswer(trimmed));
+    if (!upstream.ok || !upstream.body) {
+      // Never surface provider errors (or the key's status) to visitors;
+      // the local brain answers and the widget offers a human.
+      console.error("Groq error", upstream.status);
+      return streamText(fallbackAnswer(trimmed, language), "fallback");
     }
 
     return new Response(upstream.body, { headers: sseHeaders("ai") });

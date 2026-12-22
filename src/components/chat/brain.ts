@@ -128,6 +128,8 @@ export function proactiveLine(pathname: string): string {
     return "We build Arabic + English sites for Saudi businesses. Ask me anything.";
   if (pathname.startsWith("/be"))
     return "We work in English, French and Dutch for Belgian businesses. Ask me anything.";
+  if (pathname.startsWith("/ae"))
+    return "Sharjah or Ajman business? Ask me prices in AED, in English or Arabic.";
   if (pathname.startsWith("/au"))
     return "Looking for a site that brings in local enquiries? I can help you scope it.";
   if (pathname.startsWith("/insights"))

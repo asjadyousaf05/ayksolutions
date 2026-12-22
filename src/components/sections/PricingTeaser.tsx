@@ -5,25 +5,25 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Globe, Sparkles, Zap } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { currencies, type CurrencyCode, formatPrice } from "@/components/sections/PricingSection";
+import { currencies, mainPlans, type CurrencyCode, formatPrice } from "@/data/pricing";
 
 const teaserPackages = [
   {
     title: "Business Growth",
-    priceUSD: 699,
+    priceUSD: mainPlans[0].priceUSD,
     desc: "10 custom pages, lead-generation sections, CMS & speed optimization.",
     popular: true,
     tag: "Most Popular",
   },
   {
     title: "Ecommerce Store",
-    priceUSD: 899,
+    priceUSD: mainPlans[1].priceUSD,
     desc: "Shopify or custom storefront, product catalog, cart & checkout setup.",
     tag: "Online Stores",
   },
   {
     title: "AI Lead Automation",
-    priceUSD: 499,
+    priceUSD: mainPlans[2].priceUSD,
     desc: "Website AI assistant, FAQ automation & lead collection workflows.",
     tag: "Lead Systems",
   },
