@@ -483,3 +483,25 @@
 .nvx .mkt-ar-contact {
   justify-items: start;
 }
+
+/* ---------- Sharjah pricing cards ---------- */
+.nvx .mkt-price {
+  font-size: 22px;
+  margin: 6px 0 10px;
+}
+.nvx .mkt-price b {
+  color: var(--red-deep, #c81e1e);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.nvx .mkt-price span {
+  color: var(--muted);
+  font-size: 15px;
+}
+.nvx .mkt-proof-link {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.nvx .mkt-proof-link a:hover {
+  color: var(--red-deep, #c81e1e);
+}

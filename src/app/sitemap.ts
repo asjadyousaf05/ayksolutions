@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     entry("/sa/en/web-design-saudi-arabia/"),
     entry("/au/en/small-business-web-design/"),
+    entry("/ae/en/web-design-sharjah/"),
     ...services.map((service) => entry(`/services/${service.slug}/`)),
     ...projectsData.map((project) => entry(`/projects/${project.slug}/`)),
     ...posts.map((post) => ({
