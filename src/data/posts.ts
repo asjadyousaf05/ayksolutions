@@ -111,6 +111,92 @@ export const posts: Post[] = [
     ],
   },
   {
+    slug: "website-design-cost-saudi-arabia",
+    title: "Website Design Cost in Saudi Arabia: What Small Businesses Should Budget",
+    description:
+      "What a business website costs in Saudi Arabia — the factors that move the price, Arabic and English considerations, ongoing costs and how to compare quotes.",
+    category: "Saudi Arabia",
+    date: "2026-12-21",
+    readTime: "8 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: 'If you run a small business in Saudi Arabia, the honest answer to "what does a website cost?" is that the price follows the job you need the website to do. A site that simply proves you exist is one budget. A site that wins enquiries in Arabic and English, takes bookings or orders, and keeps working while you serve customers is another. Judging by the headline figure alone is how businesses end up with a cheap website that brings no enquiries, or an expensive one full of features nobody uses. This guide explains what actually drives the cost, what to budget beyond launch day, and how to compare quotes fairly — including our own starting prices, so you can see exactly where Novalix sits. Our [web design for Saudi Arabia](/sa/en/web-design-saudi-arabia/) page shows how we approach this market.',
+      },
+      {
+        type: "heading",
+        text: "Start with the outcome, then the budget",
+      },
+      {
+        type: "paragraph",
+        text: "Before asking for prices, write down what a good month from your website looks like: more calls, more WhatsApp enquiries, quote requests, bookings or online orders. That answer decides the pages, the languages and the features worth paying for. A clinic, a contractor and an online store in the same city should not buy the same website. Once the outcome is clear, every quote can be judged the same way: does this spending move a ready customer closer to contacting or buying from you? Anything that does not — decorative effects, pages nobody reads, tools your team will never open — is cost without return, whatever the total says.",
+      },
+      {
+        type: "heading",
+        text: "What Novalix charges, as a reference point",
+      },
+      {
+        type: "paragraph",
+        text: 'Providers in and for the Saudi market price very differently, and we will not pretend one number describes the whole market. What we can state plainly is our own pricing. At Novalix, a Business Growth website — up to ten custom pages, enquiry forms, WhatsApp and email integration, SEO-ready structure and speed work — starts from $699. An Ecommerce Store, with product and collection structure, mobile shopping, checkout and payment or cash-on-delivery setup, starts from $899. AI Lead Automation, for businesses drowning in repeated enquiries, starts from $499. Larger or unusual requirements are quoted individually after we understand the scope. "Starts from" means exactly that: your final quote depends on pages, languages, content and integrations, and it is confirmed in writing before work begins. Our [pricing](/pricing/) page lists what each package includes, so you can compare any quote — ours included — item by item.',
+      },
+      {
+        type: "heading",
+        text: "The factors that move the price",
+      },
+      {
+        type: "paragraph",
+        text: "Most quotes differ because they include different things, not because one provider is simply cheaper. Pages are the obvious driver: a focused site covering home, services, about and contact costs less than separate pages for every service and city you serve — though those extra pages are often exactly what helps customers find you. Design matters too. A template adapted to your business is usually the cheapest route, a custom design shaped around how your customers buy costs more and usually converts better, and heavy templates can be slow enough to lose the customers they were meant to win. Content is the hidden one: if you supply finished words and photos, the build is faster and cheaper; if the provider writes your copy, sources images and structures your services, you are paying for that thinking as well as the pages.",
+      },
+      {
+        type: "list",
+        items: [
+          "Pages and structure: core pages only, or a page per service and area so each can be found in search.",
+          "Languages: Arabic only, English only, or a proper bilingual build with right-to-left design.",
+          "Selling and booking: enquiry forms only, or payments, cash on delivery, bookings and order notifications.",
+          "Content: your finished words and photos, or copywriting and image work included in the quote.",
+          "Integrations: WhatsApp, email, maps, analytics, a customer database or inventory tools connected for you.",
+          "After launch: hosting, updates, backups, small changes and support — included, or billed later.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Arabic and English: budget for two real versions",
+      },
+      {
+        type: "paragraph",
+        text: "For many Saudi businesses the biggest cost decision is language. Customers often search and decide in Arabic, while partners, suppliers and some premium clients check you in English. Serving both properly means more than a translation button: Arabic pages need a genuine right-to-left layout, a readable Arabic font, native-quality copy, and their own web addresses so Google can index each language separately. That is real additional work, and a quote that includes it will rightly cost more than a single-language site — but it also opens a second set of searches and a second audience for the same business. The cheaper shortcut, machine-translated text swapped onto one page, is invisible to search engines and easy for customers to spot. We explain the full picture in [building an Arabic and English website for the Saudi market](/insights/building-arabic-english-website-saudi-market/). If budget is tight, launch your core pages properly in both languages and add longer content later; cutting the bilingual structure itself is the expensive mistake, because retrofitting it costs more than building it in.",
+      },
+      {
+        type: "heading",
+        text: "The costs after launch day",
+      },
+      {
+        type: "paragraph",
+        text: "The build price is only part of the budget. Every website also needs a domain name, hosting, security updates, backups and occasional small changes as your services, prices or opening hours evolve. Some quotes bundle these in; others leave them out and the bill arrives later. Neither approach is dishonest, but you cannot compare two quotes until both cover the same things. At Novalix, Website Care is $59 a month and Ecommerce Care is $99 a month, covering backups, security checks, form testing and minor changes or product updates. Whatever provider you choose, ask the same questions: what exactly is included, what will I pay every month or year after launch, who owns the domain and the website if we part ways, and how quickly can small changes be made? Clear answers are a good sign at any price; vague ones are a warning, whatever the headline figure. The same thinking applies in other markets, as we covered in [how much a small business website costs in Belgium](/insights/how-much-does-a-small-business-website-cost-in-belgium/).",
+      },
+      {
+        type: "heading",
+        text: "How long it takes, and why that affects cost",
+      },
+      {
+        type: "paragraph",
+        text: "Timeline and budget are linked. A focused business website, with content ready and decisions made quickly, is usually measured in weeks rather than months. A bilingual build, an online store with a large catalogue, or custom features such as bookings and customer accounts take longer because there is simply more to design, write, test and connect. The most common cause of delay is not the building — it is waiting for words, photos, prices and approvals. You can protect both your schedule and your budget by preparing your service list, prices and photos before the project starts, and by asking the provider to agree the scope, the milestones and the launch target in writing. A provider who will not commit to a written scope is asking you to fund an open-ended project.",
+      },
+      {
+        type: "heading",
+        text: "Judge the price by the enquiries it should produce",
+      },
+      {
+        type: "paragraph",
+        text: 'A website is not a poster; it is a member of staff that works every hour. The right question is not "which quote is cheapest?" but "which website is most likely to bring enquiries worth more than it costs?" That means fast loading on phones, clear Arabic and English where your customers need them, obvious call and WhatsApp options on every page, and search foundations — page titles, descriptions, a sitemap — built in from day one. No honest provider can guarantee a number-one ranking on Google, and you should be careful with anyone who does. What a good provider can promise is a site built so customers can find it, understand it and act on it, with the scope and price agreed before work starts. A [custom website](/services/custom-websites/) planned around your customers is how that happens; if you sell products, our [Shopify and e-commerce service](/services/shopify-ecommerce/) covers the store side.',
+      },
+      {
+        type: "paragraph",
+        text: "Budget for the outcome first: the pages, languages and features that turn Saudi searches into calls, messages and orders, plus the care that keeps the site accurate after launch. Compare quotes item by item, insist on written scope and ownership, and be suspicious of any price that seems too low to include the essentials — the missing items usually reappear as later bills or lost enquiries. [Talk to Novalix](/contact/) about your business, your customers and the languages they search in, and we will tell you plainly what your website should include, what it should cost, and what you can safely skip.",
+      },
+    ],
+  },
+  {
     slug: "website-vs-web-application-small-business",
     title: "Website vs. Web Application: Does Your Small Business Need One?",
     description:
