@@ -27,11 +27,12 @@ const companyLinks = [
 /**
  * Markets with a page of their own link to it — the old footer carried these
  * internal links and the Belgium, Saudi and Australia pages still need them.
- * The UAE and Pakistan have no page yet, so they stay plain labels.
+ * The UAE entry points at the Sharjah page; Pakistan has no page yet, so it
+ * stays a plain label.
  */
 const markets = [
   { label: "Saudi Arabia", href: "/sa/en/web-design-saudi-arabia/", lang: undefined },
-  { label: "UAE", href: undefined, lang: undefined },
+  { label: "UAE · Sharjah", href: "/ae/en/web-design-sharjah/", lang: undefined },
   { label: "Belgium", href: "/be/en/web-design-belgium/", lang: undefined },
   { label: "Belgique", href: "/be/fr/creation-site-web-belgique/", lang: "fr" },
   { label: "België", href: "/be/nl/webdesign-belgie/", lang: "nl" },

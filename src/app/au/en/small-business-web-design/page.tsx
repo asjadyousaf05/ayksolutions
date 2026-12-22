@@ -261,6 +261,17 @@ export default function AustraliaWebDesignPage() {
           </div>
         </div>
       </MotionSection>
+      <MotionSection>
+        <div className="wrap">
+          <p className="mkt-note" data-rv>
+            Selling into the Emirates as well? See our{" "}
+            <Link href="/ae/en/web-design-sharjah/">
+              web design for Sharjah &amp; Ajman businesses
+            </Link>{" "}
+            — the same remote process, with AED pricing.
+          </p>
+        </div>
+      </MotionSection>
       <MotionSection className="cta-sec">
         <div className="wrap">
           <div className="cta" data-rv="scale">
