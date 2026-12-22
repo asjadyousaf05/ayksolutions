@@ -222,8 +222,8 @@ export default function ProjectsPage() {
           <div className="rule" aria-hidden="true" />
           <div className="row">
             <p data-rv>
-              Explore Dine3D and Tool Mixo, the products we run ourselves, and the websites and
-              stores we&apos;ve built for clients in Saudi Arabia and Pakistan.{" "}
+              Explore Dine3D, Tool Mixo and NameRankly, the products we run ourselves, and the
+              websites and stores we&apos;ve built for clients in Saudi Arabia and Pakistan.{" "}
               <b>No stock screenshots and no invented numbers</b> — where a site is live, its case
               study links straight to it.
             </p>
@@ -272,8 +272,9 @@ export default function ProjectsPage() {
                 <h2 className="fill">Stores, marketplaces and platforms, too.</h2>
               </div>
               <p data-rv>
-                The rest of the archive: ecommerce, a multi-vendor marketplace, modular construction
-                and an AI interview platform. Every card opens its full case study.
+                The rest of the archive: ecommerce, a multi-vendor marketplace, modular
+                construction, an AI interview platform and our US baby-name data product. Every card
+                opens its full case study.
               </p>
             </div>
             <div className="in-grid c3">
