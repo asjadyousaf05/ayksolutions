@@ -36,6 +36,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   GUIDED_STEPS,
   QUICK,
@@ -75,6 +76,7 @@ import {
   localizedUnknown,
   type ChatLanguage,
 } from "./language";
+import { chatUi } from "./ui";
 import "./chat.css";
 
 type Entry = {
@@ -224,13 +226,14 @@ function ActionLink({ action }: { action: ChatAction }) {
   );
 }
 
-function Card({ card }: { card: ChatCard }) {
+function Card({ card, lang }: { card: ChatCard; lang: ChatLanguage }) {
+  const ui = chatUi(lang);
   if (card.kind === "pricing" || card.kind === "care") {
     const rows = card.kind === "pricing" ? CHAT_PRICES : CHAT_CARE;
     return (
       <div className="nvchat-card is-dark">
         <p className="nvchat-eyebrow">
-          {card.kind === "pricing" ? "Starting from · USD" : "Monthly care · USD"}
+          {card.kind === "pricing" ? ui.startingFrom : ui.monthlyCare}
         </p>
         {rows.map((row) => (
           <div className="nvchat-price" key={row.id}>
@@ -241,11 +244,7 @@ function Card({ card }: { card: ChatCard }) {
             <strong>{row.price}</strong>
           </div>
         ))}
-        {card.kind === "pricing" && (
-          <p className="nvchat-card-foot">
-            Care after launch: Website $59/mo · Ecommerce $99/mo. Final quote in writing, always.
-          </p>
-        )}
+        {card.kind === "pricing" && <p className="nvchat-card-foot">{ui.careFoot}</p>}
       </div>
     );
   }
@@ -253,7 +252,7 @@ function Card({ card }: { card: ChatCard }) {
   if (card.kind === "projects") {
     return (
       <div className="nvchat-card">
-        <p className="nvchat-eyebrow">Selected work</p>
+        <p className="nvchat-eyebrow">{ui.selectedWork}</p>
         {CHAT_PROJECTS.map((project) => (
           <Link className="nvchat-project" href={project.href} key={project.href}>
             <span className="nvchat-project-main">
@@ -274,7 +273,7 @@ function Card({ card }: { card: ChatCard }) {
     const message = DEFAULT_WHATSAPP_MESSAGE;
     return (
       <div className="nvchat-card">
-        <p className="nvchat-eyebrow">Talk to the team</p>
+        <p className="nvchat-eyebrow">{ui.talkTeam}</p>
         <a
           className="nvchat-contact is-whatsapp"
           href={primaryWhatsapp(message)}
@@ -283,8 +282,10 @@ function Card({ card }: { card: ChatCard }) {
         >
           <WhatsAppIcon size={19} />
           <span>
-            <b>WhatsApp us — primary line</b>
-            <small>Pakistan · {CHAT_FACTS.whatsappPakistan.phone}</small>
+            <b>{ui.whatsappPrimary}</b>
+            <small>
+              {ui.pakistan} · {CHAT_FACTS.whatsappPakistan.phone}
+            </small>
           </span>
           <ArrowIcon />
         </a>
@@ -296,8 +297,10 @@ function Card({ card }: { card: ChatCard }) {
         >
           <WhatsAppIcon size={19} />
           <span>
-            <b>Belgium business contact</b>
-            <small>{CHAT_FACTS.whatsappBelgium.phone} · Brussels</small>
+            <b>{ui.belgiumContact}</b>
+            <small>
+              {CHAT_FACTS.whatsappBelgium.phone} · {ui.brussels}
+            </small>
           </span>
           <ArrowIcon />
         </a>
@@ -307,7 +310,7 @@ function Card({ card }: { card: ChatCard }) {
           </span>
           <span>
             <b>{CHAT_FACTS.email}</b>
-            <small>A human replies {CHAT_FACTS.replyTime}</small>
+            <small>{ui.humanReplies}</small>
           </span>
           <ArrowIcon />
         </a>
@@ -352,6 +355,10 @@ function Card({ card }: { card: ChatCard }) {
 /* ------------------------------------------------------------------ */
 
 export function ChatWidget() {
+  // Page language from the first render — an Arabic page must never
+  // flash English chrome while an effect catches up.
+  const pathname = usePathname() ?? "/";
+  const pageLanguage = languageFromPathname(pathname);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [proactive, setProactive] = useState<string | null>(null);
@@ -360,29 +367,37 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [mode, setModeState] = useState<Mode>({ kind: "idle" });
   const [entries, setEntries] = useState<Entry[]>(() =>
-    openingTurn().messages.map((m, i) => ({ id: i + 1, role: "bot" as const, ...m })),
+    (localizedOpening(pageLanguage) ?? openingTurn()).messages.map((m, i) => ({
+      id: i + 1,
+      role: "bot" as const,
+      ...m,
+    })),
   );
-  const [quick, setQuick] = useState<QuickReply[]>(() => openingTurn().quick ?? []);
-  const [language, setLanguageState] = useState<ChatLanguage>("en");
-  const languageRef = useRef<ChatLanguage>("en");
+  const [quick, setQuick] = useState<QuickReply[]>(
+    () => (localizedOpening(pageLanguage) ?? openingTurn()).quick ?? [],
+  );
+  const [language, setLanguageState] = useState<ChatLanguage>(pageLanguage);
+  const ui = chatUi(language);
+  const languageRef = useRef<ChatLanguage>(pageLanguage);
   const setLanguage = useCallback((next: ChatLanguage) => {
     languageRef.current = next;
     setLanguageState(next);
   }, []);
 
-  // Visitors on Arabic/French/Dutch market pages are greeted in that
-  // language; everyone else switches the moment they write in one.
+  // Client-side navigation into another language's pages re-localises
+  // the chrome too — unless a conversation is already under way, in
+  // which case the visitor's own language wins.
+  const pageLanguageRef = useRef(pageLanguage);
   useEffect(() => {
-    const lang = languageFromPathname(window.location.pathname);
-    if (lang === "en") return;
-    setLanguage(lang);
-    const opening = localizedOpening(lang);
-    if (opening) {
-      setEntries(opening.messages.map((m, i) => ({ id: i + 1, role: "bot" as const, ...m })));
-      setQuick(opening.quick ?? []);
-    }
+    if (pageLanguage === pageLanguageRef.current) return;
+    pageLanguageRef.current = pageLanguage;
+    if (entriesRef.current.some((e) => e.role === "user")) return;
+    setLanguage(pageLanguage);
+    const opening = localizedOpening(pageLanguage) ?? openingTurn();
+    setEntries(opening.messages.map((m, i) => ({ id: i + 1, role: "bot" as const, ...m })));
+    setQuick(opening.quick ?? []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pageLanguage]);
 
   const idRef = useRef(100);
   const modeRef = useRef<Mode>({ kind: "idle" });
@@ -549,14 +564,23 @@ export function ChatWidget() {
         {
           card: {
             kind: "summary",
-            title: "Your brief",
+            title: chatUi(languageRef.current).yourBrief,
             rows: [
-              { label: "Name", value: lead.name },
-              ...(lead.email ? [{ label: "Email", value: lead.email }] : []),
-              ...(lead.phone ? [{ label: "WhatsApp", value: lead.phone }] : []),
-              { label: "Need", value: lead.need },
+              { label: chatUi(languageRef.current).summary.name, value: lead.name },
+              ...(lead.email
+                ? [{ label: chatUi(languageRef.current).summary.email, value: lead.email }]
+                : []),
+              ...(lead.phone
+                ? [{ label: chatUi(languageRef.current).summary.whatsapp, value: lead.phone }]
+                : []),
+              { label: chatUi(languageRef.current).summary.need, value: lead.need },
               ...(profileRef.current.goal
-                ? [{ label: "Goal", value: profileRef.current.goal }]
+                ? [
+                    {
+                      label: chatUi(languageRef.current).summary.goal,
+                      value: profileRef.current.goal,
+                    },
+                  ]
                 : []),
             ],
           },
@@ -1174,31 +1198,31 @@ export function ChatWidget() {
   };
 
   const placeholder =
-    mode.kind === "guided"
+    mode.kind === "guided" && language === "en"
       ? GUIDED_STEPS[mode.step].placeholder
       : mode.kind === "lead"
         ? {
-            name: "Your name",
-            contact: "Email or WhatsApp number",
-            need: "About your business…",
-            confirm: leadRef.current.email ? "Type yes to send" : "Or ask me anything else…",
+            name: ui.placeholder.yourName,
+            contact: ui.placeholder.emailOrWhatsapp,
+            need: ui.placeholder.aboutBusiness,
+            confirm: leadRef.current.email ? ui.placeholder.typeYes : ui.placeholder.askAnything,
           }[mode.step]
-        : (localizedPlaceholder(language) ?? "Ask about prices, timelines, SEO…");
+        : (localizedPlaceholder(language) ?? ui.placeholder.askPrices);
 
   return (
-    <div className="nvchat">
+    <div className="nvchat" lang={language} dir={isRtl(language) ? "rtl" : "ltr"}>
       {open && <div className="nvchat-backdrop" onClick={closeChat} aria-hidden="true" />}
 
       {!open && proactive && (
         <div className="nvchat-proactive" role="status">
           <button type="button" className="nvchat-proactive-main" onClick={openChat}>
-            <span className="nvchat-proactive-label">Novalix assistant</span>
-            <span>{proactive}</span>
+            <span className="nvchat-proactive-label">{ui.assistantLabel}</span>
+            <span>{language === "en" ? proactive : ui.proactive}</span>
           </button>
           <button
             type="button"
             className="nvchat-proactive-x"
-            aria-label="Dismiss chat suggestion"
+            aria-label={ui.dismiss}
             onClick={() => {
               setProactive(null);
               try {
@@ -1220,15 +1244,15 @@ export function ChatWidget() {
             type="button"
             className="nvchat-launcher-main"
             onClick={openChat}
-            aria-label="Open the Novalix chat assistant"
+            aria-label={ui.openAssistant}
             aria-haspopup="dialog"
           >
             <span className="nvchat-launcher-chip">
               <ChatIcon />
             </span>
             <span className="nvchat-launcher-text">
-              <b>Ask Novalix</b>
-              <small>Prices in seconds</small>
+              <b>{ui.askNovalix}</b>
+              <small>{ui.pricesInSeconds}</small>
             </span>
           </button>
           <a
@@ -1236,8 +1260,8 @@ export function ChatWidget() {
             href={primaryWhatsapp(DEFAULT_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Chat with Novalix on WhatsApp, ${CHAT_FACTS.whatsappPakistan.phone}`}
-            title="WhatsApp us"
+            aria-label={ui.whatsappAria(CHAT_FACTS.whatsappPakistan.phone)}
+            title={ui.whatsappUs}
           >
             <WhatsAppIcon size={20} />
           </a>
@@ -1252,7 +1276,7 @@ export function ChatWidget() {
           lang={language}
           dir={isRtl(language) ? "rtl" : "ltr"}
           aria-modal="false"
-          aria-label="Novalix chat assistant"
+          aria-label={ui.dialogLabel}
           onKeyDown={onPanelKeyDown}
         >
           <header className="nvchat-head">
@@ -1260,13 +1284,11 @@ export function ChatWidget() {
               <p className="nvchat-head-eyebrow">
                 <span className="nvchat-dot" aria-hidden="true" />
                 <span>
-                  Novalix<i>.</i> · Project assistant
+                  Novalix<i>.</i> · {ui.projectAssistant}
                 </span>
               </p>
-              <h2>Let&apos;s plan your build</h2>
-              <p className="nvchat-head-sub">
-                Instant answers from our assistant · a human replies {CHAT_FACTS.replyTime}
-              </p>
+              <h2>{ui.planBuild}</h2>
+              <p className="nvchat-head-sub">{ui.headSub}</p>
             </div>
             <div className="nvchat-head-actions">
               <a
@@ -1274,8 +1296,8 @@ export function ChatWidget() {
                 href={primaryWhatsapp(DEFAULT_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Continue on WhatsApp"
-                title="WhatsApp us"
+                aria-label={ui.continueWhatsapp}
+                title={ui.whatsappUs}
               >
                 <WhatsAppIcon size={18} />
               </a>
@@ -1283,7 +1305,7 @@ export function ChatWidget() {
                 type="button"
                 className="nvchat-close"
                 onClick={closeChat}
-                aria-label="Close chat"
+                aria-label={ui.closeChat}
               >
                 <CloseIcon />
               </button>
@@ -1291,7 +1313,7 @@ export function ChatWidget() {
           </header>
 
           <div className="nvchat-scroll" ref={scrollRef}>
-            <div className="nvchat-log" role="log" aria-live="polite" aria-label="Conversation">
+            <div className="nvchat-log" role="log" aria-live="polite" aria-label={ui.conversation}>
               {entries.map((entry) =>
                 entry.role === "user" ? (
                   <div className="nvchat-row is-user" key={entry.id}>
@@ -1304,7 +1326,7 @@ export function ChatWidget() {
                     </span>
                     <div className="nvchat-bot">
                       {entry.text && <div className="nvchat-bubble">{renderText(entry.text)}</div>}
-                      {entry.card && <Card card={entry.card} />}
+                      {entry.card && <Card card={entry.card} lang={language} />}
                       {entry.actions && entry.actions.length > 0 && (
                         <div className="nvchat-actions">
                           {entry.actions.map((action) => (
@@ -1317,7 +1339,7 @@ export function ChatWidget() {
                 ),
               )}
               {typing && (
-                <div className="nvchat-row" role="status" aria-label="Assistant is typing">
+                <div className="nvchat-row" role="status" aria-label={ui.typing}>
                   <span className="nvchat-avatar" aria-hidden="true">
                     N<i>.</i>
                   </span>
@@ -1331,7 +1353,7 @@ export function ChatWidget() {
             </div>
 
             {quick.length > 0 && !typing && (
-              <div className="nvchat-quick" aria-label="Suggested replies">
+              <div className="nvchat-quick" aria-label={ui.suggested}>
                 {quick.map((reply) =>
                   reply.href ? (
                     <a
@@ -1342,7 +1364,8 @@ export function ChatWidget() {
                       rel={reply.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     >
                       {reply.whatsapp && <WhatsAppIcon size={14} />}
-                      {localizedQuickLabel(reply.action, reply.label, language)}
+                      {(reply.action && ui.quick[reply.action]) ||
+                        localizedQuickLabel(reply.action, reply.label, language)}
                     </a>
                   ) : (
                     <button
@@ -1351,7 +1374,8 @@ export function ChatWidget() {
                       className="nvchat-chip"
                       onClick={() => handleQuick(reply)}
                     >
-                      {localizedQuickLabel(reply.action, reply.label, language)}
+                      {(reply.action && ui.quick[reply.action]) ||
+                        localizedQuickLabel(reply.action, reply.label, language)}
                     </button>
                   ),
                 )}
@@ -1367,7 +1391,7 @@ export function ChatWidget() {
             }}
           >
             <label className="nvchat-sr" htmlFor="nvchat-input">
-              Message the Novalix assistant
+              {ui.messageLabel}
             </label>
             <textarea
               id="nvchat-input"
@@ -1393,18 +1417,18 @@ export function ChatWidget() {
               type="submit"
               className="nvchat-send"
               disabled={!input.trim()}
-              aria-label="Send message"
+              aria-label={ui.send}
             >
               <SendIcon />
             </button>
             <p className="nvchat-composer-note">
-              Automated assistant · real prices ·{" "}
+              {ui.composerNote}{" "}
               <a
                 href={primaryWhatsapp(DEFAULT_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp a human
+                {ui.whatsappHuman}
               </a>
             </p>
           </form>

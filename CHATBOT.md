@@ -51,6 +51,9 @@ site renders:
 - [ ] New claim anywhere on the site → the bot must not repeat it
       unless it's true and sourced. No partnership claims
       (Claude/Google/AWS), no ranking guarantees, no invented stats.
+- [ ] New language/market page → widget chrome strings in
+      `src/components/chat/ui.ts` for that language (header, launcher,
+      cards, aria labels); page language drives the initial UI.
 - [ ] After deploy, ask the live bot: one price question, one question
       about the thing you just changed, one in Arabic or French.
       Prices must match the pricing page digit for digit.
