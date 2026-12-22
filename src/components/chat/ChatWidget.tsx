@@ -13,8 +13,9 @@
  * back when you scroll up.
  *
  * Answers come from the local brain first (brain.ts) — instant, and the
- * same honest numbers every time. /api/chat only sees free text the brain
- * can't answer confidently, with a short timeout, and a human handoff is
+ * same honest numbers every time. /api/chat (Groq, server-side key) only sees free text the brain
+ * can't answer confidently, in the visitor's language (EN/AR/FR/NL/UR),
+ * with a short timeout, and a human handoff is
  * always one tap away. /api/contact requires a valid email, so only
  * email leads are posted there; a visitor who'd rather use WhatsApp gets
  * the brief prefilled for Asjad straight away, never a doomed request or
@@ -62,6 +63,18 @@ import {
   belgiumWhatsapp,
   primaryWhatsapp,
 } from "./knowledge";
+import {
+  detectLanguage,
+  isRtl,
+  languageFromPathname,
+  localizedAnswer,
+  localizedIntent,
+  localizedOpening,
+  localizedPlaceholder,
+  localizedQuickLabel,
+  localizedUnknown,
+  type ChatLanguage,
+} from "./language";
 import "./chat.css";
 
 type Entry = {
@@ -350,6 +363,26 @@ export function ChatWidget() {
     openingTurn().messages.map((m, i) => ({ id: i + 1, role: "bot" as const, ...m })),
   );
   const [quick, setQuick] = useState<QuickReply[]>(() => openingTurn().quick ?? []);
+  const [language, setLanguageState] = useState<ChatLanguage>("en");
+  const languageRef = useRef<ChatLanguage>("en");
+  const setLanguage = useCallback((next: ChatLanguage) => {
+    languageRef.current = next;
+    setLanguageState(next);
+  }, []);
+
+  // Visitors on Arabic/French/Dutch market pages are greeted in that
+  // language; everyone else switches the moment they write in one.
+  useEffect(() => {
+    const lang = languageFromPathname(window.location.pathname);
+    if (lang === "en") return;
+    setLanguage(lang);
+    const opening = localizedOpening(lang);
+    if (opening) {
+      setEntries(opening.messages.map((m, i) => ({ id: i + 1, role: "bot" as const, ...m })));
+      setQuick(opening.quick ?? []);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const idRef = useRef(100);
   const modeRef = useRef<Mode>({ kind: "idle" });
@@ -799,10 +832,10 @@ export function ChatWidget() {
    * and the route labels its own fallback so we can ignore it and hand off
    * to a human instead — a generic paragraph is worse than an honest "ask us".
    */
-  const askApi = useCallback(async (question: string): Promise<boolean> => {
+  const askApi = useCallback(async (question: string, lang: ChatLanguage): Promise<boolean> => {
     setTyping(true);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 15000);
     let entryId: number | null = null;
     let collected = "";
     try {
@@ -813,11 +846,15 @@ export function ChatWidget() {
           role: e.role === "user" ? "user" : "assistant",
           content: (e.text ?? "").slice(0, 600),
         }));
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/api/chat/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        body: JSON.stringify({ messages: [...history, { role: "user", content: question }] }),
+        body: JSON.stringify({
+          messages: [...history, { role: "user", content: question }],
+          language: lang,
+          pathname: window.location.pathname,
+        }),
       });
       if (!response.ok || !response.body) return false;
       if (response.headers.get("x-novalix-chat") !== "ai") return false;
@@ -896,7 +933,20 @@ export function ChatWidget() {
         await answerGuided(step, option.value);
         return;
       }
-      pushUser(reply.label);
+      pushUser(localizedQuickLabel(action, reply.label, languageRef.current));
+      const lang = languageRef.current;
+      if (lang !== "en" && action.startsWith("intent:")) {
+        const intent = action.slice(7);
+        const turn =
+          intent === "pricing" || intent === "work" || intent === "human" || intent === "seo"
+            ? localizedAnswer(intent, lang)
+            : null;
+        if (turn) {
+          setMode({ kind: "idle" });
+          await pushTurn(turn);
+          return;
+        }
+      }
       if (action.startsWith("flow:")) await startGuided(action.slice(5));
       else if (action.startsWith("intent:")) {
         setMode({ kind: "idle" });
@@ -963,13 +1013,33 @@ export function ChatWidget() {
         return;
       }
 
+      const lang = detectLanguage(text, languageRef.current);
+      if (lang !== languageRef.current) setLanguage(lang);
+
+      if (lang !== "en") {
+        // Core questions answered locally in-language (exact numbers);
+        // everything else goes to Groq with the language pinned.
+        const intent = localizedIntent(text);
+        const turn = intent ? localizedAnswer(intent, lang) : null;
+        if (turn) {
+          await pushTurn(turn);
+          return;
+        }
+        const answered = await askApi(text, lang);
+        if (!answered) {
+          const unknown = localizedUnknown(lang, text);
+          await pushTurn(unknown ?? unknownTurn(text), 260);
+        }
+        return;
+      }
+
       const local = respondFreeText(text);
       if (local) {
         await pushTurn(local.turn);
         if (local.turn.effect === "guided") await askGuidedStep(0);
         return;
       }
-      const answered = await askApi(text);
+      const answered = await askApi(text, lang);
       if (!answered) await pushTurn(unknownTurn(text), 260);
     });
   };
@@ -1113,7 +1183,7 @@ export function ChatWidget() {
             need: "About your business…",
             confirm: leadRef.current.email ? "Type yes to send" : "Or ask me anything else…",
           }[mode.step]
-        : "Ask about prices, timelines, SEO…";
+        : (localizedPlaceholder(language) ?? "Ask about prices, timelines, SEO…");
 
   return (
     <div className="nvchat">
@@ -1179,6 +1249,8 @@ export function ChatWidget() {
           ref={panelRef}
           className={`nvchat-panel${closing ? " is-closing" : ""}`}
           role="dialog"
+          lang={language}
+          dir={isRtl(language) ? "rtl" : "ltr"}
           aria-modal="false"
           aria-label="Novalix chat assistant"
           onKeyDown={onPanelKeyDown}
@@ -1245,8 +1317,8 @@ export function ChatWidget() {
                 ),
               )}
               {typing && (
-                <div className="nvchat-row" aria-hidden="true">
-                  <span className="nvchat-avatar">
+                <div className="nvchat-row" role="status" aria-label="Assistant is typing">
+                  <span className="nvchat-avatar" aria-hidden="true">
                     N<i>.</i>
                   </span>
                   <div className="nvchat-typing">
@@ -1270,7 +1342,7 @@ export function ChatWidget() {
                       rel={reply.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     >
                       {reply.whatsapp && <WhatsAppIcon size={14} />}
-                      {reply.label}
+                      {localizedQuickLabel(reply.action, reply.label, language)}
                     </a>
                   ) : (
                     <button
@@ -1279,7 +1351,7 @@ export function ChatWidget() {
                       className="nvchat-chip"
                       onClick={() => handleQuick(reply)}
                     >
-                      {reply.label}
+                      {localizedQuickLabel(reply.action, reply.label, language)}
                     </button>
                   ),
                 )}

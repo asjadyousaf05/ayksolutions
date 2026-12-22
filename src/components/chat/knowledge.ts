@@ -14,6 +14,7 @@
  */
 
 import { businessIdentity, whatsappLink } from "@/data/businessIdentity";
+import { carePlans, mainPlans } from "@/data/pricing";
 
 export const CHAT_FACTS = {
   email: businessIdentity.email,
@@ -39,26 +40,14 @@ export type ChatPrice = {
   note: string;
 };
 
-/** Public starting-from prices, exactly as the pricing page lists them. */
+/** Public starting-from prices — derived from src/data/pricing.ts. */
 export const CHAT_PRICES: ChatPrice[] = [
-  {
-    id: "business",
-    name: "Business website",
-    price: "from $699",
-    note: "Up to 10 custom pages, lead forms, WhatsApp, blog, SEO-ready structure",
-  },
-  {
-    id: "ecommerce",
-    name: "Ecommerce store",
-    price: "from $899",
-    note: "Shopify or custom, product structure, checkout, payment or COD setup",
-  },
-  {
-    id: "automation",
-    name: "AI lead automation",
-    price: "from $499",
-    note: "Website assistant, FAQ setup, lead capture, human handoff",
-  },
+  ...mainPlans.map((plan) => ({
+    id: plan.id,
+    name: plan.title,
+    price: `from $${plan.priceUSD}`,
+    note: plan.features.slice(0, 4).join(", "),
+  })),
   {
     id: "software",
     name: "Custom software, POS & inventory",
@@ -67,20 +56,12 @@ export const CHAT_PRICES: ChatPrice[] = [
   },
 ];
 
-export const CHAT_CARE: ChatPrice[] = [
-  {
-    id: "website-care",
-    name: "Website Care",
-    price: "$59/mo",
-    note: "Backups, security checks, minor changes, form testing, support",
-  },
-  {
-    id: "ecommerce-care",
-    name: "Ecommerce Care",
-    price: "$99/mo",
-    note: "Product updates, banners, discounts, store maintenance, support",
-  },
-];
+export const CHAT_CARE: ChatPrice[] = carePlans.map((plan) => ({
+  id: plan.title.toLowerCase().replace(/\s+/g, "-"),
+  name: plan.title,
+  price: `$${plan.priceUSD}/mo`,
+  note: plan.features.slice(0, 4).join(", "),
+}));
 
 export type ChatProject = {
   name: string;
@@ -116,6 +97,13 @@ export const CHAT_PROJECTS: ChatProject[] = [
     detail:
       "Restaurant POS we build and run ourselves — ordering, tables and inventory in one place.",
     href: "/projects/dine3d",
+  },
+  {
+    name: "Climate Care Australia",
+    kind: "Australia · Energy upgrades",
+    detail:
+      "Victorian energy-upgrades website with local SEO structure, service pages and a lead-estimate flow.",
+    href: "https://climate-care-australia.pages.dev",
   },
   {
     name: "Tool Mixo",
