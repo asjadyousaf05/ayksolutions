@@ -13,10 +13,13 @@ const belgiumLanguages = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // The homepage and Insights listing change whenever a post lands, so
+  // their lastmod tracks the newest post instead of staying blank.
+  const latestPost = posts.reduce((max, post) => (post.date > max ? post.date : max), "");
   return [
-    ...["/", "/services/", "/projects/", "/about/", "/contact/", "/pricing/", "/insights/"].map(
-      entry,
-    ),
+    { url: `${domain}/`, lastModified: latestPost },
+    ...["/services/", "/projects/", "/about/", "/contact/", "/pricing/"].map(entry),
+    { url: `${domain}/insights/`, lastModified: latestPost },
     ...Object.values(belgiumLanguages).map((url) => ({
       url,
       alternates: { languages: belgiumLanguages },
