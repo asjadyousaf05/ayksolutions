@@ -94,48 +94,25 @@ export function useLowerMotion(ref: RefObject<HTMLElement | null>): void {
     });
 
     if (fills.length) {
-      // Cached document offsets + last-lit counts: this paint runs on scroll
-      // frames, and per-heading getBoundingClientRect there forced layout
-      // every frame whether the heading was on screen or not.
-      const docTops = fills.map((fill) => fill.el.getBoundingClientRect().top + window.scrollY);
-      const lastLit = fills.map(() => -1);
-      const paint = () => {
-        const vh = window.innerHeight;
-        fills.forEach((fill, index) => {
-          const top = docTops[index] - window.scrollY;
-          if (!reduced && (top > vh || top < -vh)) return;
-          const progress = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.42)));
-          const lit = reduced ? fill.words.length : Math.round(progress * fill.words.length);
-          if (lit === lastLit[index]) return;
-          lastLit[index] = lit;
-          fill.words.forEach((word, i) => word.classList.toggle("lit", i < lit));
-        });
-      };
-      let frame: number | null = null;
-      const onScroll = () => {
-        if (frame === null) {
-          frame = window.requestAnimationFrame(() => {
-            frame = null;
-            paint();
-          });
-        }
-      };
-      paint();
-      if (!reduced) {
-        const onResize = () => {
-          fills.forEach((fill, index) => {
-            docTops[index] = fill.el.getBoundingClientRect().top + window.scrollY;
-            lastLit[index] = -1;
-          });
-          onScroll();
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onResize);
-        cleanups.push(() => {
-          window.removeEventListener("scroll", onScroll);
-          window.removeEventListener("resize", onResize);
-          if (frame !== null) window.cancelAnimationFrame(frame);
-        });
+      // One-shot observer, no scroll listener (round 2 scroll fix).
+      fills.forEach((fill) =>
+        fill.words.forEach((word, i) => word.style.setProperty("--wd", `${i * 45}ms`)),
+      );
+      if (reduced || !("IntersectionObserver" in window)) {
+        fills.forEach((fill) => fill.words.forEach((word) => word.classList.add("lit")));
+      } else {
+        const fio = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.querySelectorAll(".w").forEach((w) => w.classList.add("lit"));
+              fio.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.35, rootMargin: "0px 0px -8% 0px" },
+        );
+        fills.forEach((fill) => fio.observe(fill.el));
+        cleanups.push(() => fio.disconnect());
       }
     }
 

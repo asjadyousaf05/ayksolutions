@@ -20,6 +20,7 @@ export const metadata: Metadata = {
       "nl-BE": canonicalUrl,
       "en-BE": `${domain}/be/en/web-design-belgium/`,
       "fr-BE": `${domain}/be/fr/creation-site-web-belgique/`,
+      "x-default": `${domain}/be/en/web-design-belgium/`,
     },
   },
   openGraph: {

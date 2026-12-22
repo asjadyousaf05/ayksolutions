@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { businessIdentity } from "@/data/businessIdentity";
 
 /**
@@ -26,6 +26,39 @@ const mobileLinks = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/**
+ * Language switcher — SEO rules (Asjad asked for professional + SEO-friendly):
+ * every option is a real crawlable <a href> to a real page, never JS-only
+ * translation and never an IP redirect. The site genuinely publishes three
+ * languages: English site-wide, plus French and Dutch Belgium pages.
+ * Arabic is NOT offered: /sa/ar/ is a noindex translation placeholder, and
+ * sending visitors (or crawlers) there would be fake. Mapping is predictable:
+ * on a Belgium page each language goes to its exact equivalent (the same
+ * URLs declared in hreflang); anywhere else French/Dutch land on their
+ * Belgium page and English stays on the current page.
+ */
+const BELGIUM = {
+  en: "/be/en/web-design-belgium/",
+  fr: "/be/fr/creation-site-web-belgique/",
+  nl: "/be/nl/webdesign-belgie/",
+} as const;
+type Lang = keyof typeof BELGIUM;
+const LANGUAGES: { code: Lang; label: string; short: string }[] = [
+  { code: "en", label: "English", short: "EN" },
+  { code: "fr", label: "Français", short: "FR" },
+  { code: "nl", label: "Nederlands", short: "NL" },
+];
+function currentLang(pathname: string): Lang {
+  if (pathname.startsWith("/be/fr/")) return "fr";
+  if (pathname.startsWith("/be/nl/")) return "nl";
+  return "en";
+}
+function langHref(pathname: string, lang: Lang): string {
+  const onBelgium = Object.values(BELGIUM).some((href) => pathname.startsWith(href));
+  if (onBelgium) return BELGIUM[lang];
+  return lang === "en" ? pathname : BELGIUM[lang];
+}
+
 function ArrowChip() {
   return (
     <span className="chip">
@@ -47,22 +80,7 @@ export function Header() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("novalix-theme", next ? "dark" : "light");
-    } catch {
-      // The theme still works for this visit when storage is unavailable.
-    }
-    setDark(next);
-  };
+  const lang = currentLang(pathname);
 
   // v7 flips the bar once the dark hero has passed underneath it.
   useEffect(() => {
@@ -151,32 +169,36 @@ export function Header() {
           </a>
 
           {/*
-            v7 has no theme toggle, but the inner pages still support dark and
-            the choice persists in localStorage. Dropping the button would
-            strand anyone who picked dark with no way back, so it stays as a
-            quiet circle that takes the bar's own colour in either state.
+            Language toggle where the dark/light button used to sit. A
+            <details> disclosure keeps the links in the server HTML for
+            crawlers while behaving like a normal dropdown for people.
           */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-            aria-pressed={dark}
-            style={{
-              width: 38,
-              height: 38,
-              flex: "none",
-              display: "grid",
-              placeItems: "center",
-              borderRadius: "50%",
-              border: `1px solid ${quietBorder ?? "rgba(255,255,255,.12)"}`,
-              background: "none",
-              color: "inherit",
-              cursor: "pointer",
-              opacity: 0.82,
-            }}
-          >
-            {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-          </button>
+          <details className="lang-menu">
+            <summary
+              aria-label={`Language: ${LANGUAGES.find((l) => l.code === lang)?.label}. Change language`}
+              style={quietBorder ? { borderColor: quietBorder } : undefined}
+            >
+              <Globe size={16} aria-hidden="true" />
+              <span>{lang.toUpperCase()}</span>
+              <ChevronDown size={14} aria-hidden="true" className="lang-chev" />
+            </summary>
+            <div className="lang-list" role="list">
+              {LANGUAGES.map((option) => (
+                <a
+                  key={option.code}
+                  href={langHref(pathname, option.code)}
+                  hrefLang={option.code === "en" ? "en-BE" : `${option.code}-BE`}
+                  lang={option.code}
+                  aria-current={option.code === lang ? "true" : undefined}
+                  className={option.code === lang ? "on" : undefined}
+                >
+                  <span>{option.label}</span>
+                  <span className="lang-short">{option.short}</span>
+                  {option.code === lang && <Check size={15} aria-hidden="true" />}
+                </a>
+              ))}
+            </div>
+          </details>
 
           <Link className="btn btn-red" href="/contact">
             Start a project <ArrowChip />
@@ -246,6 +268,20 @@ export function Header() {
               </ul>
             </nav>
 
+            <div className="lang-mobile" aria-label="Language">
+              {LANGUAGES.map((option) => (
+                <a
+                  key={option.code}
+                  href={langHref(pathname, option.code)}
+                  hrefLang={option.code === "en" ? "en-BE" : `${option.code}-BE`}
+                  lang={option.code}
+                  aria-current={option.code === lang ? "true" : undefined}
+                  className={option.code === lang ? "on" : undefined}
+                >
+                  {option.label}
+                </a>
+              ))}
+            </div>
             {/*
               Inline display is load-bearing: v7 hides `.nav .btn` below
               560px to keep the bar to a logo and a burger, and that rule
