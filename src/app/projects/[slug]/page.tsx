@@ -60,6 +60,11 @@ const META: Record<string, { industry: string; market: string; scope: string }> 
     market: "Our own product · Eight languages",
     scope: "Platform, image and PDF processing, multilingual SEO",
   },
+  namerankly: {
+    industry: "Baby-name data",
+    market: "Our own product · United States",
+    scope: "Data platform, programmatic SEO, static generation",
+  },
   dine3d: {
     industry: "Restaurants",
     market: "Our own product",

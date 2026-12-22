@@ -108,6 +108,38 @@ export const projectsData: Project[] = [
     featured: true,
   },
   {
+    slug: "namerankly",
+    title: "NameRankly",
+    category: "Our own product · Baby-name data platform",
+    filterCategories: ["Web Platforms"],
+    shortDescription:
+      "Our own US baby-name data product: 630 pages ranking names from Social Security birth records, 1880–2025.",
+    longDescription:
+      "NameRankly is a data product we built and run ourselves. It turns the US Social Security Administration's birth records — every name the SSA publishes, from 1880 to the latest 2025 data — into 630 fast, static pages: a chart page for each top name, top-50 rankings for all 50 states plus DC, trend lists such as the fastest rising and vintage comeback names, and tools to find or compare names. Every figure on the site traces back to the SSA records; nothing is estimated or invented, because a data product is only worth visiting if its numbers are right.",
+    challenge:
+      "Baby-name sites mostly recycle opinion lists. Parents searching for a name want the real numbers — how popular a name actually is, whether it is rising or fading, and how it ranks in their state — in pages Google can index and phones can load instantly.",
+    approach:
+      "We built one static Next.js system over the SSA dataset: every name, state and trend list is generated at build time into its own page with proper metadata and structured data, served from Cloudflare's edge. No database, no account, no waiting — the data is the product.",
+    whatWeDelivered:
+      "A live data platform of 630 pages — name charts spanning 1880–2025, state rankings, trend lists, a name finder and a compare tool — generated from official SSA birth records and deployed as a fully static site.",
+    valueStatement:
+      "It's the same discipline we sell to clients, running on our own product: real data, a page for every search, and speed that doesn't make visitors wait.",
+    thumbnail: "https://namerankly.com/og/default.png",
+    coverGradient: "from-stone-100 via-[#faf6ef] to-teal-950",
+    features: [
+      "630 pages generated from SSA birth records",
+      "Name popularity charts, 1880–2025",
+      "Top-50 rankings for every US state",
+      "Fastest rising and vintage comeback lists",
+      "Name finder and two-name comparison",
+      "Fully static, served from the edge",
+    ],
+    tags: ["Next.js", "Data product", "Programmatic SEO", "Static site"],
+    liveUrl: "https://namerankly.com",
+    status: "Live",
+    altText: "NameRankly US baby-name rankings from SSA birth records, 1880–2025",
+  },
+  {
     slug: "tamkeen-zone",
     title: "Tamkeen Zone",
     category: "Corporate Website · Business Services · Saudi Arabia",
