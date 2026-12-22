@@ -437,7 +437,14 @@ export function SelectedWork() {
     if (!section || !viewport || !track || !bar || !currentEl || !prev || !next) return;
 
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".gcard"));
+    const shots = cards.map((card) => card.querySelector<HTMLElement>(".gcard-shot"));
     const orbs = Array.from(section.querySelectorAll<HTMLElement>(".work-orb"));
+    // Card centres at paint position 0, measured in measure(). paint() runs
+    // every animation frame while scrolling; reading getBoundingClientRect
+    // per card there, right after writing transforms, forced a synchronous
+    // layout per frame — a real cause of the scroll lag Asjad reported.
+    let cardCentres: number[] = [];
+    let sectionStart = 0;
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let native = false;
     let max = 0;
@@ -450,10 +457,10 @@ export function SelectedWork() {
 
     const clamp = (value: number, low: number, high: number) =>
       Math.max(low, Math.min(high, value));
-    // Read fresh rather than cached like the preview: content above the
-    // section (hero media, fonts) can still settle after the first measure,
-    // and a stale start would offset the whole track.
-    const startY = () => section.getBoundingClientRect().top + window.scrollY;
+    // Cached in measure() (which reruns on load, fonts.ready and resize, so
+    // content above the section settling is still accounted for) instead of
+    // a layout read on every scroll frame.
+    const startY = () => sectionStart;
 
     const readTarget = () => {
       target = native ? viewport.scrollLeft : clamp(window.scrollY - startY(), 0, max);
@@ -473,17 +480,17 @@ export function SelectedWork() {
       const centre = window.innerWidth * (native ? 0.5 : 0.38);
       let best = Number.POSITIVE_INFINITY;
       cards.forEach((card, i) => {
-        const rect = card.getBoundingClientRect();
-        const distance = (rect.left + rect.width / 2 - centre) / window.innerWidth;
-        if (Math.abs(rect.left + rect.width / 2 - centre) < best) {
-          best = Math.abs(rect.left + rect.width / 2 - centre);
+        const cardCentre = (cardCentres[i] ?? centre) - x;
+        const distance = (cardCentre - centre) / window.innerWidth;
+        if (Math.abs(cardCentre - centre) < best) {
+          best = Math.abs(cardCentre - centre);
           active = i;
         }
         if (!native) {
           const away = clamp(Math.abs(distance), 0, 1);
           card.style.transform = `scale(${1 - away * 0.04}) translateY(${away * 10}px)`;
           card.style.opacity = String(1 - away * 0.18);
-          const shot = card.querySelector<HTMLElement>(".gcard-shot");
+          const shot = shots[i];
           if (shot) shot.style.transform = `translate3d(${clamp(distance, -1, 1) * -22}px,0,0)`;
         }
       });
@@ -495,6 +502,7 @@ export function SelectedWork() {
 
     const measure = () => {
       native = reducedQuery.matches || window.innerWidth <= 1024;
+      sectionStart = section.getBoundingClientRect().top + window.scrollY;
       section.classList.add("js");
       section.classList.toggle("native", native);
       if (native) {
@@ -507,11 +515,24 @@ export function SelectedWork() {
           if (shot) shot.style.transform = "";
         });
         max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        cardCentres = cards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return rect.left + rect.width / 2 + viewport.scrollLeft;
+        });
         paint(viewport.scrollLeft);
         return;
       }
       max = Math.max(0, track.scrollWidth - viewport.clientWidth);
       section.style.height = `${window.innerHeight + max}px`;
+      // Measure centres with the track at rest, then paint() subtracts x.
+      track.style.transform = "";
+      cards.forEach((card) => {
+        card.style.transform = "";
+      });
+      cardCentres = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        return rect.left + rect.width / 2;
+      });
       readTarget();
       current = target;
       paint(current);
@@ -526,7 +547,13 @@ export function SelectedWork() {
       if (current !== target) raf = window.requestAnimationFrame(loop);
     };
     const kick = () => {
-      if (raf === null && !native) raf = window.requestAnimationFrame(loop);
+      if (raf !== null || native) return;
+      // Only animate while the section is anywhere near the viewport;
+      // scrolling the rest of the page shouldn't run this loop at all.
+      const y = window.scrollY;
+      if (y < sectionStart - window.innerHeight || y > sectionStart + max + window.innerHeight)
+        return;
+      raf = window.requestAnimationFrame(loop);
     };
 
     const cardX = (index: number) => {
@@ -584,8 +611,13 @@ export function SelectedWork() {
       // nothing, rather than opening whichever card the drag ended over.
       dragTimer = window.setTimeout(() => viewport.classList.remove("dragging"), 60);
     };
+    let viewportFrame: number | null = null;
     const onViewportScroll = () => {
-      if (native) paint(viewport.scrollLeft);
+      if (!native || viewportFrame !== null) return;
+      viewportFrame = window.requestAnimationFrame(() => {
+        viewportFrame = null;
+        paint(viewport.scrollLeft);
+      });
     };
     const onResize = () => {
       window.clearTimeout(resizeTimer);
@@ -611,6 +643,7 @@ export function SelectedWork() {
     return () => {
       alive = false;
       if (raf !== null) window.cancelAnimationFrame(raf);
+      if (viewportFrame !== null) window.cancelAnimationFrame(viewportFrame);
       window.clearTimeout(resizeTimer);
       window.clearTimeout(dragTimer);
       viewport.removeEventListener("pointerdown", onPointerDown);

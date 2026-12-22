@@ -1038,12 +1038,17 @@ export function ChatWidget() {
   useEffect(() => {
     let last = window.scrollY;
     let frame = 0;
+    let compactNow = false;
     const onScroll = () => {
-      cancelAnimationFrame(frame);
+      if (frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         const y = window.scrollY;
-        if (y > 520 && y > last + 4) setCompact(true);
-        else if (y < last - 4 || y < 300) setCompact(false);
+        const next = y > 520 && y > last + 4 ? true : y < last - 4 || y < 300 ? false : compactNow;
+        if (next !== compactNow) {
+          compactNow = next;
+          setCompact(next);
+        }
         last = y;
       });
     };

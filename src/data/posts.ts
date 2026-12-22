@@ -34,6 +34,76 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-choose-a-web-design-company-australian-small-business",
+    title: "How to Choose a Web Design Company for an Australian Business",
+    description:
+      "How to choose a web design company in Australia that wins you enquiries — portfolio, process, ownership, SEO basics and the questions to ask before you sign.",
+    category: "Australia",
+    date: "2026-12-22",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "The right web design company does not just give your Australian small business a nicer-looking website. It gives you a website that turns local searches into phone calls, quote requests and bookings — and keeps doing it after launch day. The wrong one leaves you with a pretty page nobody finds, or a site you cannot update without paying for every small change. Choosing well is less about who has the flashiest portfolio and more about who asks the right questions about your customers. This guide walks through what to check before you sign anything, so the website you pay for actually earns its keep. Our [small business web design for Australia](/au/en/small-business-web-design/) page shows how we approach it.",
+      },
+      {
+        type: "heading",
+        text: "Start with your customers, not with design",
+      },
+      {
+        type: "paragraph",
+        text: "Before comparing companies, write down what a good website must do for your business. Which services bring the most profit? Which suburbs or cities do your customers come from? Do they call, book online, request a quote or buy? A good web design company will ask exactly these questions before talking about colours and layouts, because the answers decide the pages, the wording and the calls to action. If a company jumps straight to showing templates without asking who your customers are, that tells you the site will be built around a template, not around your enquiries. Benefit first is not a slogan; it is the order the work should happen in.",
+      },
+      {
+        type: "heading",
+        text: "Check the portfolio like a customer would",
+      },
+      {
+        type: "paragraph",
+        text: "Open the websites in a company's portfolio on your phone, the way your customers will. Does each site load quickly? Can you find the phone number or enquiry button without hunting? Do the pages explain clearly what the business offers and where, or is it all vague slogans? Look for businesses similar in size to yours, not only big brands, and check whether the work looks current or years old. Then ask what each project was meant to achieve and how it performed. A company that can talk about enquiries, bookings and search visibility — not just screenshots — is thinking about your return, not only its gallery. You can see that thinking in our own [projects](/projects/).",
+      },
+      {
+        type: "heading",
+        text: "Ask how customers will find the site",
+      },
+      {
+        type: "paragraph",
+        text: "A website nobody finds is an online brochure in a locked drawer. Ask every company how search is handled from the start: page titles and descriptions written for the services and areas you serve, clean page addresses, fast loading on mobile, and a sitemap so Google can index every page. Ask how your Google Business Profile will line up with the site, since local customers often find you there first. Be careful with anyone who guarantees a number-one ranking — nobody honest can promise that. What a good company can promise is solid foundations: a site built so Google can understand it and customers can act on it. The warning signs in [five signs your website is costing you customers](/insights/five-signs-your-website-is-costing-you-customers/) show what happens when those foundations are skipped.",
+      },
+      {
+        type: "list",
+        items: [
+          "Portfolio: live sites you can open on your phone, for businesses like yours, with results they can explain.",
+          "Process: who writes the words, who provides photos, how many design revisions, and what happens at each step.",
+          "Ownership: the domain, the website files and the content registered in your name, not held hostage.",
+          "SEO basics: titles, descriptions, sitemap, mobile speed and Google Business Profile alignment included from day one.",
+          "Support: who you contact after launch, how updates and small changes are handled, and what that costs.",
+          "Pricing in writing: what is included, what is extra, and no surprise fees for essentials like contact forms.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Ownership and support decide the long term",
+      },
+      {
+        type: "paragraph",
+        text: "Two questions protect you for years. First, who owns what? Your domain name should be registered to your business, and you should be able to take your website content with you if you ever change providers. Second, what happens after launch? Businesses change — new services, new staff, new prices — and a website that is hard to update slowly turns into wrong information that costs enquiries. Ask whether you can edit simple things yourself, how training or handover works, and how quickly small changes get done. A [custom website](/services/custom-websites/) built around your business, with clear ownership, avoids the trap of renting your own online presence back month after month.",
+      },
+      {
+        type: "heading",
+        text: "Compare quotes on what is included, not just the total",
+      },
+      {
+        type: "paragraph",
+        text: "Quotes for the same business can differ wildly because they rarely include the same things. One may cover copywriting, local SEO setup, contact forms and training; another may be design only, with every essential billed later. Line the quotes up item by item: pages, words, images, forms, search setup, launch checks and after-launch support. The cheapest quote is only cheap if it includes what brings enquiries; the most expensive is only worth it if you can see what the extra money buys. Our [pricing](/pricing/) page explains how we scope projects, so you can judge any quote — ours included — against the enquiries it should produce.",
+      },
+      {
+        type: "paragraph",
+        text: "Choose the company that talks about your customers before its own designs, shows live work you can test on your phone, builds search foundations in from the start, and puts ownership and support in writing. That combination is what turns a website from an expense into a steady source of enquiries. [Talk to Novalix](/contact/) about your business and your customers, and we will tell you plainly what your website should include — and what you can skip.",
+      },
+    ],
+  },
+  {
     slug: "building-arabic-english-website-saudi-market",
     title: "Building an Arabic and English Website for the Saudi Market",
     description:

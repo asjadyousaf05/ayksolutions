@@ -196,15 +196,26 @@ export function FillHeading({ text, as = "h2", className, id }: FillHeadingProps
     if (spans.length === 0) return;
 
     let frame = 0;
+    // Document offset cached once (refreshed on resize): paint runs on scroll
+    // frames, and a getBoundingClientRect there forces layout every frame
+    // for every heading on the page, on-screen or not.
+    let docTop = el.getBoundingClientRect().top + window.scrollY;
+    let lastLit = -1;
     const paint = () => {
       frame = 0;
       const vh = window.innerHeight;
-      const progress = Math.max(
-        0,
-        Math.min(1, (vh * 0.92 - el.getBoundingClientRect().top) / (vh * 0.42)),
-      );
+      const top = docTop - window.scrollY;
+      if (top > vh || top < -vh) return; // nowhere near the viewport
+      const progress = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.42)));
       const lit = Math.round(progress * spans.length);
+      if (lit === lastLit) return;
+      lastLit = lit;
       spans.forEach((span, i) => span.classList.toggle("lit", i < lit));
+    };
+    const onResize = () => {
+      docTop = el.getBoundingClientRect().top + window.scrollY;
+      lastLit = -1;
+      queue();
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(paint);
@@ -212,11 +223,11 @@ export function FillHeading({ text, as = "h2", className, id }: FillHeadingProps
 
     paint();
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    window.addEventListener("resize", onResize);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      window.removeEventListener("resize", onResize);
     };
   }, [split, text]);
 

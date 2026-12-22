@@ -4783,9 +4783,10 @@ html.dark {
   height: 38px;
 }
 .nvx.nav.scrolled {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  /* No backdrop-filter: a fixed full-width blur repaints on every scroll
+     frame and was the single biggest cause of scroll lag. 0.96 white reads
+     the same over page content. */
+  background: rgba(255, 255, 255, 0.96);
   border-bottom-color: var(--line);
   color: var(--ink);
 }
@@ -7387,7 +7388,9 @@ html.dark {
 .nvx .work-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(46px);
+  /* No filter: blur() — the radial gradients below already fade to
+     transparent, and blurring three ~700px layers that move on every
+     scroll frame was repainting most of the pinned viewport. */
   will-change: transform;
 }
 .nvx .orb-a {
@@ -7397,9 +7400,9 @@ html.dark {
   top: 16%;
   background: radial-gradient(
     closest-side,
-    rgba(52, 116, 199, 0.52),
-    rgba(52, 116, 199, 0.12) 58%,
-    transparent 74%
+    rgba(52, 116, 199, 0.4),
+    rgba(52, 116, 199, 0.1) 52%,
+    transparent 72%
   );
 }
 .nvx .orb-b {
@@ -7409,9 +7412,9 @@ html.dark {
   top: 34%;
   background: radial-gradient(
     closest-side,
-    rgba(232, 51, 42, 0.4),
-    rgba(232, 51, 42, 0.09) 58%,
-    transparent 74%
+    rgba(232, 51, 42, 0.3),
+    rgba(232, 51, 42, 0.07) 52%,
+    transparent 72%
   );
 }
 .nvx .orb-c {
@@ -7421,9 +7424,9 @@ html.dark {
   top: 8%;
   background: radial-gradient(
     closest-side,
-    rgba(154, 84, 199, 0.38),
-    rgba(224, 123, 18, 0.1) 62%,
-    transparent 76%
+    rgba(154, 84, 199, 0.28),
+    rgba(224, 123, 18, 0.07) 55%,
+    transparent 74%
   );
 }
 .nvx .work-head {
@@ -7529,8 +7532,8 @@ html.dark {
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05),
     0 42px 90px -34px rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(24px) saturate(1.55);
-  -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
   transform-origin: center center;
   user-select: none;
 }
@@ -7554,9 +7557,8 @@ html.dark {
   z-index: -1;
   inset: 16% 8% -8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--glow), transparent 74%);
-  filter: blur(42px);
-  opacity: 0.72;
+  background: radial-gradient(closest-side, var(--glow), transparent 72%);
+  opacity: 0.5;
   pointer-events: none;
 }
 .nvx .gcard-visual {
@@ -7591,12 +7593,10 @@ html.dark {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: #fff;
-  background: rgba(8, 11, 16, 0.42);
+  background: rgba(8, 11, 16, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
   padding: 8px 14px;
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
 }
 .nvx .gcard-shot {
   height: 100%;
@@ -7672,7 +7672,6 @@ html.dark {
   border-radius: 999px;
   padding: 5px 11px;
   white-space: nowrap;
-  backdrop-filter: blur(10px);
 }
 .nvx .gcard-link {
   display: inline-flex;
