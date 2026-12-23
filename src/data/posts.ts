@@ -34,6 +34,77 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "website-cost-sharjah-uae",
+    title: "How Much Does a Website Cost in Sharjah and the UAE?",
+    description:
+      "Website cost in Sharjah and the UAE: AED 999 template offers, starter sites around AED 2,499, premium builds, and what each level really includes.",
+    category: "UAE",
+    date: "2026-12-23",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "For a small business in Sharjah, Ajman or anywhere in the UAE, the right question is not only what a website costs. It is what it brings back: calls, WhatsApp messages, quote requests and orders from customers who found you on Google. Website cost in Sharjah varies a lot because quotes rarely include the same things. You will see template offers around AED 999, starter business websites around AED 2,499, and premium custom builds reaching AED 10,000 or more. None of those numbers is automatically good or bad. What matters is whether the price covers what turns visitors into customers. That means pages, words, search setup and enquiry tools. This guide explains each level honestly, including our own published starting price, so you can judge any quote by the enquiries it should produce. Our [web design for Sharjah](/ae/en/web-design-sharjah/) page shows how we scope it.",
+      },
+      {
+        type: "heading",
+        text: "What you are actually paying for",
+      },
+      {
+        type: "paragraph",
+        text: "A website price is mostly people's time. It covers understanding your business and customers. It covers designing pages that work on a phone and writing clear words. It also covers fast loading and the basics that help Google index every page. Two quotes can describe the same five pages and still be completely different products. One may include copywriting, local search setup, WhatsApp buttons, a blog and launch checks. The other may be a template with your logo dropped in. Then you write everything yourself and hope customers find it. That is why comparing totals alone misleads. Compare what is included, item by item, and ask what each item does for enquiries.",
+      },
+      {
+        type: "heading",
+        text: "The three price levels you will see in the UAE",
+      },
+      {
+        type: "paragraph",
+        text: "At the bottom, budget template offers around AED 999 usually give a basic presence. Expect a few pages, a standard design and a contact form. That can be enough if you only need something to show people who already know you. It rarely includes the blog, service-area pages and search structure that bring free enquiries. Updates often cost extra or depend on the provider. In the middle, starter websites around AED 2,499 start being built around winning customers. They add custom service pages, mobile-first design, clear calls to action and basic SEO. At the top, premium builds around AED 10,000 and above add more. That can mean custom design, an online store, booking features, Arabic and English versions, or tool integrations. The right level depends on how customers buy from you, not on how impressive the homepage looks.",
+      },
+      {
+        type: "heading",
+        text: "What a website that brings enquiries includes",
+      },
+      {
+        type: "paragraph",
+        text: "Whichever level you choose, check that the essentials for enquiries are in writing before you sign. A cheap site missing these is expensive in customers it never brings. A fairly priced site that includes them can pay for itself in steady enquiries. The same thinking applies in other markets, which is why our guide to [website design cost in Saudi Arabia](/insights/website-design-cost-saudi-arabia/) breaks quotes down the same way.",
+      },
+      {
+        type: "list",
+        items: [
+          "Pages for each main service and area you serve, written around what customers search for, not only your company history.",
+          "Mobile-first design with tap-to-call and WhatsApp buttons, since most local customers will meet you on a phone.",
+          "Search foundations: page titles and descriptions, clean page addresses, a sitemap and fast loading, so Google can index every page.",
+          "Trust basics: real photos where possible, clear contact details, opening hours and reviews or proof you can stand behind.",
+          "A blog or insights structure, so useful articles can keep bringing search visitors long after launch day.",
+          "Ownership in your name: domain, content and website access registered to your business, not held by the provider.",
+          "Launch checks and a clear answer on who updates the site afterwards, how fast, and at what cost.",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Costs people forget to budget for",
+      },
+      {
+        type: "paragraph",
+        text: "The build price is not the whole cost of owning a website. Budget for your domain each year, hosting, and care. Care means updates, security checks, backups and small changes as your business changes. Some providers bundle these into a monthly fee, others bill them separately, and some leave them entirely to you without saying so. Ask about each one before comparing quotes. Also ask about language. If customers search in Arabic and English, a proper second version costs more than a translation button. But it opens the door to customers a single-language site quietly loses. Our [Arabic web design for Sharjah](/ae/ar/web-design-sharjah/) page explains that side, and a [custom website](/services/custom-websites/) can be scoped in one language first and extended later if budget is tight.",
+      },
+      {
+        type: "heading",
+        text: "How to compare quotes fairly",
+      },
+      {
+        type: "paragraph",
+        text: "Put every quote side by side and line up the same items. Check pages, who writes the words, custom or template design, and search setup. Check the blog, forms, WhatsApp, Arabic version, handover and support. Then ask each provider one direct question: how will customers find this website, and what will make them enquire? Be careful with anyone who guarantees a number-one ranking on Google, because nobody honest can promise that. What a good provider can promise is solid foundations, clear writing and a site built so customers can act quickly. Our own published prices are on our [pricing](/pricing/) page. A Business Growth website starts at AED 2,567 (from $699, billed in USD). An ecommerce store starts at AED 3,302 ($899). The exact total is confirmed in writing before work starts. We sit in that credible middle on purpose: not a template with the essentials missing, and not premium pricing for features a small business does not need yet.",
+      },
+      {
+        type: "paragraph",
+        text: "Choose the level that matches how your customers actually buy. Pick a simple presence if referrals fill your diary. Pick an enquiry-building website if you want Google to bring new customers. Pick premium only when sales, bookings or two languages justify it. [Talk to Novalix](/contact/) about your business and your customers, and we will tell you plainly which level fits, what it includes, and what you can safely skip.",
+      },
+    ],
+  },
+  {
     slug: "how-to-choose-a-web-design-company-australian-small-business",
     title: "How to Choose a Web Design Company for an Australian Business",
     description:
