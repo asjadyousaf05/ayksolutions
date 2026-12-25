@@ -34,6 +34,86 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-keep-track-of-inventory-small-business",
+    title: "How to Keep Track of Inventory for a Small Business",
+    description:
+      "How to keep track of inventory for a small business: when a spreadsheet still works, the signs it is lying to you, and when software earns its cost.",
+    category: "Business Automation",
+    date: "2026-12-24",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "Picture a clothing shop that sells from the counter and takes orders on Instagram. A customer pays for the last medium in black, the owner means to update the spreadsheet after closing, and by morning two more people have ordered the same shirt. Nobody stole anything. The stock number simply stopped being true, and now there are refunds to process and apologies to write. Learning how to keep track of inventory for a small business is mostly about preventing that morning. The honest answer is not always new software. Sometimes a tightened spreadsheet is exactly right, sometimes an off-the-shelf tool is the sensible buy, and only sometimes does a business need something built around its own way of working. This guide helps you tell which situation you are in.",
+      },
+      {
+        type: "heading",
+        text: "How to keep track of inventory when a spreadsheet is still enough",
+      },
+      {
+        type: "paragraph",
+        text: "Most stock guides put the comfortable spreadsheet zone at roughly 50 to 100 product variants, and that word variants matters: a shirt in four sizes and three colours is twelve lines, not one. Treat the number as a rule of thumb rather than a law. What really decides it is how stock moves. If you sell through one channel, one careful person updates the file at a set time each day, and deliveries arrive in a predictable rhythm, a spreadsheet can stay accurate for a long time. Plenty of profitable shops run exactly like that. Do not let anyone, including us, sell you a system to fix a problem you do not have yet.",
+      },
+      {
+        type: "heading",
+        text: "Make the spreadsheet harder to break first",
+      },
+      {
+        type: "paragraph",
+        text: "Before spending anything, spend an hour making the file you already have trustworthy. These four habits are the same ones any inventory system will later automate, so the work is never wasted:",
+      },
+      {
+        type: "list",
+        items: [
+          "One row per variant, each with its own SKU code. If two products share a row, the count is fiction.",
+          "Columns for quantity on hand, a reorder point, and the supplier. Highlight rows that fall below the reorder point so restocking starts before the shelf is empty, not after.",
+          "A separate movements sheet. Every sale, delivery and adjustment becomes a new line instead of overwriting the old number, so you can always see what changed and when.",
+          "A short weekly count of your fastest sellers against the actual shelf. Ten minutes of checking beats a full stocktake surprise at year end.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If those habits hold and the numbers stay true, stop there. You have a working system, and it cost you an afternoon.",
+      },
+      {
+        type: "heading",
+        text: "The signs your spreadsheet has started lying",
+      },
+      {
+        type: "paragraph",
+        text: "Spreadsheets rarely fail all at once. They fail in small, expensive ways that repeat. You oversell something that was already gone. Two staff members edit copies of the file and nobody knows which version is real. Stock changes without anyone typing, because the till sold it, the online store sold it, or a batch of finished products consumed raw materials nobody subtracted. A second location or a market stall starts holding stock the main file never sees. One of these once is a bad week. Two of them regularly means the file is no longer describing your business, and every decision made from it, from reordering to advertising a product, is a guess wearing a number's clothes.",
+      },
+      {
+        type: "heading",
+        text: "What inventory software actually adds",
+      },
+      {
+        type: "paragraph",
+        text: "Good inventory management software for a small business does not add magic. It removes typing. A sale at the till or in your online store reduces stock everywhere at once, so the shirt cannot be sold three times. Reorder alerts fire before a bestseller runs out. Barcode scanning, often just a phone camera, replaces hand-typed counts during deliveries and stocktakes. And there is a history: who adjusted what, and when, which ends the argument about which spreadsheet was right. If you sell online, this customer-facing side matters most. A store that shows accurate availability takes orders you can actually fulfil, and that is worth more than any dashboard. Our guide to [Shopify versus custom ecommerce](/insights/shopify-vs-custom-ecommerce-whats-right-for-your-business/) covers the store side of that decision.",
+      },
+      {
+        type: "heading",
+        text: "Buy off the shelf, or build your own?",
+      },
+      {
+        type: "paragraph",
+        text: "For most small businesses, an off-the-shelf inventory tool is the right next step. It is ready today, the monthly cost is predictable, and standard features cover standard problems. Check two things before paying: that it connects to wherever you actually sell, and that you can export all your data out again. Your stock history should never be held hostage. A custom system earns its higher cost only when your process is genuinely unusual: multiple warehouses with transfers between them, production that turns materials into finished goods, bundles that must deduct every component, or staff who need scanning and approvals shaped around how your floor really works. That is the work our [inventory management](/services/inventory/) service covers, typically scoped over three to six weeks and quoted against your exact process rather than a fixed package. If you are unsure whether you need a system at all or just a better website, our explainer on [websites versus web applications](/insights/website-vs-web-application-small-business/) draws that line plainly.",
+      },
+      {
+        type: "heading",
+        text: "Switching without a chaotic weekend",
+      },
+      {
+        type: "paragraph",
+        text: "Whichever route you choose, the switch itself is where businesses stumble, and it is avoidable. Clean the product list first: one SKU per variant, dead products removed, names your staff actually recognise. Then do a real opening count, shelf by shelf, because importing wrong numbers into new software just makes the lies faster. Run the old spreadsheet alongside the new system for a week or two and compare the totals each evening. Boring, yes. But when the numbers match for several days in a row, you can retire the file with confidence instead of hope.",
+      },
+      {
+        type: "paragraph",
+        text: "Start where you are. Tighten the spreadsheet, watch for the warning signs, and only buy or build when stock truth is costing you sales. If you want a second pair of eyes on which stage your business is at, [talk to Novalix](/contact/) and describe how stock moves through your shop today. We will tell you plainly if a spreadsheet still serves you, and what a system would need to do if it does not.",
+      },
+    ],
+  },
+  {
     slug: "website-cost-sharjah-uae",
     title: "How Much Does a Website Cost in Sharjah and the UAE?",
     description:
