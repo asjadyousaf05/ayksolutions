@@ -124,7 +124,10 @@ export default async function InsightPostPage({ params }: { params: Promise<{ sl
 
   const url = `https://www.novalix.tech/insights/${post.slug}/`;
   const cover = COVERS[post.slug] ?? FALLBACK_COVER;
-  const otherPosts = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const otherPosts = [
+    ...posts.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...posts.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 3);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

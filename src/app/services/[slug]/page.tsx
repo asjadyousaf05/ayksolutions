@@ -120,7 +120,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${service.title} — Professional Engineering & Delivery | Novalix`,
+    title: `${service.title} for Small Businesses | Novalix`,
     description: service.heroSubhead,
     alternates: { canonical: `https://www.novalix.tech/services/${slug}/` },
     openGraph: {
