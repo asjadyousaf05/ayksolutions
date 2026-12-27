@@ -34,6 +34,79 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "ecommerce-website-cost-uae",
+    title: "Ecommerce Website Cost in the UAE for Small Businesses",
+    description:
+      "Ecommerce website cost in the UAE: Dubai starter stores from AED 4,500, professional builds AED 12,000+, plus the platform, gateway and COD fees.",
+    category: "UAE",
+    date: "2026-12-27",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "If you sell through Instagram and WhatsApp in Sharjah, Ajman or Dubai, you already know the ceiling. Orders arrive while you sleep, sizes get confirmed twice, and somebody has to type every address into a courier form by hand. An online store fixes that, but only if the numbers work. Ecommerce website cost in the UAE is really two costs wearing one coat: what you pay to build the store, and what every order costs you afterwards. Most quotes only mention the first. This guide separates the two, using prices Dubai agencies actually publish, so you can judge whether a store earns its keep for a business your size. Our [web design for Sharjah](/ae/en/web-design-sharjah/) page covers the local side; here we follow the money.",
+      },
+      {
+        type: "heading",
+        text: "Ecommerce website cost in Dubai and the UAE, by level",
+      },
+      {
+        type: "paragraph",
+        text: "Published packages spread wider than most owners expect. At the budget end, some Dubai providers list starter Shopify or WooCommerce packages around AED 1,599 to AED 3,199. A step up, one Dubai studio publishes a starter store at AED 4,500 for up to 50 products, with a UAE payment gateway, instalment options and courier rates included, and a growth tier at AED 7,900 that adds a custom theme, Arabic and up to 500 products. Then the picture changes. A December 2026 survey of Dubai agencies puts a professionally built Shopify or WooCommerce store at AED 12,000 to AED 30,000, and custom builds tied into stock, POS or accounting systems at AED 35,000 and well beyond. None of these figures is a lie. They describe different amounts of work: how many products, who writes the descriptions, whether Arabic is a real second storefront or a translate button, and what the store must connect to. Ecommerce website cost in Dubai moves with those answers, not with your postcode, which is why the same bands apply in Sharjah.",
+      },
+      {
+        type: "heading",
+        text: "Where our own price sits, and why",
+      },
+      {
+        type: "paragraph",
+        text: "Our published Ecommerce Store package starts at AED 3,302 (from $899, billed in USD), which is below those Dubai starter packages. That deserves an explanation rather than a shrug. We are a remote team without a Sharjah or Dubai office to fund, and the starting scope is defined: Shopify or custom setup, product and collection structure, mobile shopping design, shipping and policy pages, payment or cash-on-delivery configuration, WhatsApp order support and basic ecommerce SEO, with 30 days of support after launch. It is a proper small store, not a AED 12,000 custom build at a discount. A large catalogue, a full Arabic storefront or stock and accounting integrations move the price up, and we confirm the exact total in writing before work starts. The full breakdown sits on our [pricing](/pricing/) page, and our [Shopify and ecommerce](/services/shopify-ecommerce/) service explains the build itself.",
+      },
+      {
+        type: "heading",
+        text: "The running costs nobody puts in the quote",
+      },
+      {
+        type: "paragraph",
+        text: "Build price is the cheque you write once. These are the ones that follow you home:",
+      },
+      {
+        type: "list",
+        items: [
+          "Platform: Shopify Basic is listed at US$29 a month billed yearly, or US$39 month to month, in Shopify's US pricing, so check what your UAE billing shows before you budget. WooCommerce has no platform fee but needs paid hosting and upkeep.",
+          "Card fees: UAE payment gateways typically charge about 2.5% to 3.5% per transaction plus a small fixed amount. Stripe's UAE rate, for example, is 2.9% plus AED 1 on local cards. On Shopify, a third-party gateway can add Shopify's own transaction fee on top.",
+          "Cash on delivery: still how a large share of UAE customers prefer to pay, especially first-time buyers. Your courier collects it and typically charges AED 5 to 15 per order for doing so, and the cash reaches you days later, not instantly.",
+          "Instalments: Tabby and Tamara are widely expected here. You are paid up front, but the merchant fee is quoted per business, so get it in writing before pricing your products.",
+          "Care: product updates, banners, discount setup and small fixes. Our Ecommerce Care plan is $99 a month; whoever you use, budget something rather than assuming launch day is the end.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Put a face on it. On a AED 200 order paid by local card at 2.9% plus AED 1, the gateway takes AED 6.80. The same order paid cash on delivery might cost you AED 10 in courier collection fees. Neither figure should frighten you. Both belong in your product margins before you launch, not as a surprise in month two.",
+      },
+      {
+        type: "heading",
+        text: "UAE checkout details that decide whether it works",
+      },
+      {
+        type: "paragraph",
+        text: "A store that cannot take a local card properly is a brochure with a cart. Gateways such as Telr, PayTabs, Stripe and Network International operate in the UAE, and onboarding generally needs your trade licence and a UAE business bank account, so start that paperwork before the design is finished, not after. Delivery needs the same local thinking: rates and cut-off times differ between Dubai, Sharjah, Abu Dhabi and the northern emirates, and a single flat fee quietly eats margin on far-away orders. Then there is VAT. Once your taxable turnover passes AED 375,000 a year you must register and charge 5% on UAE sales, so the store should be set up to handle that cleanly from day one, even if you are below the threshold today. If you are still weighing platforms, our comparison of [Shopify versus custom ecommerce](/insights/shopify-vs-custom-ecommerce-whats-right-for-your-business/) works through that choice, and the earlier guide to [website cost in Sharjah and the UAE](/insights/website-cost-sharjah-uae/) covers non-store websites.",
+      },
+      {
+        type: "heading",
+        text: "So, does a store pay for a business your size?",
+      },
+      {
+        type: "paragraph",
+        text: "Sometimes the honest answer is not yet. If you sell a handful of orders a week to people who already know you, WhatsApp and a tidy spreadsheet may serve you better than a store you must feed with product photos and updates. The maths flips when manual order-taking starts costing sales: messages answered late, stock promised twice, customers who wanted to pay by card at midnight and bought elsewhere instead. At that point a modest store, even a starter one, usually pays for itself in recovered orders and hours. What rarely pays is jumping straight to a five-figure custom build before you know which products actually sell online. Start at the level your order volume justifies. Grow into the expensive version with evidence, not hope.",
+      },
+      {
+        type: "paragraph",
+        text: "Before you sign any quote, ask four things. What exactly is included, product count and all? Who owns the domain, store account and gateway account? Which fees sit outside the quote, platform, card, courier and instalments included? And what happens after launch, at what monthly cost? A provider who answers those plainly is probably safe. One who promises you the top spot on Google is not, because nobody honest can deliver that. If you want that same plain answer for your own products, [talk to Novalix](/contact/) and tell us what you sell and how orders reach you today. We will tell you which level fits, what it costs in full, and whether waiting is the smarter move.",
+      },
+    ],
+  },
+  {
     slug: "how-to-keep-track-of-inventory-small-business",
     title: "How to Keep Track of Inventory for a Small Business",
     description:
