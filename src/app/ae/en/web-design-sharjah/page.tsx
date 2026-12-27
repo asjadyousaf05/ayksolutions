@@ -11,9 +11,9 @@ const canonicalUrl = `${domain}/ae/en/web-design-sharjah/`;
 const waText = "Hi Novalix, I'd like to discuss a website for my Sharjah business.";
 
 export const metadata: Metadata = {
-  title: "Web Design Sharjah | Website Development for Sharjah & Ajman Businesses | Novalix",
+  title: "Web Design Sharjah from AED 2,567 | Small Business Websites | Novalix",
   description:
-    "Professional web design for Sharjah and Ajman small businesses: mobile-first websites, ecommerce stores, Arabic and English pages, blogs and SEO that bring free enquiries. Remote team, WhatsApp-first, transparent AED pricing.",
+    "Web design in Sharjah from AED 2,567: mobile-first small business websites and online stores for Sharjah and Ajman, Arabic and English, WhatsApp enquiries and SEO included. Price agreed in writing first.",
   alternates: {
     canonical: canonicalUrl,
     languages: {
