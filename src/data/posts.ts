@@ -34,6 +34,77 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "local-seo-for-small-business-australia",
+    title: "Local SEO for Australian Small Businesses, Explained",
+    description:
+      "Local SEO for small business in Australia: the free Google profile and review work you own, the website work worth paying for, and what nobody can sell you.",
+    category: "Australia",
+    date: "2026-12-28",
+    readTime: "7 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "A customer two suburbs away searches for what you do, and Google shows a map with three businesses on it. If yours is not one of them, that job usually goes to whoever is. Local SEO for small business in Australia is mostly about earning a place in that map and the results under it. The honest starting point is that much of the work is free and only you can do it, while the website underneath is where paying someone can help.",
+      },
+      {
+        type: "heading",
+        text: "How Google chooses which local businesses to show",
+      },
+      {
+        type: "paragraph",
+        text: "Google says local results rest mainly on relevance, distance and prominence. Relevance is how well your profile matches the search. Distance is how far you are from the person searching, which is why you can appear for someone in your street and vanish across town. Prominence is how well known you are, including your reviews and the sites that link to you. You control the first, build the third slowly, and the second is simply where you are. Google also says there is no way to request or pay for a better local ranking. Anyone selling a guaranteed spot in the map is selling something Google says does not exist.",
+      },
+      {
+        type: "heading",
+        text: "Your Google Business Profile is the main job, and it is free",
+      },
+      {
+        type: "paragraph",
+        text: "The map results come from Google Business Profiles, so claim yours, verify it, and keep it in an account your business controls. Use your real name, the one on your signs and invoices. Adding services or suburbs to the name to catch searches breaks Google's rules and is a common reason profiles get suspended. Choose the most specific main category that fits, a plumber rather than a contractor, then list each service in words customers would type. If customers visit you, show the address. If you travel to them, hide the home address and set a service area covering only places you would genuinely take a job in. A PO box or unstaffed virtual office does not count as a location. Keep hours right, including public holidays, and add real photos of the shopfront, the ute, the team and finished work.",
+      },
+      {
+        type: "heading",
+        text: "Your website has to back the profile up",
+      },
+      {
+        type: "paragraph",
+        text: "Google cross-checks your profile against your website, and so do customers deciding who to ring. Your name, phone number and service areas should read the same in both places, and again on any directory listing. Give each main service its own page rather than one long list, because a page about the exact job someone searched for can answer their questions and carry your suburb and service in its title. A contact page with your address as readable text, a tap-to-call number on mobile, and local business structured data telling Google your hours and location all help the two halves agree. Our [Australian small-business web design](/au/en/small-business-web-design/) page shows that side. Still choosing who builds it? Our guide to [choosing a web design company for an Australian business](/insights/how-to-choose-a-web-design-company-australian-small-business/) works through the checks.",
+      },
+      {
+        type: "heading",
+        text: "Reviews: ask every customer, the same way",
+      },
+      {
+        type: "paragraph",
+        text: "Google says more reviews and positive ratings can help local ranking, and they certainly help the next customer choose. Businesses that collect them are not luckier. They ask as a normal part of finishing a job, usually with the review link or QR code Google provides, sent while the work is still fresh. Ask every customer in the same words. A discount for a review, asking only customers you know are happy, or telling people what to write all break Google's rules, and steered reviews are an ACCC problem too, not just a Google one. Reply to unhappy reviews calmly, without sharing anything private.",
+      },
+      {
+        type: "heading",
+        text: "Suburb pages and directories, without the spam",
+      },
+      {
+        type: "paragraph",
+        text: "Two tactics get oversold. The first is a page for every suburb, copied with only the name swapped. Google's spam policies treat near-identical pages made to catch similar searches as doorway abuse, so one strong service page beats thirty thin suburb pages. Write one only when you have something specific to say: jobs done there, photos from that street, a review from a customer nearby. The second is directory listings by the dozen. A few accurate ones, Yellow Pages, True Local, your industry association, with your ABN where asked and details written identically, beat fifty forgotten listings carrying an old phone number.",
+      },
+      {
+        type: "heading",
+        text: "What is free, what is worth paying for, and when to skip it",
+      },
+      {
+        type: "paragraph",
+        text: "Be clear about the split before you sign anything. The profile, photos, review habit and directory details are owner jobs. They cost nothing, and no agency can do the asking for you. Paying makes sense for the website underneath: service pages written around real searches, structured data, a fast mobile site, details matching your profile everywhere. Our published Business Growth website starts at $699, billed in USD, with an SEO-ready page structure included; the breakdown is on our [pricing](/pricing/) page. We are a remote team with no Australian office, and no Google Business Profile of our own, because online-only businesses are not eligible for one. That is why we will not create one for you at an address that is not yours. And sometimes skip local work altogether: if you sell online Australia-wide and nobody searches by place, your money belongs in product pages, not a map listing.",
+      },
+      {
+        type: "heading",
+        text: "How to tell if it is working",
+      },
+      {
+        type: "paragraph",
+        text: "Do not judge this by searching for yourself from your own desk. Distance means your position changes street by street, so that search tells you almost nothing. Watch what people do instead. Your profile's performance report shows calls, direction requests and website clicks, Search Console shows which searches lead to your site, and asking new customers how they found you, then writing it down, beats both for plain usefulness. Give changes six to eight weeks before judging them. Want the website half done properly while you run the profile and reviews yourself? [Talk to Novalix](/contact/), tell us what you do and where your customers are, and we will say what we would build, what it costs in full, and which parts to keep doing for free.",
+      },
+    ],
+  },
+  {
     slug: "ecommerce-website-cost-uae",
     title: "Ecommerce Website Cost in the UAE for Small Businesses",
     description:
