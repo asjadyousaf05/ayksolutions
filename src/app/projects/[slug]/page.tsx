@@ -141,6 +141,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   const idx = projectsData.findIndex((p) => p.slug === project.slug);
   const nextProject = projectsData[(idx + 1) % projectsData.length];
+  // Three siblings after the "next" one, wrapping around: every case study
+  // ends up linked from three other case studies, not only from the
+  // listing page. Case-study pages were the weakest-linked pages on the
+  // site (3 inlinks each) and the bulk of Search Console's
+  // discovered-not-indexed bucket.
+  const moreProjects = [2, 3, 4].map(
+    (offset) => projectsData[(idx + offset) % projectsData.length],
+  );
   const meta = metaFor(project);
   const story = [
     { title: "The challenge", text: project.challenge },
@@ -369,6 +377,33 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </div>
             </div>
           )}
+        </div>
+      </MotionSection>
+
+      <MotionSection className="in-mist">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow" data-rv>
+                Keep exploring
+              </p>
+              <h2 className="fill">More work like this.</h2>
+            </div>
+            <Link className="btn btn-line" data-rv href="/projects/">
+              All projects <Chip />
+            </Link>
+          </div>
+          <div className="in-grid c3">
+            {moreProjects.map((other) => (
+              <Link className="in-card" data-rv href={`/projects/${other.slug}/`} key={other.slug}>
+                <h3>{other.title}</h3>
+                <p>{other.shortDescription}</p>
+                <span className="more">
+                  View case study <ArrowUpRightIcon size={14} />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </MotionSection>
 
