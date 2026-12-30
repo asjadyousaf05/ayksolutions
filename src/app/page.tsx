@@ -43,7 +43,7 @@ const heroVideo = {
   description:
     "A short look inside Novalix, the software house building websites, online stores, POS, cloud inventory and custom software for businesses that live on enquiries.",
   thumbnailUrl: ["https://www.novalix.tech/home/hero-video-poster.webp"],
-  uploadDate: "2026-12-18",
+  uploadDate: "2026-12-18T00:00:00+05:00",
   duration: "PT9S",
   contentUrl: "https://www.novalix.tech/home/hero-video-desktop.mp4",
   embedUrl: "https://www.novalix.tech/",
