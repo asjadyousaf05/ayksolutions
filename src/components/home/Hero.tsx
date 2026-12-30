@@ -11,9 +11,12 @@
  * "Recent work", and Google / aws / Claude only under "Technologies we build
  * with" — no partner claims, no numbers.
  *
- * The poster is the LCP element and the only thing in the server markup. The
- * video gets its `src` after mount, which is what guarantees exactly one file
- * downloads: the browser can't prefetch a `<source>` list we never wrote.
+ * The poster is the LCP element. The video element carries its desktop
+ * `src` and `poster` in the server markup so crawlers can discover the
+ * video for indexing, but `preload="none"` means no video bytes download
+ * until the effect below picks the one right file for the device (mobile
+ * crop or WebM) and plays it. Reduced-motion / Save-Data / slow
+ * connections never play it, so they never download it either.
  */
 
 import Link from "next/link";
@@ -134,7 +137,7 @@ export default function Hero() {
 
   return (
     <section className="hero" ref={sectionRef}>
-      <div className="hero-media" aria-hidden="true">
+      <div className="hero-media">
         {/*
           A <picture> rather than next/image, deliberately. The mobile poster
           is a different crop (540×720 following the team, against 1280×720), and a media query
@@ -157,12 +160,25 @@ export default function Hero() {
           />
         </picture>
         {/*
-          No src, no poster attribute, no autoPlay in the markup. The <img>
-          above is already the poster, so a `poster=` would be a second
-          request for the same picture; the effect sets one src and plays it.
+          src + poster in the markup (preload="none", so nothing downloads
+          until the effect plays it): a video Google cannot see in the HTML
+          does not get video-indexed, however good the VideoObject schema
+          is. The effect still swaps in the mobile/WebM file before play,
+          and the poster URL is the same file the <img> above already
+          fetched, so it costs no extra request.
         */}
-        <video ref={videoRef} muted loop playsInline preload="none" disablePictureInPicture />
-        <div className="hero-shade" />
+        <video
+          ref={videoRef}
+          src="/home/hero-video-desktop.mp4"
+          poster="/home/hero-video-poster.webp"
+          title="Inside the Novalix software house"
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+        />
+        <div className="hero-shade" aria-hidden="true" />
       </div>
 
       <div className="wrap">

@@ -19,6 +19,14 @@ export const metadata: Metadata = {
     title,
     description,
     images: ["/opengraph-image"],
+    videos: [
+      {
+        url: "https://www.novalix.tech/home/hero-video-desktop.mp4",
+        width: 1280,
+        height: 720,
+        type: "video/mp4",
+      },
+    ],
     type: "website",
     url: "https://www.novalix.tech/",
     siteName: "Novalix",
@@ -32,9 +40,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * The hero video loads after mount (poster first, one file per device), so
- * crawlers never see a <video src> in the HTML. VideoObject structured
- * data is what makes the video discoverable for video indexing.
+ * The hero video element is in the server HTML with src + poster (see
+ * Hero.tsx), and this VideoObject describes the same file. Both together
+ * are what Google's video indexing reads; either one alone was not
+ * enough. The video sitemap at /video-sitemap.xml lists it too.
  */
 const heroVideo = {
   "@context": "https://schema.org",
@@ -45,6 +54,8 @@ const heroVideo = {
   thumbnailUrl: ["https://www.novalix.tech/home/hero-video-poster.webp"],
   uploadDate: "2026-12-18T00:00:00+05:00",
   duration: "PT9S",
+  width: 1280,
+  height: 720,
   contentUrl: "https://www.novalix.tech/home/hero-video-desktop.mp4",
   embedUrl: "https://www.novalix.tech/",
   publisher: { "@id": "https://www.novalix.tech/#organization" },
