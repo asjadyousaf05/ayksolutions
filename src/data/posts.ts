@@ -34,6 +34,69 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "multilingual-website-belgium-french-dutch",
+    title: "Multilingual Website in Belgium: French and Dutch",
+    description:
+      "A multilingual website in Belgium, done properly: which languages you need, separate French and Dutch pages Google can find, and what it should cost.",
+    category: "Belgium",
+    date: "2026-12-31",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "In Ixelles, a customer with a leaking pipe searches for a plombier. Two streets away, their Dutch-speaking neighbour searches for a loodgieter in Elsene — same municipality, same trade, two different searches. A multilingual website in Belgium is how you show up for both. Done properly, each language gets real pages Google can index, in the words customers type, with someone who can reply in that language.",
+      },
+      {
+        type: "heading",
+        text: "Which languages does your business actually need?",
+      },
+      {
+        type: "paragraph",
+        text: "Belgium has three official languages, but that does not mean your website needs all three. Dutch is the language of Flanders, French of Wallonia, German of nine municipalities in the east, and Brussels is officially bilingual. A baker in Ghent can do perfectly well with Dutch alone, and a plumber working only around Liège may never need Dutch. Both languages start earning their keep when you work in Brussels, sell across the language border, or supply customers on both sides of it. English sometimes matters before a second official language — think expats, European institutions, tourism or export. The deciding question is whether you can answer customers in that language — a French page creates a French enquiry, and a slow, broken reply undoes the trust it built. Check the language of your emails and Search Console searches first — a language nobody asks for is a cost, not an asset.",
+      },
+      {
+        type: "heading",
+        text: "A translate button is not a multilingual website",
+      },
+      {
+        type: "paragraph",
+        text: "The cheapest version is a button that rewrites the page while the address stays the same. Google reads one address at a time, so it indexes one version and the other language barely exists in search. You also cannot send a French-speaking customer a link to the French page, because there is no French page — there is a setting on their device. Each language needs its own address, usually a folder such as /fr/ and /nl/ on the same domain, with hreflang tags (fr-BE and nl-BE) telling Google the versions belong together. Let visitors choose from a visible selector labelled Nederlands and Français, not flags, and avoid automatic redirects — a Fleming with an English-language phone in Brussels will land on the wrong version. Our own [Belgium pages](/be/en/web-design-belgium/) are built this way, as separate [French](/be/fr/creation-site-web-belgique/) and [Dutch](/be/nl/webdesign-belgie/) addresses rather than one page pretending to be three.",
+      },
+      {
+        type: "heading",
+        text: "Translate the search, not just the sentence",
+      },
+      {
+        type: "paragraph",
+        text: "Word-for-word translation misses the customer. Municipality names change with the language — Ixelles becomes Elsene, Bruxelles becomes Brussel, Anvers becomes Antwerpen — and people search with the name in their own language. Trades change too: plombier and loodgieter, comptable and boekhouder. Belgian French says septante and nonante where France says soixante-dix and quatre-vingt-dix, and a Dutch text written for the Netherlands sounds foreign in Ghent or Hasselt, down to small words like gsm instead of mobieltje. Machine translation makes a reasonable first draft. It cannot know what your trade calls things, or which Dutch equivalent people search for. So: machine draft, then a human proofreads the pages that matter, titles and descriptions included. Mass-produced, unreviewed translations are what Google calls scaled content abuse; checked, adapted pages are not.",
+      },
+      {
+        type: "heading",
+        text: "The pages owners forget to translate",
+      },
+      {
+        type: "paragraph",
+        text: "Menus get translated. The parts that lose customers are the ones nobody lists in the quote: form labels, error messages and the confirmation email after someone enquires; the cookie notice; text inside images and downloadable PDFs; and the page titles people see in Google results. Then there is upkeep. Prices change in French but not Dutch, opening hours differ between versions, and a customer comparing the two concludes nobody is minding the business. Your Google profile and review replies count too — a Dutch speaker reading a French-only profile draws their own conclusion. Test each language end to end, including where a French form submission lands and who reads it. A form nobody on your team can read is worse than no form.",
+      },
+      {
+        type: "heading",
+        text: "What a second language costs, and where to start",
+      },
+      {
+        type: "paragraph",
+        text: "Start with the pages that bring in business: homepage, your two or three main services, contact. No prize for translating a five-year-old blog archive first, and legal pages need a careful human check, since a small error can change the meaning. On cost, the honest answer is that the extra money is mostly writing, proofreading and upkeep, not technology. For a market anchor, at least one Belgian provider publishes a business website from €550 excluding VAT plus €69 a month, with the final figure depending on pages and languages. Our published Business Growth website starts at $699, billed in USD, and languages are one of the things that move the final total — which we confirm in a written proposal before work starts, as our [pricing](/pricing/) page sets out. We covered the wider cost picture in our guide to [what a small business website costs in Belgium](/insights/how-much-does-a-small-business-website-cost-in-belgium/). Ask any provider for the quote split three ways — build, translation and proofreading, monthly care — and who checks the Dutch or French. Vague answers predict a half-translated site.",
+      },
+      {
+        type: "heading",
+        text: "How to tell whether the second language is earning",
+      },
+      {
+        type: "paragraph",
+        text: "Judge it by enquiries, not by how complete the site looks. Search Console shows which language pages bring visits and for which searches; your inbox and call log show whether those visits turn into work. Give it a few months, because new language pages need time to be indexed and to accumulate the reviews and links that help them. If Dutch pages bring visitors but no calls, check form routing, reply speed and tap-to-call first. If a language brings nothing at all after a fair trial, keep the core pages and stop translating everything else — two well-kept languages beat three neglected ones every time. Not sure whether your business needs one language or two? [Talk to Novalix](/contact/), tell us where your customers are and which languages you can answer in, and we will say plainly what we would build first — including when the honest answer is one language, done well.",
+      },
+    ],
+  },
+  {
     slug: "local-seo-for-small-business-australia",
     title: "Local SEO for Australian Small Businesses, Explained",
     description:
