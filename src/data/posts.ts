@@ -34,6 +34,81 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-choose-a-web-design-company-in-the-uae",
+    title: "How to Choose a Web Design Company in the UAE",
+    description:
+      "How to choose a web design company in the UAE: live portfolio proof, written AED pricing, domain ownership, Arabic pages and honest remote-team checks.",
+    category: "UAE",
+    date: "2027-01-01",
+    readTime: "7 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "Ask three companies in the UAE to price the same website and you may get AED 999, AED 3,900 and AED 18,000 back. All three will call themselves the best. Knowing how to choose a web design company in the UAE is mostly learning what those numbers leave out. Who writes the pages? Is the Arabic real, or a translate button? Who owns the domain at the end? Will anyone answer your WhatsApp after launch? An hour of checking before you pay a deposit beats a year of chasing a site you cannot change.",
+      },
+      {
+        type: "heading",
+        text: "Open their live work on your phone, not their screenshots",
+      },
+      {
+        type: "paragraph",
+        text: "Every portfolio looks good as a picture. Ask for live links instead, ideally businesses a bit like yours — a trading company if you trade, a clinic if you run one — and open them on your own phone, on mobile data, not office wifi. Does the page load before you lose patience? Can you read it without pinching? Tap the call button and the WhatsApp link. Send the form and see if it thanks you or errors. If you need Arabic, open their Arabic pages and check the layout genuinely runs right to left, with menus, prices and forms in the right places, not English pages with Arabic words poured in. Work from five years ago tells you little about the team they have today, and a company that will not share a single live site is asking you to buy on trust alone.",
+      },
+      {
+        type: "heading",
+        text: "Get the price in writing, including what it leaves out",
+      },
+      {
+        type: "paragraph",
+        text: "The spread in UAE quotes is real. One Dubai provider puts business websites anywhere from about AED 1,000 for a small starter site to AED 20,000 or more for a large corporate build. Another publishes starting prices of AED 1,500 for a small site, AED 3,900 for a full company website and AED 8,500 for an online store, all before 5% VAT. Neither number means much until the quote says what is inside it: how many pages, who writes the words, English only or Arabic too, forms and WhatsApp and payments, how many rounds of changes, and whether hosting, the domain and business email are included and for how long. Ask plainly whether VAT is in or out. Our own [Sharjah pricing](/ae/en/web-design-sharjah/) is published the same way we would want to read it — a Business Growth website from AED 2,567, billed as $699 in USD, with the exact total confirmed in writing before work starts, as our [pricing](/pricing/) page sets out. We broke down where the money goes in our guide to [what a website costs in Sharjah and the UAE](/insights/website-cost-sharjah-uae/). A company that will not itemise is not protecting a trade secret. It is keeping room to charge you later.",
+      },
+      {
+        type: "heading",
+        text: "Make sure you own the domain, the site and the words",
+      },
+      {
+        type: "paragraph",
+        text: "This is the mistake owners describe with the most regret. The website is finished, the relationship sours or the agency goes quiet, and it turns out the domain is registered in the agency's name, the hosting is on their account, and nobody will hand over the admin login. Changing a phone number becomes a negotiation. Before you sign, get it in writing that the domain is registered to your company, that you hold the logins for the domain, hosting and website, and that the content and design are yours once the project is paid. Pay in stages as work is delivered rather than everything upfront. None of this is awkward to ask. A professional company expects the question, because they have rescued clients from exactly this situation.",
+      },
+      {
+        type: "heading",
+        text: "Arabic, WhatsApp and Google: the UAE details that decide enquiries",
+      },
+      {
+        type: "paragraph",
+        text: "Three things matter more here than a fancy homepage animation. First, Arabic. Plenty of Sharjah and Ajman customers search and buy in English, and English-only is sometimes the honest answer — but if your buyers are Arabic-first, you need real Arabic pages Google can index, built right to left, not a button that rewrites the English page on the visitor's phone. Second, WhatsApp. For many UAE businesses it is where enquiries actually happen, so the button should be obvious on every page and open a chat with a sensible first message, alongside a short form for people who prefer email. Third, Google. Ask what they will do so customers can find you: a clear page for each service and area you serve, proper titles, fast mobile pages, a sitemap, and redirects from your old pages if you are replacing a site. Specific answers are a good sign. A promised first place on Google is not — nobody controls Google's rankings, and anyone selling that promise is telling you how they do business.",
+      },
+      {
+        type: "heading",
+        text: "Local office or remote team? Run the honest test",
+      },
+      {
+        type: "paragraph",
+        text: "Some Dubai guides insist you verify a trade licence and a physical office before anything else. A licence is a reasonable thing to ask any local company about, but an office is not proof of quality, and its rent sits somewhere in your invoice. What actually matters is whether you can reach the people doing the work, see progress before launch, and get help after it. A local team earns its premium when you want walk-in meetings, Arabic copywriting in the room, or paperwork handled face to face. A remote team can be the better buy when the work, the price and the communication are all in writing. We will be plain about our own position: Novalix is a remote team with no Sharjah office, serving Sharjah and Ajman businesses online, WhatsApp-first, with the UAE one hour behind our working day so reviews and approvals happen inside your business hours. Judge us — and everyone else — on live work, written scope and how fast and clearly we reply, not on a borrowed address.",
+      },
+      {
+        type: "heading",
+        text: "How to choose a web design company in the UAE: questions to ask",
+      },
+      {
+        type: "list",
+        items: [
+          "Can I open three live websites you built, on my phone, right now?",
+          "Who will actually design and build my site, and who do I speak to after launch?",
+          "What exactly is included in this price — pages, writing, Arabic, hosting, domain, revisions — and is VAT included?",
+          "Will the domain and website be registered in my company's name, with logins I hold?",
+          "What will you do so customers in Sharjah, Ajman or Dubai can find me on Google — specifically?",
+          "How do payments work: stages as work is delivered, or everything upfront?",
+          "What support do I get after launch, and what does it cost when that period ends?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Compare the answers side by side and the right choice usually stops being about the lowest number. It becomes the company whose work you could test, whose price you could read, and who leaves you owning everything you paid for. If you would like that test applied to us, [talk to Novalix](/contact/), tell us what your business does and where your customers are, and we will reply with what we would build, what it costs in full, and what we would honestly leave out.",
+      },
+    ],
+  },
+  {
     slug: "multilingual-website-belgium-french-dutch",
     title: "Multilingual Website in Belgium: French and Dutch",
     description:
