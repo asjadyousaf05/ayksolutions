@@ -34,6 +34,74 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "how-long-does-it-take-to-build-a-website",
+    title: "How Long Does It Take to Build a Website for a Small Business?",
+    description:
+      "How long does it take to build a website for a small business? Realistic timelines by site type, where the weeks go, and what actually causes delays.",
+    category: "Website Design",
+    date: "2027-01-02",
+    readTime: "6 min read",
+    body: [
+      {
+        type: "paragraph",
+        text: "Ask how long it takes to build a website for a small business and you will hear everything from \"this weekend\" to \"six months\". Both can be honest answers — for different websites. A five-page site with your words and photos ready is a small job. A custom site with online booking, payments and two languages is a project. The useful question is not the fastest number anyone will say out loud. It is which range your site honestly sits in, so you can plan your launch, your marketing and your cash around a date that holds.",
+      },
+      {
+        type: "heading",
+        text: "Realistic timelines, by type of website",
+      },
+      {
+        type: "paragraph",
+        text: "Published estimates from website platforms and studios land in fairly consistent ranges. A basic site of one to five pages, built by a professional, typically takes one to two weeks. A small business site of five to fifteen pages usually takes four to eight weeks with a freelancer or studio, and studios doing fully custom design with content help often quote six to twelve. A template-based site can be live in two to four weeks when the content is ready on day one. An online store with a modest catalogue runs eight to twelve weeks, because products, shipping, tax and checkout testing all need real time. And a custom web application — customer logins, quoting tools, a client portal — is measured in months and built in phases; that is software, not a website, a distinction we covered in [website vs. web application](/insights/website-vs-web-application-small-business/). Treat every one of these as a planning range, not a promise. None of the published timelines rests on survey data, and your project will sit at one end or the other for reasons the next sections explain.",
+      },
+      {
+        type: "heading",
+        text: "Where the weeks actually go",
+      },
+      {
+        type: "paragraph",
+        text: "Owners picture a designer typing for eight straight weeks. That is not where the calendar goes. A typical project moves through planning (which pages, what each one must achieve), design, writing and photos, the build itself, testing on real phones, and launch. Those stages overlap, but each one waits on decisions: approving a homepage direction, confirming prices, choosing which services get their own page. Inside a ten-week calendar there might be three or four weeks of hands-on design and development. The rest is feedback rounds, content arriving, and approvals sitting in someone's inbox — sometimes the studio's, often the owner's. That is not a criticism. You are running a business while this happens. It just means the launch date is set less by how fast anyone codes and more by how quickly decisions and content move.",
+      },
+      {
+        type: "heading",
+        text: "The four things that actually delay a launch",
+      },
+      {
+        type: "list",
+        items: [
+          "Content that never quite arrives. Words and photos are the number one reason projects stall — a designer cannot finish a services page without knowing what you sell, where, and for how much.",
+          "Feedback by committee. Every extra approver adds days. One person who can say yes keeps a project moving; five people with opinions and no final say does not.",
+          "Scope that grows mid-build. \"Can it also take bookings?\" in week six is a new feature with its own design, testing and decisions — fine to add, but it moves the date.",
+          "Third parties. Domain transfers from an old provider, payment account approvals, booking-system access and logo files locked in someone else's account can each eat a week on their own.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Notice what is not on that list: the technology. Modern tools have made the build itself the predictable part. When a project slips by a month, it is almost always one of those four, which is good news — three of them are largely in your control before you sign anything.",
+      },
+      {
+        type: "heading",
+        text: "How to get live faster without cutting corners",
+      },
+      {
+        type: "paragraph",
+        text: "Start with the pages that bring enquiries — home, your main services, contact — and let the rest follow after launch if needed. Gather your content before the build starts: service descriptions, prices you are willing to publish, real photos of your work and team, and answers to the questions customers ask every week. Name one decision-maker and agree feedback turnaround times with your provider, in both directions. And be honest about what version one needs. A site that launches in five weeks and starts bringing calls beats a perfect site that launches in five months, because you can improve pages based on real enquiries instead of guesses. What you should not cut is testing: forms that actually deliver, buttons that work on a phone, pages that load quickly. A fast launch with a broken contact form is not fast. It is just broken sooner.",
+      },
+      {
+        type: "heading",
+        text: "What to ask any provider about the timeline",
+      },
+      {
+        type: "paragraph",
+        text: "Ask what the quoted timeline assumes: content ready, or content written for you? How many revision rounds are included, and what happens to the date if you use them slowly? Who is building the site, and how many other projects are they running at the same time? What do they need from you, and by when? A provider who answers those plainly is giving you a plan. One who just says \"two weeks\" for everything is giving you a sales line. For our own part, our published [Business Growth website](/pricing/) covers up to ten custom pages with two revision rounds and thirty days of post-launch support, from $699 — and the honest timeline for your site depends on your content and features, which is why we confirm scope and schedule in writing before work starts rather than quoting a date in the abstract. You can see what that package includes under our [custom websites](/services/custom-websites/) service.",
+      },
+      {
+        type: "paragraph",
+        text: "So, how long does it take to build a website for a small business? For most owners: four to eight weeks for a proper site, faster when content is ready and decisions are quick, longer when stores, bookings or custom features join in. If you tell us what your business does and what the site needs to achieve, [talk to Novalix](/contact/) and we will reply with the range your project honestly sits in, what it would cost in full, and what we would launch first to get you enquiries sooner.",
+      },
+    ],
+  },
+  {
     slug: "how-to-choose-a-web-design-company-in-the-uae",
     title: "How to Choose a Web Design Company in the UAE",
     description:
