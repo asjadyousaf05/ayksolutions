@@ -1,7 +1,8 @@
 /**
  * Novalix Insights posts.
  *
- * Daily blog duty: append ONE new post object to the TOP of `posts` each day.
+ * Daily blog duty: append ONE new post object to the TOP of `posts` each day
+ * (newest first, so the listing and sitemap stay in publish order).
  * That is the whole publishing step in code — the listing page, the
  * /insights/[slug]/ page, metadata, JSON-LD and the sitemap all read from
  * this array automatically.
@@ -44,7 +45,7 @@ export const posts: Post[] = [
     body: [
       {
         type: "paragraph",
-        text: "Ask how long it takes to build a website for a small business and you will hear everything from \"this weekend\" to \"six months\". Both can be honest answers — for different websites. A five-page site with your words and photos ready is a small job. A custom site with online booking, payments and two languages is a project. The useful question is not the fastest number anyone will say out loud. It is which range your site honestly sits in, so you can plan your launch, your marketing and your cash around a date that holds.",
+        text: 'Ask how long it takes to build a website for a small business and you will hear everything from "this weekend" to "six months". Both can be honest answers — for different websites. A five-page site with your words and photos ready is a small job. A custom site with online booking, payments and two languages is a project. The useful question is not the fastest number anyone will say out loud. It is which range your site honestly sits in, so you can plan your launch, your marketing and your cash around a date that holds.',
       },
       {
         type: "heading",
@@ -71,7 +72,7 @@ export const posts: Post[] = [
         items: [
           "Content that never quite arrives. Words and photos are the number one reason projects stall — a designer cannot finish a services page without knowing what you sell, where, and for how much.",
           "Feedback by committee. Every extra approver adds days. One person who can say yes keeps a project moving; five people with opinions and no final say does not.",
-          "Scope that grows mid-build. \"Can it also take bookings?\" in week six is a new feature with its own design, testing and decisions — fine to add, but it moves the date.",
+          'Scope that grows mid-build. "Can it also take bookings?" in week six is a new feature with its own design, testing and decisions — fine to add, but it moves the date.',
           "Third parties. Domain transfers from an old provider, payment account approvals, booking-system access and logo files locked in someone else's account can each eat a week on their own.",
         ],
       },
@@ -93,7 +94,7 @@ export const posts: Post[] = [
       },
       {
         type: "paragraph",
-        text: "Ask what the quoted timeline assumes: content ready, or content written for you? How many revision rounds are included, and what happens to the date if you use them slowly? Who is building the site, and how many other projects are they running at the same time? What do they need from you, and by when? A provider who answers those plainly is giving you a plan. One who just says \"two weeks\" for everything is giving you a sales line. For our own part, our published [Business Growth website](/pricing/) covers up to ten custom pages with two revision rounds and thirty days of post-launch support, from $699 — and the honest timeline for your site depends on your content and features, which is why we confirm scope and schedule in writing before work starts rather than quoting a date in the abstract. You can see what that package includes under our [custom websites](/services/custom-websites/) service.",
+        text: 'Ask what the quoted timeline assumes: content ready, or content written for you? How many revision rounds are included, and what happens to the date if you use them slowly? Who is building the site, and how many other projects are they running at the same time? What do they need from you, and by when? A provider who answers those plainly is giving you a plan. One who just says "two weeks" for everything is giving you a sales line. For our own part, our published [Business Growth website](/pricing/) covers up to ten custom pages with two revision rounds and thirty days of post-launch support, from $699 — and the honest timeline for your site depends on your content and features, which is why we confirm scope and schedule in writing before work starts rather than quoting a date in the abstract. You can see what that package includes under our [custom websites](/services/custom-websites/) service.',
       },
       {
         type: "paragraph",
